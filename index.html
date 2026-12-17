@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>손글씨 스튜디오 · 한글·영어 TTF 제작</title>
-<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=51062"></script>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=51543"></script>
 <script>
   /* =====================================================================
    * [드라이브 업로드 주소 설정]
@@ -3851,23 +3851,26 @@
   }
 
   function renderIphoneReferenceMask(targetCtx, cw, ch, text, isPage) {
+    const gScale = (Number(cState.guideScale) || 100) / 100;
     targetCtx.save();
     targetCtx.fillStyle = '#14151E';
     targetCtx.textBaseline = 'middle';
     const fontSpec = (px, wt = 700) => `${wt} ${px}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif`;
 
     if (!isPage) {
-      const fsize = Math.min(44, Math.max(22, Math.round(ch * 0.24)));
+      const basePx = Math.min(42, Math.max(20, Math.round(ch * 0.22)));
+      const fsize = Math.round(basePx * gScale);
       targetCtx.font = fontSpec(fsize, 700);
       targetCtx.textAlign = 'center';
       targetCtx.fillText(text, cw * 0.5, ch * 0.52);
     } else {
       const lines = getActiveClassicsLines();
-      const lh = Math.min(28, (ch - 24) / Math.max(1, lines.length));
-      targetCtx.font = fontSpec(Math.max(13, Math.round(lh * 0.62)), 600);
+      const lh = (ch - 24) / Math.max(1, lines.length);
+      const fsize = Math.max(11, Math.round(Math.min(24, lh * 0.60) * gScale));
+      targetCtx.font = fontSpec(fsize, 600);
       targetCtx.textAlign = 'left';
       lines.forEach((ln, idx) => {
-        targetCtx.fillText(ln, 24, 22 + lh * (idx + 0.5));
+        targetCtx.fillText(ln, 24, 20 + lh * (idx + 0.5));
       });
     }
     targetCtx.restore();
@@ -3891,7 +3894,7 @@
     const usrC = document.createElement('canvas'); usrC.width = mw; usrC.height = mh;
     const uctx = usrC.getContext('2d');
     uctx.fillStyle = '#FFFFFF'; uctx.fillRect(0, 0, mw, mh);
-    uctx.strokeStyle = '#14151E'; uctx.lineCap = 'round'; uctx.lineJoin = 'round'; uctx.lineWidth = 4.5;
+    uctx.strokeStyle = '#14151E'; uctx.lineCap = 'round'; uctx.lineJoin = 'round'; uctx.lineWidth = 3.2;
     for (const st of cState.strokes) {
       if (st.length < 2) continue;
       uctx.beginPath(); uctx.moveTo(st[0][0] * mw, st[0][1] * mh);
@@ -3902,16 +3905,16 @@
     const rData = rctx.getImageData(0, 0, mw, mh).data;
     const uData = uctx.getImageData(0, 0, mw, mh).data;
 
-    // 3px radius tolerance band around the iPhone font strokes
+    // 2px tight tolerance band around reference font strokes
     const refMask = new Uint8Array(mw * mh);
-    for (let i = 0; i < mw * mh; i++) if (rData[i * 4] < 195) refMask[i] = 1;
+    for (let i = 0; i < mw * mh; i++) if (rData[i * 4] < 190) refMask[i] = 1;
     const refBand = new Uint8Array(mw * mh);
-    for (let y = 3; y < mh - 3; y++) {
-      for (let x = 3; x < mw - 3; x++) {
+    for (let y = 2; y < mh - 2; y++) {
+      for (let x = 2; x < mw - 2; x++) {
         const idx = y * mw + x;
         if (!refMask[idx]) continue;
-        for (let dy = -3; dy <= 3; dy++) {
-          for (let dx = -3; dx <= 3; dx++) {
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
             refBand[(y + dy) * mw + (x + dx)] = 1;
           }
         }
@@ -3921,20 +3924,25 @@
     let refTotal = 0, usrTotal = 0, hitCount = 0;
     for (let i = 0; i < mw * mh; i++) {
       if (refMask[i] === 1) refTotal++;
-      if (uData[i * 4] < 195) {
+      if (uData[i * 4] < 190) {
         usrTotal++;
         if (refBand[i] === 1) hitCount++;
       }
     }
 
-    const hitRatio = usrTotal > 0 ? Math.min(1, hitCount / usrTotal) : 0;
-    const spanCov = refTotal > 0 ? Math.min(1, Math.sqrt(hitCount / Math.max(1, refTotal * 0.35))) : 0.6;
-    const covScore = Math.round(Math.min(100, Math.max(55, (hitRatio * 0.65 + spanCov * 0.35) * 100)));
+    // Precision: how much of user's ink actually falls on the guide strokes
+    const precision = usrTotal > 0 ? Math.min(1, hitCount / usrTotal) : 0;
+    // Coverage: how much of the target line's reference ink was traced
+    const refCov = refTotal > 0 ? Math.min(1, hitCount / Math.max(1, refTotal * 0.55)) : 0;
+    const covScore = Math.round(Math.min(100, Math.max(0, (precision * 0.45 + refCov * 0.55) * 100)));
 
+    // Stroke count & continuity realism
     const totalPts = cState.strokes.reduce((acc, s) => acc + s.length, 0);
-    const strokeScore = cState.strokes.length >= 1 && totalPts >= 8 ? 92 : 70;
-    const flowScore = Math.round(Math.min(100, Math.max(60, strokeScore * 0.75 + hitRatio * 25)));
+    const expectedStrokes = Math.max(2, charCount * 1.5);
+    const strokeRatio = Math.min(1, cState.strokes.length / expectedStrokes);
+    const flowScore = Math.round(Math.min(100, Math.max(10, (strokeRatio * 0.65 + precision * 0.35) * (totalPts >= 10 ? 100 : 50))));
 
+    // Horizontal width coverage of the full sentence + vertical baseline match
     let ux0 = 1, ux1 = 0, uy0 = 1, uy1 = 0;
     for (const st of cState.strokes) {
       for (const [px, py] of st) {
@@ -3944,19 +3952,21 @@
     }
     const uSpanW = Math.max(0, ux1 - ux0);
     const uMidY = (uy0 + uy1) / 2;
-    const wFit = Math.min(1, uSpanW / 0.28);
-    const yFit = 1 - Math.min(1, Math.abs(uMidY - 0.52) * 1.6);
-    const alignScore = Math.round(Math.min(100, Math.max(60, (wFit * 0.5 + yFit * 0.5) * 100)));
+    const wFit = Math.min(1, uSpanW / 0.65);
+    const yFit = Math.max(0, 1 - Math.abs(uMidY - 0.52) * 2.4);
+    const alignScore = Math.round(Math.min(100, Math.max(10, (wFit * 0.6 + yFit * 0.4) * 100)));
 
     const totalScore = Math.round(covScore * 0.45 + flowScore * 0.25 + alignScore * 0.30);
-    const grade = totalScore >= 88 ? '최상 일치 (A+)'
-      : totalScore >= 75 ? '높은 일치 (A)'
-      : totalScore >= 60 ? '양호 일치 (B)'
-      : '연습 필요 (C)';
+    const grade = totalScore >= 85 ? '정확 일치 (A+)'
+      : totalScore >= 70 ? '높은 일치 (A)'
+      : totalScore >= 50 ? '부분 일치 (B)'
+      : '불일치 · 재도전 (C)';
 
-    const tip = totalScore >= 75
-      ? '아이폰 기본 서체의 획 위치와 문장 흐름을 안정적으로 따라 썼어요!'
-      : '가이드 크기를 조절해 가며 획을 문장 길이에 맞춰 천천히 따라 써보세요.';
+    let tip = '';
+    if (refCov < 0.5) tip += '문장 전체 글자를 빠짐없이 따라 써야 커버리지 점수가 올라갑니다. ';
+    if (precision < 0.55) tip += '가이드 획 바깥으로 벗어난 선이 많아요. 가이드 선 위에 정확히 겹쳐 써보세요. ';
+    if (wFit < 0.6) tip += '한 글자만 쓰지 말고 문장 끝까지 가로 길이를 맞춰 필사해 보세요.';
+    if (!tip) tip = '가이드 크기·위치와 획 흐름이 아이폰 기본 서체와 정확히 일치합니다!';
 
     cState.lastScore = { totalScore, grade, covScore, flowScore, alignScore, tip, quote: curLine };
     $('classicsScoreVal').textContent = `${totalScore}점`;
@@ -3976,17 +3986,20 @@
     cmpCtx.clearRect(0, 0, w, h);
     const lines = getActiveClassicsLines();
 
+    const gScale = (Number(cState.guideScale) || 100) / 100;
     cmpCtx.save();
     cmpCtx.globalAlpha = 0.34;
     cmpCtx.fillStyle = '#E11D48';
     cmpCtx.textBaseline = 'middle';
     if (cState.mode === 'single') {
-      cmpCtx.font = '700 32px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif';
+      const px = Math.round(32 * gScale);
+      cmpCtx.font = `700 ${px}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif`;
       cmpCtx.textAlign = 'center';
       cmpCtx.fillText(lines[cState.lineIdx], w * 0.5, h * 0.52);
     } else {
       const lh = Math.max(14, (h - 20) / Math.max(1, lines.length));
-      cmpCtx.font = `600 ${Math.min(18, Math.round(lh * 0.72))}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif`;
+      const px = Math.max(11, Math.round(Math.min(18, lh * 0.72) * gScale));
+      cmpCtx.font = `600 ${px}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif`;
       cmpCtx.textAlign = 'left';
       lines.forEach((ln, idx) => cmpCtx.fillText(ln, 18, 14 + lh * (idx + 0.5)));
     }
@@ -4058,6 +4071,7 @@
         cState.guideScale = Number(e.target.value) || 100;
         $('classicsSizeVal').textContent = cState.guideScale + '%';
         renderClassicsGuide();
+        drawOverlayComparison();
       });
     }
     if ($('classicsOpacityRange')) {
