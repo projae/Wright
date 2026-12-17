@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>손글씨 스튜디오 · 한글·영어 TTF 제작</title>
-<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=52670"></script>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=53004"></script>
 <script>
   /* =====================================================================
    * [드라이브 업로드 주소 설정]
@@ -615,7 +615,8 @@
   }
 
   .classics-pad-stage {
-    position: relative; width: 100%; height: 330px; border-radius: 20px;
+    position: relative; width: 100%; max-width: 440px; aspect-ratio: 1 / 1; margin: 0 auto;
+    border-radius: 20px;
     background: linear-gradient(160deg, rgba(255,255,255,0.96), rgba(246,243,253,0.92));
     border: 1.5px solid var(--border-strong);
     box-shadow: inset 0 2px 8px rgba(34, 30, 68, 0.03), 0 8px 22px rgba(34, 30, 68, 0.05);
@@ -624,7 +625,7 @@
   [data-theme="dark"] .classics-pad-stage {
     background: linear-gradient(160deg, rgba(26,29,42,0.94), rgba(18,20,31,0.96));
   }
-  .classics-pad-stage.full-page { height: 460px; }
+  .classics-pad-stage.full-page { max-width: 480px; aspect-ratio: 1 / 1; height: auto; }
 
   .classics-guide-layer {
     position: absolute; inset: 0; pointer-events: none; user-select: none;
@@ -634,9 +635,9 @@
   }
   [data-theme="dark"] .classics-guide-layer { color: #9BA0B2; }
   .classics-guide-layer.single-mode {
-    align-items: center; text-align: center;
-    font-size: calc(clamp(22px, 3.8vw, 34px) * var(--guide-scale, 1));
-    font-weight: 700; letter-spacing: -0.02em; line-height: 1.45;
+    align-items: center; text-align: center; padding: 18px 22px;
+    font-size: calc(clamp(18px, 3.1vw, 28px) * var(--guide-scale, 1));
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.42;
   }
   .classics-guide-layer.page-mode {
     justify-content: flex-start; gap: 8px; padding-top: 22px;
@@ -685,7 +686,8 @@
     padding: 10px; margin-bottom: 12px;
   }
   .overlay-compare-box canvas {
-    width: 100%; height: 150px; border-radius: 11px; background: var(--paper); display: block;
+    width: 100%; max-width: 280px; aspect-ratio: 1 / 1; height: auto; margin: 0 auto;
+    border-radius: 11px; background: var(--paper); display: block;
   }
   .ai-feedback-text {
     font-size: 12.5px; line-height: 1.58; color: var(--text-sub);
@@ -1272,7 +1274,7 @@
             <div class="card-head" style="margin-bottom:6px;">
               <span style="font-size:11.5px;font-weight:800;">아이폰 기본폰트(빨강) vs 내 필사(보라) 겹쳐 보기</span>
             </div>
-            <canvas id="classicsCompareCanvas" width="640" height="220"></canvas>
+            <canvas id="classicsCompareCanvas" width="440" height="440"></canvas>
           </div>
 
           <p class="ai-feedback-text" id="classicsFeedbackText">
@@ -3908,35 +3910,55 @@
 
   function getExactGuideMetrics() {
     const stage = $('classicsPadStage');
-    const sw = stage ? Math.max(260, stage.clientWidth || 720) : 720;
-    const sh = stage ? Math.max(200, stage.clientHeight || 330) : 330;
+    const side = stage ? Math.max(240, stage.clientWidth || 440) : 440;
     const gScale = (Number(cState.guideScale) || 100) / 100;
     const lines = getActiveClassicsLines();
     const curLine = lines[cState.lineIdx] || '';
 
     if (cState.mode === 'single') {
-      const basePx = Math.min(34, Math.max(22, sw * 0.038));
+      // Fits cleanly inside 1:1 square with wrapping
+      const basePx = Math.min(30, Math.max(18, side * 0.066));
       const px = basePx * gScale;
       return {
         mode: 'single',
         text: curLine,
-        fontPxNormY: px / sh,
+        fontPxNorm: px / side,
+        lineHeightNorm: (px * 1.42) / side,
         cxNorm: 0.5,
         cyNorm: 0.5
       };
     } else {
-      const basePx = 16 * gScale;
-      const lineStepPx = (basePx * 1.58) + 8;
+      const basePx = 13.5 * gScale;
+      const lhPx = basePx * 1.48;
+      const gapPx = 4;
       return {
         mode: 'page',
         lines,
         activeIdx: cState.lineIdx,
-        fontPxNormY: basePx / sh,
-        stepNormY: lineStepPx / sh,
-        padXNorm: 26 / sw,
-        startYNorm: (22 + (basePx * 1.58) * 0.5) / sh
+        fontPxNorm: basePx / side,
+        stepNorm: (lhPx + gapPx) / side,
+        padXNorm: 18 / side,
+        startYNorm: (16 + lhPx * 0.5) / side
       };
     }
+  }
+
+  function wrapLineForSquare(ctx2d, text, maxW) {
+    const chars = Array.from(String(text || ''));
+    if (!chars.length) return [''];
+    const out = [];
+    let cur = '';
+    for (const ch of chars) {
+      const test = cur + ch;
+      if (ctx2d.measureText(test).width > maxW && cur.length > 0) {
+        out.push(cur);
+        cur = ch;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) out.push(cur);
+    return out;
   }
 
   function renderNormalizedReference(ctx2d, w, h, strokeColor = '#14151E', alpha = 1) {
@@ -3947,16 +3969,22 @@
     ctx2d.textBaseline = 'middle';
 
     if (m.mode === 'single') {
-      const pxH = Math.max(12, Math.round(m.fontPxNormY * h));
-      ctx2d.font = `700 ${pxH}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif`;
+      const px = Math.max(11, Math.round(m.fontPxNorm * h));
+      const lh = Math.max(15, Math.round(m.lineHeightNorm * h));
+      ctx2d.font = `700 ${px}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif`;
       ctx2d.textAlign = 'center';
-      ctx2d.fillText(m.text, w * m.cxNorm, h * m.cyNorm);
+      const wrapped = wrapLineForSquare(ctx2d, m.text, w * 0.86);
+      const totalH = lh * wrapped.length;
+      const topY = h * m.cyNorm - totalH / 2 + lh / 2;
+      wrapped.forEach((wl, i) => {
+        ctx2d.fillText(wl, w * m.cxNorm, topY + i * lh);
+      });
     } else {
-      const pxH = Math.max(9, Math.round(m.fontPxNormY * h));
-      ctx2d.font = `600 ${pxH}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif`;
+      const px = Math.max(8, Math.round(m.fontPxNorm * h));
+      ctx2d.font = `600 ${px}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif`;
       ctx2d.textAlign = 'left';
       m.lines.forEach((ln, idx) => {
-        const yPos = (m.startYNorm + idx * m.stepNormY) * h;
+        const yPos = (m.startYNorm + idx * m.stepNorm) * h;
         if (yPos < h - 4) ctx2d.fillText(ln, w * m.padXNorm, yPos);
       });
     }
