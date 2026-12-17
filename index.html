@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>손글씨 스튜디오 · 나만의 한글 TTF 제작</title>
-<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=41364"></script>
+<title>손글씨 스튜디오 · 한글·영어 TTF 제작</title>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=41888"></script>
 <script>
   /* =====================================================================
    * [드라이브 업로드 주소 설정]
@@ -41,12 +41,12 @@
     --danger: #B42318;
     --danger-soft: rgba(180, 35, 24, 0.08);
     --paper: #FFFFFF;
-    --grid-line: rgba(20, 20, 18, 0.11);
+    --grid-line: rgba(20, 20, 18, 0.12);
+    --guide-base: rgba(184, 59, 40, 0.30);
     --shadow-card: 0 1px 2px rgba(20, 20, 18, 0.04), 0 8px 24px rgba(20, 20, 18, 0.035);
     --shadow-pop: 0 12px 32px rgba(20, 20, 18, 0.10);
     --shadow-pill: 0 1px 3px rgba(20, 20, 18, 0.09);
     --radius-card: 20px;
-    --radius-inner: 14px;
     --radius-btn: 11px;
     --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
     --font-serif: "AppleMyungjo", "NanumMyeongjo", "Batang", Georgia, serif;
@@ -81,6 +81,7 @@
     --danger-soft: rgba(240, 106, 92, 0.13);
     --paper: #141412;
     --grid-line: rgba(255, 255, 245, 0.12);
+    --guide-base: rgba(220, 93, 71, 0.38);
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.36), 0 10px 28px rgba(0, 0, 0, 0.24);
     --shadow-pop: 0 18px 40px rgba(0, 0, 0, 0.45);
     --shadow-pill: 0 1px 3px rgba(0, 0, 0, 0.35);
@@ -103,7 +104,7 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* ==================== 상단 스티키 헤더 & 탭 (겹침 없음) ==================== */
+  /* ==================== 상단 헤더 & 탭 ==================== */
   .site-header {
     position: sticky;
     top: 0;
@@ -114,7 +115,7 @@
     border-bottom: 1px solid var(--border);
   }
   .header-inner {
-    max-width: 1060px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 10px 18px;
     display: flex;
@@ -123,124 +124,48 @@
     gap: 14px;
     flex-wrap: wrap;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-seal {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: var(--primary);
-    color: var(--primary-text);
-    display: grid;
-    place-items: center;
-    font-family: var(--font-serif);
-    font-size: 17px;
-    font-weight: 700;
-    position: relative;
-    flex-shrink: 0;
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--primary); color: var(--primary-text);
+    display: grid; place-items: center;
+    font-family: var(--font-serif); font-size: 17px; font-weight: 700;
+    position: relative; flex-shrink: 0;
   }
   .brand-seal::after {
-    content: "";
-    position: absolute;
-    right: -2px;
-    bottom: -2px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 2px solid var(--bg);
+    content: ""; position: absolute; right: -2px; bottom: -2px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg);
   }
-  .brand-copy {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .brand-copy h1 {
-    margin: 0;
-    font-size: 15.5px;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-  .brand-copy span {
-    font-size: 11px;
-    color: var(--text-muted);
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
+  .brand-copy { display: flex; flex-direction: column; min-width: 0; }
+  .brand-copy h1 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; white-space: nowrap; }
+  .brand-copy span { font-size: 11px; color: var(--text-muted); letter-spacing: -0.01em; white-space: nowrap; }
 
-  /* 상단 세그먼트 내비게이션 */
   .nav-tabs {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    padding: 3px;
-    border-radius: 11px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+    border-radius: 11px; background: var(--surface-muted); border: 1px solid var(--border);
   }
   .nav-btn {
-    border: none;
-    background: transparent;
-    color: var(--text-sub);
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 7px 13px;
-    border-radius: 8px;
-    cursor: pointer;
-    white-space: nowrap;
+    border: none; background: transparent; color: var(--text-sub);
+    font-family: inherit; font-size: 12.5px; font-weight: 700;
+    padding: 7px 13px; border-radius: 8px; cursor: pointer; white-space: nowrap;
     transition: background .16s ease, color .16s ease, box-shadow .16s ease;
   }
   .nav-btn:hover { color: var(--text); }
-  .nav-btn.active {
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: var(--shadow-pill);
-  }
+  .nav-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-pill); }
 
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
+  .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 10px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text-sub);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+    border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    color: var(--text-sub); background: var(--surface); border: 1px solid var(--border); white-space: nowrap;
   }
-  .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--warn);
-  }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
   .status-dot.ready { background: var(--ok); }
-
   .icon-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
+    width: 34px; height: 34px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    display: grid; place-items: center; cursor: pointer;
     transition: background .15s ease, transform .14s ease;
   }
   .icon-btn:hover { background: var(--surface-muted); }
@@ -248,17 +173,8 @@
 
   @media (max-width: 820px) {
     .header-inner { padding: 10px 14px; gap: 10px; }
-    .nav-tabs {
-      order: 3;
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
-    .nav-btn {
-      padding: 8px 4px;
-      font-size: 12px;
-      text-align: center;
-    }
+    .nav-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .nav-btn { padding: 8px 4px; font-size: 12px; text-align: center; }
   }
   @media (max-width: 480px) {
     .brand-copy span { display: none; }
@@ -266,651 +182,238 @@
   }
 
   /* ==================== 메인 컨테이너 ==================== */
-  .app-shell {
-    max-width: 1060px;
-    margin: 0 auto;
-    padding: 20px 18px 48px;
-  }
-
+  .app-shell { max-width: 1080px; margin: 0 auto; padding: 20px 18px 48px; }
   .view { display: none; animation: fadeIn .22s cubic-bezier(.2,.8,.2,1); }
   .view.active { display: block; }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
-    padding: 20px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 20px;
   }
   .card + .card { margin-top: 16px; }
-
-  .card-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .card-head h2 {
-    margin: 0;
-    font-size: 15.5px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .card-note {
-    font-size: 12.5px;
-    color: var(--text-sub);
-    margin: 0;
-    line-height: 1.5;
-  }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .card-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .card-note { font-size: 12.5px; color: var(--text-sub); margin: 0; line-height: 1.5; }
 
   /* ==================== TAB 1: 글자 쓰기 ==================== */
-  .draw-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  @media (min-width: 880px) {
-    .draw-layout {
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-      align-items: start;
-    }
+  .draw-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 900px) {
+    .draw-layout { grid-template-columns: minmax(0, 1.00fr) minmax(0, 1.00fr); align-items: start; }
   }
 
-  /* 타겟 글자 헤더 (간결한 활자 견본 스타일) */
   .pad-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
   }
-  .target-group {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
+  .target-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .target-specimen {
-    width: 52px;
-    height: 52px;
-    border-radius: 12px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border-strong);
-    color: var(--text);
-    display: grid;
-    place-items: center;
-    font-family: var(--font-serif);
-    font-size: 30px;
-    font-weight: 700;
-    flex-shrink: 0;
-    position: relative;
+    width: 52px; height: 52px; border-radius: 12px;
+    background: var(--surface-muted); border: 1px solid var(--border-strong); color: var(--text);
+    display: grid; place-items: center; font-family: var(--font-serif); font-size: 30px; font-weight: 700;
+    flex-shrink: 0; position: relative;
   }
+  .target-specimen.is-en { font-family: var(--font-sans); font-size: 28px; }
   .target-specimen::before {
-    content: "";
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--accent);
+    content: ""; position: absolute; top: 5px; right: 5px;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
   }
-  .target-meta strong {
-    display: block;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-  }
-  .target-meta span {
-    display: block;
-    font-size: 12px;
-    color: var(--text-sub);
-    margin-top: 2px;
-  }
+  .target-meta strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .target-meta span { display: block; font-size: 12px; color: var(--text-sub); margin-top: 2px; }
 
-  .pad-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .save-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-muted);
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .save-label::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--ok);
-  }
+  .pad-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .save-label { font-size: 11px; font-weight: 600; color: var(--text-muted); display: inline-flex; align-items: center; gap: 5px; }
+  .save-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
   .grid-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-sub);
-    padding: 6px 10px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--surface-muted);
-    cursor: pointer;
-    user-select: none;
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    color: var(--text-sub); padding: 6px 10px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface-muted); cursor: pointer; user-select: none;
     transition: background .15s ease, color .15s ease, border-color .15s ease;
   }
   .grid-toggle input { display: none; }
-  .grid-toggle.active {
-    background: var(--surface);
-    color: var(--text);
-    border-color: var(--border-strong);
-  }
+  .grid-toggle.active { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
 
-  /* 순수 빈 캔버스 */
   .canvas-frame {
-    position: relative;
-    width: 100%;
-    max-width: 390px;
-    aspect-ratio: 1 / 1;
-    margin: 0 auto;
-    border-radius: 16px;
-    background: var(--paper);
-    border: 1.5px solid var(--border-strong);
-    box-shadow: inset 0 1px 4px rgba(20, 20, 18, 0.035);
-    overflow: hidden;
-    touch-action: none;
+    position: relative; width: 100%; max-width: 390px; aspect-ratio: 1 / 1; margin: 0 auto;
+    border-radius: 16px; background: var(--paper); border: 1.5px solid var(--border-strong);
+    box-shadow: inset 0 1px 4px rgba(20, 20, 18, 0.035); overflow: hidden; touch-action: none;
   }
-  @media (min-width: 880px) and (max-height: 790px) {
-    .canvas-frame { max-width: 332px; }
-  }
-  .canvas-frame canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-    cursor: crosshair;
-    touch-action: none;
-  }
+  @media (min-width: 900px) and (max-height: 800px) { .canvas-frame { max-width: 332px; } }
+  .canvas-frame canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
   .canvas-grid {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    color: var(--grid-line);
-    transition: opacity .18s ease;
+    position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    color: var(--grid-line); transition: opacity .18s ease;
   }
   .canvas-grid.show { opacity: 1; }
   .canvas-empty-note {
-    position: absolute;
-    bottom: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 11.5px;
-    color: var(--text-muted);
-    letter-spacing: -0.01em;
-    pointer-events: none;
-    white-space: nowrap;
-    transition: opacity .18s ease;
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    font-size: 11.5px; color: var(--text-muted); letter-spacing: -0.01em;
+    pointer-events: none; white-space: nowrap; transition: opacity .18s ease;
   }
   .canvas-empty-note.hidden { opacity: 0; }
 
-  /* 캔버스 툴바 */
   .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 14px;
-    max-width: 390px;
-    margin-left: auto;
-    margin-right: auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-top: 14px; max-width: 390px; margin-left: auto; margin-right: auto;
   }
-  @media (min-width: 880px) and (max-height: 790px) {
-    .toolbar { max-width: 332px; }
-  }
+  @media (min-width: 900px) and (max-height: 800px) { .toolbar { max-width: 332px; } }
   .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
 
-  /* ==================== 버튼 시스템 ==================== */
+  /* 버튼 */
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 9px 14px;
-    border-radius: var(--radius-btn);
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    cursor: pointer;
-    user-select: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 14px; border-radius: var(--radius-btn);
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
+    cursor: pointer; user-select: none;
     transition: transform .13s cubic-bezier(.2,.8,.2,1), background .15s ease, border-color .15s ease, opacity .15s ease;
   }
   .btn:hover:not(:disabled) { background: var(--surface-muted); }
   .btn:active:not(:disabled) { transform: scale(.97); }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 10px; }
-  .btn-ghost {
-    border-color: var(--border);
-    background: var(--surface-muted);
-    color: var(--text-sub);
-  }
+  .btn-ghost { border-color: var(--border); background: var(--surface-muted); color: var(--text-sub); }
   .btn-ghost:hover:not(:disabled) { background: var(--surface-hover); color: var(--text); }
-  .btn-primary {
-    background: var(--primary);
-    color: var(--primary-text);
-    border-color: var(--primary);
-  }
+  .btn-primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
   .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
-  .btn-accent {
-    background: var(--accent);
-    color: #FFFFFF;
-    border-color: var(--accent);
-  }
+  .btn-accent { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
   .btn-accent:hover:not(:disabled) { filter: brightness(0.94); }
-  .btn-danger-soft {
-    background: transparent;
-    color: var(--danger);
-    border-color: rgba(180, 35, 24, 0.24);
-  }
+  .btn-danger-soft { background: transparent; color: var(--danger); border-color: rgba(180, 35, 24, 0.24); }
   .btn-danger-soft:hover:not(:disabled) { background: var(--danger-soft); }
   .btn-full { width: 100%; padding: 13px 18px; font-size: 14px; border-radius: 12px; }
 
-  /* ==================== 실시간 조합 스트립 ==================== */
-  .combo-strip {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
-  .combo-label {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-sub);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  /* 실시간 조합 스트립 */
+  .combo-strip { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .combo-label { font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
   .combo-label span:last-child { font-weight: 500; color: var(--text-muted); font-size: 11.5px; }
-  .combo-row {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 7px;
-  }
+  .combo-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
   .combo-tile {
-    aspect-ratio: 1 / 1.08;
-    border-radius: 11px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 2px 3px;
+    aspect-ratio: 1 / 1.1; border-radius: 11px;
+    background: var(--surface-muted); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 2px 3px;
   }
-  .combo-tile svg { width: 32px; height: 32px; }
+  .combo-tile svg { width: 34px; height: 34px; }
   .combo-tile span { font-size: 10.5px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
 
-  /* ==================== 우측: 자모 인덱스 ==================== */
+  /* 우측: 문자 선택 인덱스 */
   .progress-wrap { margin-bottom: 14px; }
-  .progress-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 8px;
-  }
-  .progress-row strong {
-    font-size: 13.5px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-  .progress-row strong em {
-    font-style: normal;
-    color: var(--accent);
-  }
-  .progress-row span {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .progress-track {
-    width: 100%;
-    height: 5px;
-    border-radius: 999px;
-    background: var(--surface-muted);
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    border-radius: 999px;
-    background: var(--accent);
-    transition: width .28s cubic-bezier(.2,.8,.2,1);
-  }
+  .progress-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+  .progress-row strong { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .progress-row strong em { font-style: normal; color: var(--accent); }
+  .progress-row span { font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .progress-track { width: 100%; height: 5px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width .28s cubic-bezier(.2,.8,.2,1); }
 
-  .segmented {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3px;
-    padding: 3px;
-    border-radius: 11px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-    margin-bottom: 14px;
+  .segmented-4 {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px;
+    border-radius: 11px; background: var(--surface-muted); border: 1px solid var(--border); margin-bottom: 14px;
   }
   .seg-btn {
-    border: none;
-    background: transparent;
-    color: var(--text-sub);
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 8px 6px;
-    border-radius: 8px;
-    cursor: pointer;
+    border: none; background: transparent; color: var(--text-sub);
+    font-family: inherit; font-size: 12px; font-weight: 700;
+    padding: 8px 4px; border-radius: 8px; cursor: pointer; white-space: nowrap;
     transition: background .16s ease, color .16s ease, box-shadow .16s ease;
   }
-  .seg-btn.active {
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: var(--shadow-pill);
-  }
+  .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-pill); }
 
-  .jamo-grid {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 7px;
-  }
-  @media (max-width: 520px) {
-    .jamo-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  }
+  .jamo-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+  @media (max-width: 520px) { .jamo-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   .jamo-chip {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    border-radius: 11px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 3px;
+    position: relative; aspect-ratio: 1 / 1; border-radius: 11px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; padding: 3px;
     transition: transform .13s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
   }
   .jamo-chip:hover { background: var(--surface-muted); }
-  .jamo-chip.active {
-    border: 1.5px solid var(--accent);
-    background: var(--accent-soft);
-    box-shadow: 0 0 0 2px var(--accent-soft);
-  }
-  .jamo-chip.done {
-    background: var(--surface-muted);
-    border-color: var(--border-strong);
-  }
-  .jamo-chip.done.active {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-  }
-  .jamo-chip .lbl {
-    font-family: var(--font-sans);
-    font-size: 16.5px;
-    font-weight: 700;
-    line-height: 1;
-  }
-  .jamo-chip.done .lbl {
-    position: absolute;
-    top: 4px;
-    left: 5px;
-    font-size: 9.5px;
-    font-weight: 800;
-    color: var(--text-muted);
-  }
+  .jamo-chip.active { border: 1.5px solid var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .jamo-chip.done { background: var(--surface-muted); border-color: var(--border-strong); }
+  .jamo-chip.done.active { background: var(--accent-soft); border-color: var(--accent); }
+  .jamo-chip .lbl { font-family: var(--font-sans); font-size: 16px; font-weight: 700; line-height: 1; }
+  .jamo-chip.done .lbl { position: absolute; top: 4px; left: 5px; font-size: 9.5px; font-weight: 800; color: var(--text-muted); }
   .jamo-chip.done.active .lbl { color: var(--accent); }
-  .jamo-chip .thumb {
-    width: 68%;
-    height: 68%;
-    margin-top: 8px;
-  }
-  .jamo-chip .dot-ok {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--ok);
-  }
+  .jamo-chip .thumb { width: 68%; height: 68%; margin-top: 8px; }
+  .jamo-chip .dot-ok { position: absolute; top: 5px; right: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--ok); }
 
-  .panel-footer {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
-  .panel-actions {
-    display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .panel-desc {
-    margin: 0;
-    font-size: 12px;
-    color: var(--text-muted);
-    line-height: 1.55;
-  }
+  .panel-footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .panel-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; margin-bottom: 12px; }
+  .panel-desc { margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.58; }
   .panel-desc strong { color: var(--text-sub); }
 
   /* ==================== TAB 2: 미리보기 · 제출 ==================== */
-  .specimen-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
-  .paper-swatches {
-    display: inline-flex;
-    gap: 3px;
-    padding: 3px;
-    border-radius: 9px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-  }
-  .paper-btn {
-    border: none;
-    background: transparent;
-    color: var(--text-sub);
-    font-family: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-  .paper-btn.active {
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: var(--shadow-pill);
-  }
+  .specimen-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .paper-swatches { display: inline-flex; gap: 3px; padding: 3px; border-radius: 9px; background: var(--surface-muted); border: 1px solid var(--border); }
+  .paper-btn { border: none; background: transparent; color: var(--text-sub); font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+  .paper-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-pill); }
 
   .verify-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: var(--surface-muted);
-    color: var(--text-sub);
-    border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
+    padding: 5px 10px; border-radius: 999px; background: var(--surface-muted); color: var(--text-sub); border: 1px solid var(--border);
   }
-  .verify-badge.ok {
-    background: var(--ok-soft);
-    color: var(--ok);
-    border-color: rgba(30, 107, 75, 0.20);
-  }
+  .verify-badge.ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(30, 107, 75, 0.20); }
 
   .preview-board {
-    border-radius: 14px;
-    background-color: var(--paper);
-    border: 1px solid var(--border-strong);
-    padding: 22px 20px;
-    min-height: 136px;
-    margin-bottom: 14px;
-    overflow-x: auto;
+    border-radius: 14px; background-color: var(--paper); border: 1px solid var(--border-strong);
+    padding: 20px 18px; min-height: 132px; margin-bottom: 14px; overflow-x: auto;
   }
   .preview-board.paper-grid {
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 22px 22px;
   }
   .preview-board.paper-ruled {
     background-image: linear-gradient(to bottom, transparent 96%, var(--grid-line) 96%);
-    background-size: 100% 48px;
-    background-position: 0 20px;
+    background-size: 100% 50px; background-position: 0 18px;
   }
-  .preview-svg-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .preview-svg-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px;
-  }
-  .preview-font-verified {
-    font-size: 38px;
-    line-height: 1.42;
-    word-break: break-all;
-    white-space: pre-wrap;
-    color: var(--ink);
-  }
+  .preview-svg-lines { display: flex; flex-direction: column; gap: 10px; }
+  .preview-svg-line { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1px; min-height: 44px; }
+  .preview-font-verified { font-size: 40px; line-height: 1.45; word-break: break-all; white-space: pre-wrap; color: var(--ink); }
 
-  .field label {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-sub);
-    margin-bottom: 6px;
+  /* 어려운 조합 자동 점검표 */
+  .check-strip {
+    margin-bottom: 14px; padding: 12px 14px; border-radius: 12px;
+    background: var(--surface-muted); border: 1px solid var(--border);
   }
+  .check-strip-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+  .check-strip-head strong { font-size: 12px; font-weight: 800; color: var(--text); }
+  .check-strip-head span { font-size: 11px; color: var(--text-muted); }
+  .check-strip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .check-tile {
+    width: 44px; padding: 4px 2px 3px; border-radius: 8px;
+    background: var(--paper); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .check-tile svg { width: 32px; height: 32px; }
+  .check-tile span { font-size: 9.5px; color: var(--text-muted); margin-top: 1px; }
+
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
   .input, .textarea {
-    width: 100%;
-    font-family: inherit;
-    font-size: 14px;
-    color: var(--text);
-    background: var(--paper);
-    border: 1px solid var(--border-strong);
-    border-radius: 11px;
-    padding: 10px 13px;
-    outline: none;
-    transition: border-color .15s ease, box-shadow .15s ease;
+    width: 100%; font-family: inherit; font-size: 14px; color: var(--text);
+    background: var(--paper); border: 1px solid var(--border-strong); border-radius: 11px;
+    padding: 10px 13px; outline: none; transition: border-color .15s ease, box-shadow .15s ease;
   }
-  .input:focus, .textarea:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
+  .input:focus, .textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .textarea { resize: vertical; min-height: 74px; line-height: 1.5; }
 
-  .slider-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-top: 14px;
-  }
-  @media (min-width: 720px) {
-    .slider-row { grid-template-columns: repeat(3, 1fr); }
-  }
-  .slider-box {
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-  }
-  .slider-head {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    font-variant-numeric: tabular-nums;
-  }
+  .slider-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+  @media (min-width: 720px) { .slider-row { grid-template-columns: repeat(4, 1fr); } }
+  .slider-box { padding: 12px 13px; border-radius: 12px; background: var(--surface-muted); border: 1px solid var(--border); }
+  .slider-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
   .slider-head span:last-child { color: var(--accent); }
-  input[type="range"] {
-    width: 100%;
-    accent-color: var(--primary);
-    cursor: pointer;
-    height: 4px;
-  }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; height: 4px; }
 
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  @media (min-width: 720px) {
-    .form-grid.two { grid-template-columns: 1fr 1fr; }
-  }
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 720px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
 
-  .check-line {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12.5px;
-    color: var(--text-sub);
-    cursor: pointer;
-    user-select: none;
-    margin-top: 12px;
-  }
+  .check-line { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-sub); cursor: pointer; user-select: none; margin-top: 12px; }
   .check-line input { accent-color: var(--primary); width: 15px; height: 15px; margin: 0; }
 
-  .action-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-top: 16px;
-  }
-  .action-pair {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 9px;
-  }
-  @media (min-width: 600px) {
-    .action-pair { grid-template-columns: 1fr 1fr; }
-  }
+  .action-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
+  .action-pair { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  @media (min-width: 600px) { .action-pair { grid-template-columns: 1fr 1fr; } }
 
   .upload-status {
-    display: none;
-    padding: 12px 14px;
-    border-radius: 11px;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.5;
-    margin-top: 4px;
-    border: 1px solid transparent;
+    display: none; padding: 12px 14px; border-radius: 11px; font-size: 13px;
+    font-weight: 700; line-height: 1.5; margin-top: 4px; border: 1px solid transparent;
   }
   .upload-status.show { display: block; }
   .upload-status.loading { background: var(--surface-muted); color: var(--text); border-color: var(--border-strong); }
@@ -918,12 +421,8 @@
   .upload-status.err { background: var(--danger-soft); color: var(--danger); border-color: rgba(180, 35, 24, 0.22); }
 
   .url-inline-box {
-    display: none;
-    margin-top: 4px;
-    padding: 14px;
-    border-radius: 12px;
-    background: var(--warn-soft);
-    border: 1px solid rgba(154, 90, 18, 0.24);
+    display: none; margin-top: 4px; padding: 14px; border-radius: 12px;
+    background: var(--warn-soft); border: 1px solid rgba(154, 90, 18, 0.24);
   }
   .url-inline-box.show { display: block; }
   .url-inline-box p { margin: 0 0 8px; font-size: 12.5px; color: var(--text); line-height: 1.5; }
@@ -932,166 +431,72 @@
 
   /* ==================== TAB 3: 합치기 · 관리 ==================== */
   .dropzone {
-    border: 1.5px dashed var(--border-strong);
-    border-radius: 14px;
-    padding: 30px 18px;
-    text-align: center;
-    background: var(--surface-muted);
-    cursor: pointer;
+    border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 30px 18px;
+    text-align: center; background: var(--surface-muted); cursor: pointer;
     transition: border-color .16s ease, background .16s ease;
   }
-  .dropzone:hover, .dropzone.drag {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
+  .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
   .dropzone strong { display: block; font-size: 14px; margin-bottom: 4px; }
   .dropzone span { font-size: 12px; color: var(--text-sub); }
 
   .student-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
   .student-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 6px 11px;
-    border-radius: 999px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-    font-size: 12px;
-    font-weight: 700;
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px;
+    border-radius: 999px; background: var(--surface-muted); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 700;
   }
   .student-pill .swatch { width: 8px; height: 8px; border-radius: 50%; }
-  .student-pill button {
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    cursor: pointer;
-    font-size: 14px;
-    line-height: 1;
-    padding: 0 2px;
-  }
-  .merge-map-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-    gap: 7px;
-    margin-top: 12px;
-  }
+  .student-pill button { border: none; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 14px; line-height: 1; padding: 0 2px; }
+
+  .merge-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 7px; margin-top: 12px; }
   .merge-cell {
-    padding: 8px 5px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--paper);
-    text-align: center;
-    cursor: pointer;
+    padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--paper); text-align: center; cursor: pointer;
     transition: background .14s ease, border-color .14s ease;
   }
   .merge-cell:hover { background: var(--surface-muted); border-color: var(--border-strong); }
   .merge-cell .ch { font-size: 17px; font-weight: 800; line-height: 1.15; }
-  .merge-cell .who {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--text-sub);
-    margin-top: 3px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .merge-cell .who { font-size: 10px; font-weight: 600; color: var(--text-sub); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
-    margin: 12px 0 16px;
-  }
-  @media (min-width: 640px) {
-    .metrics-grid { grid-template-columns: repeat(4, 1fr); }
-  }
-  .metric-box {
-    padding: 14px;
-    border-radius: 12px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-  }
+  .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 12px 0 16px; }
+  @media (min-width: 640px) { .metrics-grid { grid-template-columns: repeat(4, 1fr); } }
+  .metric-box { padding: 14px; border-radius: 12px; background: var(--surface-muted); border: 1px solid var(--border); }
   .metric-box span { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
   .metric-box strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
-  /* ==================== TAB 4: 연결 · 설치 안내 ==================== */
+  /* ==================== TAB 4: 연결 · 설치 ==================== */
   .step-list { display: flex; flex-direction: column; gap: 10px; }
-  .step-item {
-    display: flex;
-    gap: 14px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border);
-  }
+  .step-item { display: flex; gap: 14px; padding: 14px 16px; border-radius: 14px; background: var(--surface-muted); border: 1px solid var(--border); }
   .step-num {
-    min-width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    color: var(--text);
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 12px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
+    min-width: 30px; height: 30px; border-radius: 8px; background: var(--surface);
+    border: 1px solid var(--border-strong); color: var(--text); font-family: var(--font-mono);
+    font-weight: 700; font-size: 12px; display: grid; place-items: center; flex-shrink: 0;
   }
   .step-item h3 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
   .step-item p { margin: 0; font-size: 12.5px; color: var(--text-sub); line-height: 1.55; }
   .code-pill {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    color: var(--accent);
-    word-break: break-all;
+    font-family: var(--font-mono); font-size: 11.5px; padding: 2px 6px; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--border-strong); color: var(--accent); word-break: break-all;
   }
 
   /* ==================== 토스트 & 모달 ==================== */
   .toast {
-    position: fixed;
-    bottom: 22px;
-    left: 50%;
-    transform: translate(-50%, 16px);
-    padding: 10px 16px;
-    border-radius: 10px;
-    background: var(--primary);
-    color: var(--primary-text);
-    font-size: 12.5px;
-    font-weight: 700;
-    box-shadow: var(--shadow-pop);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .2s ease, transform .2s cubic-bezier(.2,.8,.2,1);
-    z-index: 90;
-    max-width: 90vw;
-    text-align: center;
+    position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 16px);
+    padding: 10px 16px; border-radius: 10px; background: var(--primary); color: var(--primary-text);
+    font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-pop); opacity: 0;
+    pointer-events: none; transition: opacity .2s ease, transform .2s cubic-bezier(.2,.8,.2,1);
+    z-index: 90; max-width: 90vw; text-align: center;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(12, 12, 10, 0.45);
-    backdrop-filter: blur(4px);
-    display: none;
-    place-items: center;
-    padding: 20px;
-    z-index: 80;
+    position: fixed; inset: 0; background: rgba(12, 12, 10, 0.45); backdrop-filter: blur(4px);
+    display: none; place-items: center; padding: 20px; z-index: 80;
   }
   .modal-backdrop.show { display: grid; }
   .modal-card {
-    width: 100%;
-    max-width: 380px;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: var(--shadow-pop);
+    width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 18px; padding: 22px; box-shadow: var(--shadow-pop);
   }
   .modal-card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
   .modal-card p { margin: 0 0 18px; font-size: 13px; color: var(--text-sub); line-height: 1.55; }
@@ -1101,14 +506,13 @@
 </head>
 <body>
 
-<!-- 상단 스티키 헤더 & 탭 (캔버스 버튼 겹침 완전 제거) -->
 <header class="site-header">
   <div class="header-inner">
     <div class="brand">
       <div class="brand-seal" aria-hidden="true">글</div>
       <div class="brand-copy">
         <h1>손글씨 스튜디오</h1>
-        <span>자모 24자 조합 한글 폰트 제작소</span>
+        <span>한글 자모 24자 · 영어 A–Z, a–z TTF 제작소</span>
       </div>
     </div>
 
@@ -1143,7 +547,7 @@
           <div class="target-group">
             <div class="target-specimen" id="targetCharBadge">ㄱ</div>
             <div class="target-meta">
-              <strong id="targetCharName">자음 ㄱ</strong>
+              <strong id="targetCharName">한글 자음 ㄱ</strong>
               <span id="targetCharHint">예: 가 · 각 · 강</span>
             </div>
           </div>
@@ -1158,12 +562,8 @@
         </div>
 
         <div class="canvas-frame" id="canvasFrame">
-          <!-- 따라쓰기 가이드 글자 없음: 순수 빈 칸 -->
-          <svg class="canvas-grid" id="canvasGridSvg" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <rect x="12" y="12" width="76" height="76" fill="none" stroke="currentColor" stroke-width="0.45" stroke-dasharray="2 2"/>
-            <line x1="50" y1="8" x2="50" y2="92" stroke="currentColor" stroke-width="0.4" stroke-dasharray="2 2"/>
-            <line x1="8" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="0.4" stroke-dasharray="2 2"/>
-          </svg>
+          <!-- 따라쓰기 글자 없음! 위치 보조선만 선택적으로 표시 -->
+          <svg class="canvas-grid" id="canvasGridSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
           <canvas id="drawCanvas"></canvas>
           <div class="canvas-empty-note" id="canvasEmptyNote">내 평소 글씨 그대로 빈 칸에 써보세요</div>
         </div>
@@ -1183,28 +583,29 @@
         <div class="combo-strip">
           <div class="combo-label">
             <span>실시간 조합 확인</span>
-            <span id="comboSubLabel">방금 쓴 획이 이렇게 합쳐져요</span>
+            <span id="comboSubLabel">방금 쓴 획이 실제 위치대로 합쳐져요</span>
           </div>
           <div class="combo-row" id="comboRow"></div>
         </div>
       </div>
 
-      <!-- 우측: 자모 선택 인덱스 -->
+      <!-- 우측: 한글 자모 + 영어 대·소문자 선택 -->
       <div class="card">
         <div class="progress-wrap">
           <div class="progress-row">
-            <strong>필수 자모 <em><span id="reqDoneCount">0</span> / 24</em></strong>
-            <span id="optDoneLabel">숫자·기호(선택) 0 / 16</span>
+            <strong>한글 필수 <em><span id="reqDoneCount">0</span> / 24</em></strong>
+            <span id="enDoneLabel">영어 대·소 0 / 52</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="reqProgressFill"></div>
           </div>
         </div>
 
-        <div class="segmented">
+        <div class="segmented-4">
           <button class="seg-btn active" type="button" data-cat="cons">자음 14</button>
           <button class="seg-btn" type="button" data-cat="vowel">모음 10</button>
-          <button class="seg-btn" type="button" data-cat="extra">숫자·기호 16</button>
+          <button class="seg-btn" type="button" data-cat="upper">영어 대 26</button>
+          <button class="seg-btn" type="button" data-cat="lower">영어 소 26</button>
         </div>
 
         <div class="jamo-grid" id="jamoGrid"></div>
@@ -1215,7 +616,7 @@
             <button class="btn btn-primary" type="button" id="goSubmitBtn">미리보기 · 제출 →</button>
           </div>
           <p class="panel-desc">
-            자음 <strong>14자</strong>와 모음 <strong>10자</strong>만 쓰면 쌍자음(ㄲ·ㅆ)·이중모음(ㅐ·ㅘ·ㅝ)·겹받침까지 자동 조립되어 <strong>한글 완성형 11,172자</strong>가 담긴 <code>.ttf</code> 파일이 생성됩니다.
+            대충 작게 쓰거나 한쪽으로 치우쳐 써도, 조합할 때 <strong>각 글자 크기·정렬·획 두께를 자동으로 맞춰</strong> 초성·모음·받침이 서로 겹치지 않고 알아볼 수 있게 배치됩니다. 한글 <strong>24자</strong>로 완성형 <strong>11,172자</strong>가 만들어지며, <strong>영어 대·소문자 52자</strong>도 같은 폰트 안에 함께 담깁니다.
           </p>
         </div>
       </div>
@@ -1227,8 +628,8 @@
   <section class="view" id="view-export">
     <div class="card">
       <div class="card-head">
-        <h2>활자 견본 미리보기</h2>
-        <span class="verify-badge" id="verifyBadge">조합 엔진 미리보기</span>
+        <h2>완성본 미리보기 · 위치 보정</h2>
+        <span class="verify-badge" id="verifyBadge">실제 .ttf 동일 배치 미리보기</span>
       </div>
 
       <div class="specimen-toolbar">
@@ -1245,24 +646,37 @@
         <div class="preview-font-verified" id="previewFontVerified" style="display:none;"></div>
       </div>
 
+      <!-- 헷갈리기 쉬운 조합 자동 점검 -->
+      <div class="check-strip">
+        <div class="check-strip-head">
+          <strong>어려운 조합 겹침 자동 점검</strong>
+          <span>쌍자음 · 이중모음 · 겹받침 · 영문 베이스라인 확인</span>
+        </div>
+        <div class="check-strip-row" id="checkStripRow"></div>
+      </div>
+
       <div class="field">
-        <label for="previewInput">미리보기 문장</label>
-        <textarea class="textarea" id="previewInput">가나다라마바사 다람쥐 헌 쳇바퀴에 타고파
-우리 동아리 손글씨 폰트 테스트! 1234</textarea>
+        <label for="previewInput">미리보기 문장 (한글 + 영어)</label>
+        <textarea class="textarea" id="previewInput">가나다라마바사 꽃길만 걷자 괜찮아
+Hello World Abcdefg gjpqy</textarea>
       </div>
 
       <div class="slider-row">
         <div class="slider-box">
-          <div class="slider-head"><span>획 굵기</span><span id="strokeWidthVal">58</span></div>
-          <input type="range" id="strokeWidthRange" min="34" max="90" value="58">
+          <div class="slider-head"><span>획 굵기</span><span id="strokeWidthVal">52</span></div>
+          <input type="range" id="strokeWidthRange" min="30" max="82" value="52">
+        </div>
+        <div class="slider-box">
+          <div class="slider-head"><span>자모 간격</span><span id="jamoGapVal">4</span></div>
+          <input type="range" id="jamoGapRange" min="-14" max="36" value="4">
+        </div>
+        <div class="slider-box">
+          <div class="slider-head"><span>받침 크기</span><span id="jongScaleVal">100%</span></div>
+          <input type="range" id="jongScaleRange" min="80" max="115" value="100">
         </div>
         <div class="slider-box">
           <div class="slider-head"><span>자간</span><span id="trackingVal">20</span></div>
           <input type="range" id="trackingRange" min="-60" max="140" value="20">
-        </div>
-        <div class="slider-box">
-          <div class="slider-head"><span>글자 크기 비율</span><span id="scalePctVal">100%</span></div>
-          <input type="range" id="scalePctRange" min="82" max="112" value="100">
         </div>
       </div>
     </div>
@@ -1318,7 +732,7 @@
     <div class="card">
       <div class="card-head">
         <h2>합작 폰트(키메라체) 병합</h2>
-        <span class="card-note">모아둔 .json 파일 일괄 결합</span>
+        <span class="card-note">모아둔 .json 파일 한글·영어 일괄 결합</span>
       </div>
 
       <div class="dropzone" id="mergeDropzone">
@@ -1340,7 +754,7 @@
             <button class="btn btn-ghost" style="flex:1;" type="button" id="clearMergeBtn">목록 비우기</button>
           </div>
         </div>
-        <p class="card-note">각 글자 칸을 누르면 작성 학생이 순서대로 바뀝니다.</p>
+        <p class="card-note">한글 자모 24자 기준 배정표입니다. 각 칸을 누르면 작성 학생이 바뀝니다. (영어 52자도 함께 섞여 저장됩니다.)</p>
         <div class="merge-map-grid" id="mergeMapGrid"></div>
         <div class="action-pair" style="margin-top:16px;">
           <button class="btn btn-primary" type="button" id="downloadMergeTtfBtn">합작 .ttf 저장</button>
@@ -1355,37 +769,35 @@
         <span class="card-note">브라우저 localStorage</span>
       </div>
       <div class="metrics-grid">
-        <div class="metric-box"><span>완성 자모</span><strong id="statChars">0 / 40</strong></div>
+        <div class="metric-box"><span>완성 글자</span><strong id="statChars">0 / 76</strong></div>
         <div class="metric-box"><span>총 획 수</span><strong id="statStrokes">0개</strong></div>
         <div class="metric-box"><span>좌표 수</span><strong id="statPoints">0점</strong></div>
         <div class="metric-box"><span>저장 용량</span><strong id="statBytes">0 KB</strong></div>
       </div>
       <div class="action-pair">
         <button class="btn btn-danger-soft" type="button" id="resetAllBtn">다음 학생 시작 (전체 비우기)</button>
-        <button class="btn btn-ghost" type="button" id="loadSampleBtn">데모 글씨 채워서 테스트</button>
+        <button class="btn btn-ghost" type="button" id="loadSampleBtn">데모 글씨 채워서 테스트 (한글+영어)</button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TAB 4: 연결 · 설치 안내 ==================== -->
+  <!-- ==================== TAB 4: 연결 · 설치 ==================== -->
   <section class="view" id="view-guide">
     <div class="card">
-      <div class="card-head">
-        <h2>작동 구조</h2>
-      </div>
+      <div class="card-head"><h2>작동 및 자동 보정 원리</h2></div>
       <div class="step-list">
         <div class="step-item">
           <div class="step-num">01</div>
           <div>
-            <h3>좌표 기반 자동 저장</h3>
-            <p>그림 파일이 아닌 <strong>(x, y) 숫자 좌표 배열</strong>로 현재 브라우저의 <span class="code-pill">localStorage</span>에 저장됩니다. 새로고침해도 유지됩니다.</p>
+            <h3>글자별 위치·크기·획 두께 자동 보정</h3>
+            <p>대충 작거나 치우쳐 그려도 각 글자의 실제 획 범위를 찾아 슬롯 안에 알맞게 맞춥니다. 특히 <strong>초성·모음·받침 사이에 획 굵기만큼 여유 여백을 먼저 확보</strong>해 겹침을 막고, 자모 변형용 9가지 비율 프리셋으로 가로·세로 획 두께가 찌그러지지 않게 컴파일합니다.</p>
           </div>
         </div>
         <div class="step-item">
           <div class="step-num">02</div>
           <div>
-            <h3>브라우저 내 .ttf 직접 생성</h3>
-            <p>자음 14자 + 모음 10자만 있으면 외부 서버 없이 TrueType(<strong>.ttf</strong>) 10개 테이블을 생성해 한글 11,172자를 완성합니다. 획이 겹쳐도 흰 구멍이 생기지 않도록 외곽선 방향을 통일했습니다.</p>
+            <h3>한글 11,172자 + 영어 52자 동시 지원</h3>
+            <p>특수문자 없이 <strong>자음 14자 · 모음 10자 · 영어 대문자 26자 · 영어 소문자 26자</strong>로만 깔끔하게 구성했습니다. 영문은 대문자 높이·소문자 x-height·아랫획(<code>g j p q y</code>)과 가변 폭까지 자동으로 맞춰 줍니다.</p>
           </div>
         </div>
         <div class="step-item">
@@ -1399,9 +811,7 @@
     </div>
 
     <div class="card">
-      <div class="card-head">
-        <h2>드라이브 주소 설정</h2>
-      </div>
+      <div class="card-head"><h2>드라이브 주소 설정</h2></div>
       <p class="card-note" style="margin-bottom:10px;">
         현재 파일에 내장된 주소: <span class="code-pill" id="guideHardcodedUrl">없음</span><br>
         배포 주소를 영구 교체하려면 <code>index.html</code> 상단 <strong>13번째 줄</strong> <code>DRIVE_UPLOAD_URL</code> 값을 변경하세요.
@@ -1414,9 +824,7 @@
     </div>
 
     <div class="card">
-      <div class="card-head">
-        <h2>.ttf 설치 방법</h2>
-      </div>
+      <div class="card-head"><h2>.ttf 설치 방법</h2></div>
       <div class="step-list">
         <div class="step-item">
           <div class="step-num">W</div>
@@ -1453,49 +861,59 @@
 (() => {
   'use strict';
 
-  /* ==================== 상수 & 데이터 정의 ==================== */
+  /* ==================== 상수 & 문자 덱 (한글 자모 24 + 영어 52, 특수문자 제거) ==================== */
   const STORAGE_KEY = 'myhandfont_studio_v2';
   const CONS = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
   const VOWELS = ['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'];
-  const EXTRAS = ['0','1','2','3','4','5','6','7','8','9','.',',','!','?','~','-'];
+  const EN_UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const EN_LOWER = 'abcdefghijklmnopqrstuvwxyz'.split('');
   const REQUIRED = [...CONS, ...VOWELS];
-  const ALL_CHARS = [...REQUIRED, ...EXTRAS];
-  const VERT_VOWEL_SET = new Set(['ㅏ','ㅑ','ㅓ','ㅕ','ㅣ']);
-  const HORIZ_VOWEL_SET = new Set(['ㅗ','ㅛ','ㅜ','ㅠ','ㅡ']);
+  const EN_ALL = [...EN_UPPER, ...EN_LOWER];
+  const ALL_CHARS = [...REQUIRED, ...EN_ALL];
+
+  const VERT_SIMPLE = new Set(['ㅏ','ㅑ','ㅓ','ㅕ','ㅣ']);
+  const VERT_DBL = new Set(['ㅐ','ㅒ','ㅔ','ㅖ']);
+  const HORIZ_SIMPLE = new Set(['ㅗ','ㅛ','ㅜ','ㅠ','ㅡ']);
 
   const CHO_LIST = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
   const JUNG_LIST = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
   const JONG_LIST = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 
-  const COMPAT_DECOMP = {
-    'ㄲ': [['ㄱ',0,0,0.48,1],['ㄱ',0.52,0,1,1]],
-    'ㄸ': [['ㄷ',0,0,0.48,1],['ㄷ',0.52,0,1,1]],
-    'ㅃ': [['ㅂ',0,0,0.48,1],['ㅂ',0.52,0,1,1]],
-    'ㅆ': [['ㅅ',0,0,0.48,1],['ㅅ',0.52,0,1,1]],
-    'ㅉ': [['ㅈ',0,0,0.48,1],['ㅈ',0.52,0,1,1]],
-    'ㄳ': [['ㄱ',0,0,0.47,1],['ㅅ',0.53,0,1,1]],
-    'ㄵ': [['ㄴ',0,0,0.47,1],['ㅈ',0.53,0,1,1]],
-    'ㄶ': [['ㄴ',0,0,0.47,1],['ㅎ',0.53,0,1,1]],
-    'ㄺ': [['ㄹ',0,0,0.47,1],['ㄱ',0.53,0,1,1]],
-    'ㄻ': [['ㄹ',0,0,0.47,1],['ㅁ',0.53,0,1,1]],
-    'ㄼ': [['ㄹ',0,0,0.47,1],['ㅂ',0.53,0,1,1]],
-    'ㄽ': [['ㄹ',0,0,0.47,1],['ㅅ',0.53,0,1,1]],
-    'ㄾ': [['ㄹ',0,0,0.47,1],['ㅌ',0.53,0,1,1]],
-    'ㄿ': [['ㄹ',0,0,0.47,1],['ㅍ',0.53,0,1,1]],
-    'ㅀ': [['ㄹ',0,0,0.47,1],['ㅎ',0.53,0,1,1]],
-    'ㅄ': [['ㅂ',0,0,0.47,1],['ㅅ',0.53,0,1,1]],
-    'ㅐ': [['ㅏ',0,0,0.62,1],['ㅣ',0.68,0,1,1]],
-    'ㅒ': [['ㅑ',0,0,0.62,1],['ㅣ',0.68,0,1,1]],
-    'ㅔ': [['ㅓ',0,0,0.62,1],['ㅣ',0.68,0,1,1]],
-    'ㅖ': [['ㅕ',0,0,0.62,1],['ㅣ',0.68,0,1,1]],
-    'ㅘ': [['ㅗ',0,0.12,0.58,0.52],['ㅏ',0.52,0,1,1]],
-    'ㅙ': [['ㅗ',0,0.12,0.50,0.52],['ㅏ',0.46,0,0.78,1],['ㅣ',0.82,0,1,1]],
-    'ㅚ': [['ㅗ',0,0.12,0.62,0.52],['ㅣ',0.66,0,1,1]],
-    'ㅝ': [['ㅜ',0,0.42,0.56,0.85],['ㅓ',0.50,0,1,1]],
-    'ㅞ': [['ㅜ',0,0.42,0.48,0.85],['ㅓ',0.44,0,0.78,1],['ㅣ',0.82,0,1,1]],
-    'ㅟ': [['ㅜ',0,0.42,0.62,0.85],['ㅣ',0.66,0,1,1]],
-    'ㅢ': [['ㅡ',0,0.35,0.64,0.70],['ㅣ',0.66,0,1,1]]
+  const DOUBLE_C = {
+    'ㄲ':['ㄱ','ㄱ'], 'ㄸ':['ㄷ','ㄷ'], 'ㅃ':['ㅂ','ㅂ'], 'ㅆ':['ㅅ','ㅅ'], 'ㅉ':['ㅈ','ㅈ'],
+    'ㄳ':['ㄱ','ㅅ'], 'ㄵ':['ㄴ','ㅈ'], 'ㄶ':['ㄴ','ㅎ'], 'ㄺ':['ㄹ','ㄱ'], 'ㄻ':['ㄹ','ㅁ'],
+    'ㄼ':['ㄹ','ㅂ'], 'ㄽ':['ㄹ','ㅅ'], 'ㄾ':['ㄹ','ㅌ'], 'ㄿ':['ㄹ','ㅍ'], 'ㅀ':['ㄹ','ㅎ'],
+    'ㅄ':['ㅂ','ㅅ']
   };
+
+  // 등방성(획 두께 왜곡 최소화) 한글 변형 프리셋: [기준가로, 기준세로, 획굵기비율]
+  const VARIANTS = {
+    c_sq: [365, 390, 1.00], // 세로모음/복합모음 옆 초성
+    c_wd: [490, 255, 0.96], // 가로모음 위 초성, 홑받침
+    c_nr: [180, 345, 0.80], // 쌍자음(ㄲ,ㄸ,ㅃ,ㅆ,ㅉ) 한쪽
+    c_jw: [255, 225, 0.80], // 겹받침(ㄳ,ㄺ,ㄻ...) 한쪽
+    v_tl: [265, 620, 0.98], // 홑 세로모음(ㅏ,ㅑ,ㅓ,ㅕ,ㅣ)
+    v_tn: [195, 630, 0.88], // ㅐ,ㅒ,ㅔ,ㅖ 앞쪽 모음
+    v_ti: [115, 630, 0.88], // ㅐ,ㅒ,ㅔ,ㅖ 뒤쪽 ㅣ
+    v_hd: [705, 200, 0.95], // 넓은 가로모음(ㅗ,ㅛ,ㅜ,ㅠ,ㅡ)
+    v_hm: [415, 200, 0.92]  // 복합모음 속 ㅗ,ㅜ
+  };
+
+  // 영어 타이포그래피 높이 구간: [하단y, 상단y, 최대목표너비] (em=1000, baseline=0)
+  const EN_ZONES = {};
+  for (const c of EN_UPPER) {
+    EN_ZONES[c] = [0, 690, (c === 'M' || c === 'W') ? 560 : (c === 'I' ? 250 : 465)];
+  }
+  for (const c of EN_LOWER) {
+    if ('bdfhkl'.includes(c)) EN_ZONES[c] = [0, 690, c === 'l' ? 220 : 405];
+    else if (c === 't') EN_ZONES[c] = [0, 600, 315];
+    else if (c === 'i') EN_ZONES[c] = [0, 635, 210];
+    else if (c === 'j') EN_ZONES[c] = [-180, 635, 250];
+    else if ('gpqy'.includes(c)) EN_ZONES[c] = [-180, 465, 415];
+    else if ('mw'.includes(c)) EN_ZONES[c] = [0, 465, 555];
+    else if (c === 'r') EN_ZONES[c] = [0, 465, 305];
+    else EN_ZONES[c] = [0, 465, 405];
+  }
 
   const CHAR_HINTS = {
     'ㄱ':'예: 가 · 각 · 강', 'ㄴ':'예: 나 · 난 · 안', 'ㄷ':'예: 다 · 달 · 들',
@@ -1506,29 +924,25 @@
     'ㅏ':'예: 가 · 나 · 다', 'ㅑ':'예: 갸 · 냐 · 량', 'ㅓ':'예: 거 · 너 · 서',
     'ㅕ':'예: 겨 · 녀 · 병', 'ㅗ':'예: 고 · 노 · 도', 'ㅛ':'예: 교 · 뇨 · 요',
     'ㅜ':'예: 구 · 누 · 두', 'ㅠ':'예: 규 · 뉴 · 휴', 'ㅡ':'예: 그 · 느 · 글',
-    'ㅣ':'예: 기 · 니 · 미',
-    '0':'숫자 영 (선택)', '1':'숫자 일 (선택)', '2':'숫자 이 (선택)', '3':'숫자 삼 (선택)',
-    '4':'숫자 사 (선택)', '5':'숫자 오 (선택)', '6':'숫자 육 (선택)', '7':'숫자 칠 (선택)',
-    '8':'숫자 팔 (선택)', '9':'숫자 구 (선택)', '.':'마침표 (선택)', ',':'쉼표 (선택)',
-    '!':'느낌표 (선택)', '?':'물음표 (선택)', '~':'물결표 (선택)', '-':'하이픈 (선택)'
+    'ㅣ':'예: 기 · 니 · 미'
   };
 
   const COMBO_SAMPLES = {
-    'ㄱ':['가','각','강','고','국','글'], 'ㄴ':['나','난','너','눈','안','한'],
-    'ㄷ':['다','단','달','도','둘','들'], 'ㄹ':['라','랑','로','룰','글','별'],
-    'ㅁ':['마','맘','머','모','물','봄'], 'ㅂ':['바','반','밥','보','불','집'],
-    'ㅅ':['사','산','서','소','수','웃'], 'ㅇ':['아','안','어','오','우','응'],
-    'ㅈ':['자','장','저','조','주','낮'], 'ㅊ':['차','창','처','초','춤','꽃'],
-    'ㅋ':['카','칸','커','코','쿠','키'], 'ㅌ':['타','탐','터','토','투','같'],
-    'ㅍ':['파','판','퍼','포','풀','잎'], 'ㅎ':['하','한','허','호','후','좋'],
-    'ㅏ':['가','나','다','라','마','사'], 'ㅑ':['갸','냐','댜','랴','샤','야'],
-    'ㅓ':['거','너','더','러','머','서'], 'ㅕ':['겨','녀','뎌','려','명','영'],
-    'ㅗ':['고','노','도','로','모','소'], 'ㅛ':['교','뇨','료','묘','쇼','요'],
-    'ㅜ':['구','누','두','루','무','수'], 'ㅠ':['규','뉴','류','뮤','슈','휴'],
-    'ㅡ':['그','느','드','르','므','스'], 'ㅣ':['기','니','디','리','미','시']
+    'ㄱ':['가','각','고','과','글','곽'], 'ㄴ':['나','난','너','눈','안','한'],
+    'ㄷ':['다','달','도','들','닭','두'], 'ㄹ':['라','랑','로','룰','글','별'],
+    'ㅁ':['마','맘','모','물','봄','명'], 'ㅂ':['바','반','밥','불','뷁','빵'],
+    'ㅅ':['사','산','소','수','쌍','쓔'], 'ㅇ':['아','안','어','오','우','응'],
+    'ㅈ':['자','장','저','조','주','낮'], 'ㅊ':['차','창','초','춤','꽃','빛'],
+    'ㅋ':['카','칸','코','쿠','키','큼'], 'ㅌ':['타','탐','터','토','투','같'],
+    'ㅍ':['파','판','포','풀','잎','평'], 'ㅎ':['하','한','호','희','좋','활'],
+    'ㅏ':['가','각','과','나','다','쌍'], 'ㅑ':['갸','냐','댜','량','샤','야'],
+    'ㅓ':['거','너','권','서','어','저'], 'ㅕ':['겨','녀','려','명','영','혀'],
+    'ㅗ':['고','곡','과','꽃','노','소'], 'ㅛ':['교','뇨','료','묘','쇼','요'],
+    'ㅜ':['구','국','권','귀','눈','두'], 'ㅠ':['규','뉴','류','뮤','쓔','휴'],
+    'ㅡ':['그','글','느','드','르','희'], 'ㅣ':['기','귀','니','디','희','시']
   };
 
-  // 문구·활자톤에 어울리는 차분한 팔레트
+  const TRICKY_CHECK_CHARS = ['가','각','강','개','게','고','곡','과','곽','권','귄','귀','글','꽃','닭','뷁','괜','희','쌍','빵','A','g','p','y'];
   const SWATCH_COLORS = ['#1A1A18','#B83B28','#1E6B4B','#2B4C7E','#8C5A1E','#5E4B73','#2D6B68','#964A5E'];
 
   /* ==================== 상태 ==================== */
@@ -1539,7 +953,7 @@
     glyphs: {},
     studentName: '',
     fontNameEn: '',
-    settings: { strokeWidth: 58, tracking: 20, scalePct: 100 },
+    settings: { strokeWidth: 52, jamoGap: 4, jongScale: 100, tracking: 20 },
     runtimeDriveUrl: '',
     showGrid: false,
     paperStyle: 'plain'
@@ -1573,19 +987,13 @@
     modalCallback = onConfirm;
     $('modalBackdrop').classList.add('show');
   }
-  function closeModal() {
-    $('modalBackdrop').classList.remove('show');
-    modalCallback = null;
-  }
+  function closeModal() { $('modalBackdrop').classList.remove('show'); modalCallback = null; }
   $('modalCancelBtn').addEventListener('click', closeModal);
   $('modalConfirmBtn').addEventListener('click', () => {
-    const cb = modalCallback;
-    closeModal();
+    const cb = modalCallback; closeModal();
     if (typeof cb === 'function') cb();
   });
-  $('modalBackdrop').addEventListener('click', e => {
-    if (e.target === $('modalBackdrop')) closeModal();
-  });
+  $('modalBackdrop').addEventListener('click', e => { if (e.target === $('modalBackdrop')) closeModal(); });
 
   function getActiveDriveUrl() {
     const hard = (typeof DRIVE_UPLOAD_URL === 'string' ? DRIVE_UPLOAD_URL : '').trim();
@@ -1603,10 +1011,7 @@
 
   function simpleHash(str) {
     let h = 2166136261 >>> 0;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619) >>> 0;
-    }
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
     return h.toString(36).toUpperCase().slice(0, 5).padStart(4, '0');
   }
 
@@ -1637,38 +1042,38 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object') {
-        if (parsed.theme === 'dark' || parsed.theme === 'light') state.theme = parsed.theme;
-        if (parsed.glyphs && typeof parsed.glyphs === 'object') state.glyphs = parsed.glyphs;
-        if (typeof parsed.studentName === 'string') state.studentName = parsed.studentName;
-        if (typeof parsed.fontNameEn === 'string') state.fontNameEn = parsed.fontNameEn;
-        if (parsed.settings) {
-          state.settings = {
-            strokeWidth: Math.min(90, Math.max(34, Number(parsed.settings.strokeWidth) || 58)),
-            tracking: Math.min(140, Math.max(-60, Number(parsed.settings.tracking) || 20)),
-            scalePct: Math.min(112, Math.max(82, Number(parsed.settings.scalePct) || 100))
-          };
+      const p = JSON.parse(raw);
+      if (!p || typeof p !== 'object') return;
+      if (p.theme === 'dark' || p.theme === 'light') state.theme = p.theme;
+      if (p.glyphs && typeof p.glyphs === 'object') {
+        // 기존에 저장된 한글 자모·영문 데이터는 유지하고 불필요 특수문자 키는 제외
+        const cleaned = {};
+        for (const ch of ALL_CHARS) {
+          if (Array.isArray(p.glyphs[ch]) && p.glyphs[ch].length) cleaned[ch] = p.glyphs[ch];
         }
-        if (typeof parsed.runtimeDriveUrl === 'string') state.runtimeDriveUrl = parsed.runtimeDriveUrl;
-        if (typeof parsed.showGrid === 'boolean') state.showGrid = parsed.showGrid;
-        if (['plain','grid','ruled'].includes(parsed.paperStyle)) state.paperStyle = parsed.paperStyle;
+        state.glyphs = cleaned;
       }
+      if (typeof p.studentName === 'string') state.studentName = p.studentName;
+      if (typeof p.fontNameEn === 'string') state.fontNameEn = p.fontNameEn;
+      if (p.settings) {
+        state.settings = {
+          strokeWidth: Math.min(82, Math.max(30, Number(p.settings.strokeWidth) || 52)),
+          jamoGap: Math.min(36, Math.max(-14, (p.settings.jamoGap !== undefined ? Number(p.settings.jamoGap) : 4))),
+          jongScale: Math.min(115, Math.max(80, Number(p.settings.jongScale) || 100)),
+          tracking: Math.min(140, Math.max(-60, (p.settings.tracking !== undefined ? Number(p.settings.tracking) : 20)))
+        };
+      }
+      if (typeof p.runtimeDriveUrl === 'string') state.runtimeDriveUrl = p.runtimeDriveUrl;
+      if (typeof p.showGrid === 'boolean') state.showGrid = p.showGrid;
+      if (['plain','grid','ruled'].includes(p.paperStyle)) state.paperStyle = p.paperStyle;
     } catch (e) { /* corrupted storage ignore */ }
   }
 
   function updateDriveBadge() {
     const hard = (typeof DRIVE_UPLOAD_URL === 'string' ? DRIVE_UPLOAD_URL : '').trim();
     const url = getActiveDriveUrl();
-    const dot = $('driveStatusDot');
-    const txt = $('driveStatusText');
-    if (url) {
-      dot.classList.add('ready');
-      txt.textContent = '드라이브 연결됨';
-    } else {
-      dot.classList.remove('ready');
-      txt.textContent = '드라이브 미설정';
-    }
+    $('driveStatusDot').classList.toggle('ready', !!url);
+    $('driveStatusText').textContent = url ? '드라이브 연결됨' : '드라이브 미설정';
     $('guideHardcodedUrl').textContent = hard ? (hard.slice(0, 48) + (hard.length > 48 ? '...' : '')) : '없음';
     $('guideUrlInput').value = state.runtimeDriveUrl || '';
   }
@@ -1689,112 +1094,271 @@
     document.querySelectorAll('.paper-btn').forEach(b => b.classList.toggle('active', b.dataset.paper === state.paperStyle));
   }
 
-  /* ==================== 한글 조합 엔진 (6가지 레이아웃) ==================== */
-  function subBox(parent, sx0, sy0, sx1, sy1) {
-    const [px0, py0, px1, py1] = parent;
-    const pw = px1 - px0, ph = py1 - py0;
-    return [px0 + sx0 * pw, py0 + sy0 * ph, px0 + sx1 * pw, py0 + sy1 * ph];
-  }
-
-  function expandJamo(ch, box) {
-    if (COMPAT_DECOMP[ch]) {
-      return COMPAT_DECOMP[ch].map(([p, x0, y0, x1, y1]) => [p, subBox(box, x0, y0, x1, y1)]);
+  /* ==================== 한글 6-레이아웃 & 자동 여백 보정 엔진 (SVG·TTF 공용) ==================== */
+  function placeConsonant(ch, box, baseVar, isJong, strokeR) {
+    const [x0, y0, x1, y1] = box;
+    if (DOUBLE_C[ch]) {
+      const [a, b] = DOUBLE_C[ch];
+      const w = x1 - x0;
+      const v = isJong ? 'c_jw' : 'c_nr';
+      const gap = Math.max(20, strokeR * 0.95);
+      const hw = (w - gap) / 2;
+      return [
+        { key: `${a}__${v}`, ch: a, box: [x0, y0, x0 + hw, y1], variant: v },
+        { key: `${b}__${v}`, ch: b, box: [x0 + hw + gap, y0, x1, y1], variant: v }
+      ];
     }
-    return [[ch, box]];
+    return [{ key: `${ch}__${baseVar}`, ch, box, variant: baseVar }];
   }
 
-  function getSyllableComponents(cho, jung, jong) {
-    const comps = [];
-    const hasJong = !!jong;
-    const pushAll = arr => { for (let i = 0; i < arr.length; i++) comps.push(arr[i]); };
+  function placeVowel(jung, box, hVar, strokeR) {
+    const [x0, y0, x1, y1] = box;
+    if (VERT_SIMPLE.has(jung)) {
+      return [{ key: `${jung}__v_tl`, ch: jung, box, variant: 'v_tl' }];
+    }
+    if (VERT_DBL.has(jung)) {
+      const base = { 'ㅐ':'ㅏ', 'ㅒ':'ㅑ', 'ㅔ':'ㅓ', 'ㅖ':'ㅕ' }[jung];
+      const gap = Math.max(22, strokeR * 1.05);
+      const rem = Math.max(80, (x1 - x0) - gap);
+      const bw = rem * 0.65;
+      return [
+        { key: `${base}__v_tn`, ch: base, box: [x0, y0, x0 + bw, y1], variant: 'v_tn' },
+        { key: 'ㅣ__v_ti', ch: 'ㅣ', box: [x0 + bw + gap, y0, x1, y1], variant: 'v_ti' }
+      ];
+    }
+    if (HORIZ_SIMPLE.has(jung)) {
+      return [{ key: `${jung}__${hVar}`, ch: jung, box, variant: hVar }];
+    }
+    return [];
+  }
 
-    if (['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅣ'].includes(jung)) {
+  function getHangulLayout(cho, jung, jong, settings) {
+    const strokeR = (Number(settings.strokeWidth) || 52) * 0.5;
+    const g = Number(settings.jamoGap) || 0;
+    const js = (Number(settings.jongScale) || 100) / 100;
+    const hGap = Math.max(18, 42 + g * 0.6);
+    const vGap = Math.max(16, 38 + g * 0.5);
+    const hasJong = !!jong;
+    const comps = [];
+    const push = arr => { for (let i = 0; i < arr.length; i++) comps.push(arr[i]); };
+
+    if (VERT_SIMPLE.has(jung)) {
       if (!hasJong) {
-        pushAll(expandJamo(cho, [70, 80, 480, 740]));
-        pushAll(expandJamo(jung, [495, 10, 855, 780]));
+        const vx0 = 548 + hGap * 0.35;
+        const cx1 = vx0 - hGap;
+        push(placeConsonant(cho, [82, 200, cx1, 635], 'c_sq', false, strokeR));
+        push(placeVowel(jung, [vx0, 48, 838, 755], 'v_hd', strokeR));
       } else {
-        pushAll(expandJamo(cho, [75, 315, 475, 755]));
-        pushAll(expandJamo(jung, [495, 275, 850, 785]));
-        pushAll(expandJamo(jong, [175, -50, 745, 250]));
+        const jh = 238 * js, jw = 560 * js, jy1 = -12 + jh;
+        const topY0 = jy1 + vGap + 10;
+        const vx0 = 548 + hGap * 0.35;
+        const cx1 = vx0 - hGap;
+        push(placeConsonant(cho, [88, topY0 + 34, cx1, 730], 'c_sq', false, strokeR));
+        push(placeVowel(jung, [vx0, topY0 - 4, 838, 765], 'v_hd', strokeR));
+        push(placeConsonant(jong, [460 - jw / 2, -12, 460 + jw / 2, jy1], 'c_wd', true, strokeR));
       }
-    } else if (HORIZ_VOWEL_SET.has(jung)) {
+    } else if (VERT_DBL.has(jung)) {
       if (!hasJong) {
-        pushAll(expandJamo(cho, [175, 345, 745, 770]));
-        pushAll(expandJamo(jung, [75, 35, 845, 315]));
+        const vx0 = 468 + hGap * 0.3;
+        const cx1 = vx0 - hGap * 0.85;
+        push(placeConsonant(cho, [68, 205, cx1, 625], 'c_sq', false, strokeR));
+        push(placeVowel(jung, [vx0, 48, 856, 755], 'v_hd', strokeR));
       } else {
-        pushAll(expandJamo(cho, [195, 470, 725, 780]));
-        pushAll(expandJamo(jung, [85, 250, 835, 455]));
-        pushAll(expandJamo(jong, [185, -55, 735, 225]));
+        const jh = 234 * js, jw = 560 * js, jy1 = -12 + jh;
+        const topY0 = jy1 + vGap + 8;
+        const vx0 = 470 + hGap * 0.3;
+        const cx1 = vx0 - hGap * 0.85;
+        push(placeConsonant(cho, [72, topY0 + 34, cx1, 730], 'c_sq', false, strokeR));
+        push(placeVowel(jung, [vx0, topY0 - 4, 856, 765], 'v_hd', strokeR));
+        push(placeConsonant(jong, [460 - jw / 2, -12, 460 + jw / 2, jy1], 'c_wd', true, strokeR));
+      }
+    } else if (HORIZ_SIMPLE.has(jung)) {
+      if (!hasJong) {
+        const vy1 = 315 - vGap * 0.25;
+        const cy0 = vy1 + vGap + 8;
+        push(placeConsonant(cho, [205, cy0, 715, 735], 'c_wd', false, strokeR));
+        push(placeVowel(jung, [95, 78, 825, vy1], 'v_hd', strokeR));
+      } else {
+        const jh = 226 * js, jw = 535 * js, jy1 = -15 + jh;
+        const vy0 = jy1 + vGap, vy1 = vy0 + 178, cy0 = vy1 + vGap;
+        push(placeConsonant(cho, [218, cy0, 702, 768], 'c_wd', false, strokeR));
+        push(placeVowel(jung, [108, vy0, 812, vy1], 'v_hd', strokeR));
+        push(placeConsonant(jong, [460 - jw / 2, -15, 460 + jw / 2, jy1], 'c_wd', true, strokeR));
       }
     } else {
+      const isDblV = (jung === 'ㅙ' || jung === 'ㅞ');
       if (!hasJong) {
-        pushAll(expandJamo(cho, [105, 415, 515, 770]));
+        const hx1 = (isDblV ? 446 : 506) - hGap * 0.12;
+        const vx0 = hx1 + hGap * 0.85;
+        const vy1 = 355 - vGap * 0.2;
+        const cy0 = vy1 + vGap;
+        let hBox = [72, 130, hx1, vy1];
+        let choBox = [96, cy0, hx1 - 6, 740];
+        const vBox = [vx0, 48, 858, 755];
+        let hVar = 'v_hm';
+        if (jung === 'ㅢ') {
+          hBox = [70, 215, hx1, 345];
+          choBox = [96, 345 + vGap + 10, hx1 - 6, 740];
+          hVar = 'v_hd';
+        }
+        push(placeConsonant(cho, choBox, 'c_sq', false, strokeR));
         if (jung === 'ㅘ' || jung === 'ㅙ' || jung === 'ㅚ') {
-          pushAll(expandJamo('ㅗ', [60, 115, 555, 385]));
-          if (jung === 'ㅘ') pushAll(expandJamo('ㅏ', [555, 10, 860, 780]));
-          else if (jung === 'ㅙ') {
-            pushAll(expandJamo('ㅏ', [540, 10, 720, 780]));
-            pushAll(expandJamo('ㅣ', [735, 10, 855, 780]));
-          } else pushAll(expandJamo('ㅣ', [600, 10, 845, 780]));
+          push(placeVowel('ㅗ', hBox, hVar, strokeR));
+          push(placeVowel({ 'ㅘ':'ㅏ', 'ㅙ':'ㅐ', 'ㅚ':'ㅣ' }[jung], vBox, hVar, strokeR));
         } else if (jung === 'ㅝ' || jung === 'ㅞ' || jung === 'ㅟ') {
-          pushAll(expandJamo('ㅜ', [60, 95, 555, 385]));
-          if (jung === 'ㅝ') pushAll(expandJamo('ㅓ', [550, 10, 860, 780]));
-          else if (jung === 'ㅞ') {
-            pushAll(expandJamo('ㅓ', [535, 10, 720, 780]));
-            pushAll(expandJamo('ㅣ', [735, 10, 855, 780]));
-          } else pushAll(expandJamo('ㅣ', [600, 10, 845, 780]));
+          push(placeVowel('ㅜ', hBox, hVar, strokeR));
+          push(placeVowel({ 'ㅝ':'ㅓ', 'ㅞ':'ㅔ', 'ㅟ':'ㅣ' }[jung], vBox, hVar, strokeR));
         } else {
-          pushAll(expandJamo('ㅡ', [60, 165, 575, 365]));
-          pushAll(expandJamo('ㅣ', [600, 10, 845, 780]));
+          push(placeVowel('ㅡ', hBox, hVar, strokeR));
+          push(placeVowel('ㅣ', vBox, hVar, strokeR));
         }
       } else {
-        pushAll(expandJamo(cho, [115, 485, 510, 780]));
-        if (jung === 'ㅘ' || jung === 'ㅙ' || jung === 'ㅚ') {
-          pushAll(expandJamo('ㅗ', [70, 265, 550, 470]));
-          if (jung === 'ㅘ') pushAll(expandJamo('ㅏ', [545, 255, 855, 785]));
-          else if (jung === 'ㅙ') {
-            pushAll(expandJamo('ㅏ', [535, 255, 720, 785]));
-            pushAll(expandJamo('ㅣ', [735, 255, 855, 785]));
-          } else pushAll(expandJamo('ㅣ', [595, 255, 845, 785]));
-        } else if (jung === 'ㅝ' || jung === 'ㅞ' || jung === 'ㅟ') {
-          pushAll(expandJamo('ㅜ', [70, 255, 550, 465]));
-          if (jung === 'ㅝ') pushAll(expandJamo('ㅓ', [545, 255, 855, 785]));
-          else if (jung === 'ㅞ') {
-            pushAll(expandJamo('ㅓ', [530, 255, 720, 785]));
-            pushAll(expandJamo('ㅣ', [735, 255, 855, 785]));
-          } else pushAll(expandJamo('ㅣ', [595, 255, 845, 785]));
-        } else {
-          pushAll(expandJamo('ㅡ', [70, 285, 565, 455]));
-          pushAll(expandJamo('ㅣ', [595, 255, 845, 785]));
+        const jh = 216 * js, jw = 550 * js, jy1 = -15 + jh;
+        const hy0 = jy1 + vGap, hy1 = hy0 + 170, cy0 = hy1 + vGap;
+        const hx1 = (isDblV ? 442 : 500) - hGap * 0.12;
+        const vx0 = hx1 + hGap * 0.85;
+        let hBox = [72, hy0, hx1, hy1];
+        const choBox = [96, cy0, hx1 - 6, 768];
+        const vBox = [vx0, hy0 - 12, 858, 768];
+        let hVar = 'v_hm';
+        if (jung === 'ㅢ') {
+          hBox = [72, hy0 + 20, hx1, hy1 - 20];
+          hVar = 'v_hd';
         }
-        pushAll(expandJamo(jong, [175, -55, 745, 230]));
+        push(placeConsonant(cho, choBox, 'c_sq', false, strokeR));
+        if (jung === 'ㅘ' || jung === 'ㅙ' || jung === 'ㅚ') {
+          push(placeVowel('ㅗ', hBox, hVar, strokeR));
+          push(placeVowel({ 'ㅘ':'ㅏ', 'ㅙ':'ㅐ', 'ㅚ':'ㅣ' }[jung], vBox, hVar, strokeR));
+        } else if (jung === 'ㅝ' || jung === 'ㅞ' || jung === 'ㅟ') {
+          push(placeVowel('ㅜ', hBox, hVar, strokeR));
+          push(placeVowel({ 'ㅝ':'ㅓ', 'ㅞ':'ㅔ', 'ㅟ':'ㅣ' }[jung], vBox, hVar, strokeR));
+        } else {
+          push(placeVowel('ㅡ', hBox, hVar, strokeR));
+          push(placeVowel('ㅣ', vBox, hVar, strokeR));
+        }
+        push(placeConsonant(jong, [460 - jw / 2, -15, 460 + jw / 2, jy1], 'c_wd', true, strokeR));
       }
     }
     return comps;
   }
 
-  function normalizeStrokes(strokes, isExtra = false) {
-    if (!strokes || !strokes.length) return [];
+  function getCompatLayout(ch, strokeR) {
+    if (DOUBLE_C[ch]) return placeConsonant(ch, [110, 120, 810, 660], 'c_wd', true, strokeR);
+    if (VERT_SIMPLE.has(ch)) return placeVowel(ch, [300, 48, 620, 755], 'v_tl', strokeR);
+    if (VERT_DBL.has(ch)) return placeVowel(ch, [220, 48, 700, 755], 'v_tl', strokeR);
+    if (HORIZ_SIMPLE.has(ch)) return placeVowel(ch, [100, 230, 820, 480], 'v_hd', strokeR);
+    if (['ㅘ','ㅙ','ㅚ','ㅝ','ㅞ','ㅟ','ㅢ'].includes(ch)) {
+      const hBox = [100, 160, 520, 380];
+      const vBox = [565, 50, 820, 745];
+      if (ch === 'ㅘ' || ch === 'ㅙ' || ch === 'ㅚ') {
+        return [...placeVowel('ㅗ', hBox, 'v_hm', strokeR), ...placeVowel({ 'ㅘ':'ㅏ', 'ㅙ':'ㅐ', 'ㅚ':'ㅣ' }[ch], vBox, 'v_hm', strokeR)];
+      }
+      if (ch === 'ㅝ' || ch === 'ㅞ' || ch === 'ㅟ') {
+        return [...placeVowel('ㅜ', hBox, 'v_hm', strokeR), ...placeVowel({ 'ㅝ':'ㅓ', 'ㅞ':'ㅔ', 'ㅟ':'ㅣ' }[ch], vBox, 'v_hm', strokeR)];
+      }
+      return [...placeVowel('ㅡ', [100, 225, 520, 345], 'v_hd', strokeR), ...placeVowel('ㅣ', vBox, 'v_hm', strokeR)];
+    }
+    if (CONS.includes(ch)) return placeConsonant(ch, [180, 115, 740, 675], 'c_sq', false, strokeR);
+    return [];
+  }
+
+  // 핵심: 획 굵기(inkR)를 안쪽으로 먼저 뺀 뒤 자모 형태에 맞게 중심 정렬/비율 보존 fitting
+  function fitJamoStrokes(rawStrokes, ch, box, inkR) {
+    if (!rawStrokes || !rawStrokes.length) return [];
     let minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity;
-    for (const st of strokes) {
+    for (const st of rawStrokes) {
       for (const p of st) {
         const x = p[0], y = 1000 - p[1];
-        if (x < minx) minx = x;
-        if (x > maxx) maxx = x;
-        if (y < miny) miny = y;
-        if (y > maxy) maxy = y;
+        if (x < minx) minx = x; if (x > maxx) maxx = x;
+        if (y < miny) miny = y; if (y > maxy) maxy = y;
       }
     }
     if (!isFinite(minx)) return [];
-    let w = maxx - minx, h = maxy - miny;
-    const cx = (minx + maxx) / 2, cy = (miny + maxy) / 2;
-    const minSpan = isExtra ? 320 : 360;
-    if (w < minSpan) { w = minSpan; minx = cx - w / 2; maxx = cx + w / 2; }
-    if (h < minSpan) { h = minSpan; miny = cy - h / 2; maxy = cy + h / 2; }
-    return strokes.map(st => st.map(p => [
-      ((p[0] - minx) / w) * 1000,
-      (((1000 - p[1]) - miny) / h) * 1000
+    const rw = Math.max(1, maxx - minx);
+    const rh = Math.max(1, maxy - miny);
+
+    const rawBW = Math.max(20, box[2] - box[0]);
+    const rawBH = Math.max(20, box[3] - box[1]);
+    const px = Math.min(inkR, rawBW * 0.28);
+    const py = Math.min(inkR, rawBH * 0.28);
+    const bx0 = box[0] + px, by0 = box[1] + py, bx1 = box[2] - px, by1 = box[3] - py;
+    const bw = Math.max(10, bx1 - bx0);
+    const bh = Math.max(10, by1 - by0);
+
+    let sx, sy, ox, oy;
+    if (ch === 'ㅣ') {
+      const maxW = bw * 0.45;
+      sy = bh / rh;
+      sx = Math.min(sy, maxW / rw);
+      ox = (bx0 + bx1) / 2 - (rw * sx) / 2;
+      oy = by0;
+    } else if (ch === 'ㅡ') {
+      const maxH = bh * 0.55;
+      sx = bw / rw;
+      sy = Math.min(sx, maxH / rh);
+      ox = bx0;
+      oy = (by0 + by1) / 2 - (rh * sy) / 2;
+    } else if (ch === 'ㅏ' || ch === 'ㅑ' || ch === 'ㅓ' || ch === 'ㅕ') {
+      sy = bh / rh;
+      const idealW = rw * sy;
+      if (idealW > bw) sx = bw / rw;
+      else if (idealW < bw * 0.48 && rw > 10) sx = Math.min((bw * 0.48) / rw, sy * 1.45);
+      else sx = sy;
+      ox = (ch === 'ㅏ' || ch === 'ㅑ') ? bx0 : bx1 - rw * sx;
+      oy = by0;
+    } else if (ch === 'ㅗ' || ch === 'ㅛ' || ch === 'ㅜ' || ch === 'ㅠ') {
+      sx = bw / rw;
+      const idealH = rh * sx;
+      if (idealH > bh) sy = bh / rh;
+      else if (idealH < bh * 0.50 && rh > 10) sy = Math.min((bh * 0.50) / rh, sx * 1.45);
+      else sy = sx;
+      ox = bx0;
+      oy = (ch === 'ㅗ' || ch === 'ㅛ') ? by0 : by1 - rh * sy;
+    } else {
+      const u = Math.min(bw / rw, bh / rh);
+      sx = Math.min(bw / rw, u * 1.38);
+      sy = Math.min(bh / rh, u * 1.38);
+      ox = (bx0 + bx1) / 2 - (rw * sx) / 2;
+      oy = (by0 + by1) / 2 - (rh * sy) / 2;
+    }
+
+    return rawStrokes.map(st => st.map(p => [
+      ox + (p[0] - minx) * sx,
+      oy + ((1000 - p[1]) - miny) * sy
     ]));
+  }
+
+  function fitEnglishStrokes(rawStrokes, ch, inkR) {
+    const zone = EN_ZONES[ch] || [0, 690, 460];
+    if (!rawStrokes || !rawStrokes.length) return { strokes: [], advW: 380, lsb: 0 };
+    const [y0, y1, maxW] = zone;
+    let minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity;
+    for (const st of rawStrokes) {
+      for (const p of st) {
+        const x = p[0], y = 1000 - p[1];
+        if (x < minx) minx = x; if (x > maxx) maxx = x;
+        if (y < miny) miny = y; if (y > maxy) maxy = y;
+      }
+    }
+    const rw = Math.max(1, maxx - minx);
+    const rh = Math.max(1, maxy - miny);
+    const pad = Math.min(inkR, (y1 - y0) * 0.22);
+    const iy0 = y0 + pad, iy1 = y1 - pad;
+    const ih = Math.max(20, iy1 - iy0);
+    const sy = ih / rh;
+    const twNat = rw * sy;
+    const minW = 'Iilj'.includes(ch) ? 60 : 140;
+    const tw = Math.max(Math.min(minW, maxW), Math.min(maxW * 1.05, twNat));
+    const sx = tw / rw;
+    const lsb = 'Iil'.includes(ch) ? 72 : 52;
+    const ox = lsb;
+    const oy = iy0;
+    const strokes = rawStrokes.map(st => st.map(p => [
+      ox + (p[0] - minx) * sx,
+      oy + ((1000 - p[1]) - miny) * sy
+    ]));
+    const advW = Math.round(lsb + tw + lsb + inkR * 0.85);
+    return { strokes, advW, lsb };
   }
 
   /* ==================== RDP 단순화 ==================== */
@@ -1802,35 +1366,30 @@
     if (!pts || pts.length <= 2) return pts ? pts.slice() : [];
     let maxDist = 0, idx = 0;
     const [x1, y1] = pts[0], [x2, y2] = pts[pts.length - 1];
-    const dx = x2 - x1, dy = y2 - y1;
-    const lenSq = dx * dx + dy * dy;
+    const dx = x2 - x1, dy = y2 - y1, lenSq = dx * dx + dy * dy;
     for (let i = 1; i < pts.length - 1; i++) {
       const [px, py] = pts[i];
       let d;
-      if (lenSq < 1e-6) {
-        d = Math.hypot(px - x1, py - y1);
-      } else {
+      if (lenSq < 1e-6) d = Math.hypot(px - x1, py - y1);
+      else {
         const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
         d = Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
       }
       if (d > maxDist) { maxDist = d; idx = i; }
     }
     if (maxDist > eps) {
-      const left = rdpSimplify(pts.slice(0, idx + 1), eps);
-      const right = rdpSimplify(pts.slice(idx), eps);
-      return left.slice(0, -1).concat(right);
+      return rdpSimplify(pts.slice(0, idx + 1), eps).slice(0, -1).concat(rdpSimplify(pts.slice(idx), eps));
     }
     return [pts[0], pts[pts.length - 1]];
   }
 
-  /* ==================== SVG 미리보기 헬퍼 ==================== */
+  /* ==================== SVG 실시간 렌더링 (TTF 엔진과 100% 동일 좌표) ==================== */
   function renderJamoThumbSvg(strokes) {
     if (!strokes || !strokes.length) return '';
     let paths = '';
     for (const st of strokes) {
-      if (st.length === 1) {
-        paths += `<circle cx="${st[0][0].toFixed(0)}" cy="${st[0][1].toFixed(0)}" r="46" fill="currentColor"/>`;
-      } else {
+      if (st.length === 1) paths += `<circle cx="${st[0][0].toFixed(0)}" cy="${st[0][1].toFixed(0)}" r="46" fill="currentColor"/>`;
+      else {
         const d = st.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(0)} ${p[1].toFixed(0)}`).join(' ');
         paths += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>`;
       }
@@ -1838,59 +1397,67 @@
     return `<svg class="thumb" viewBox="0 0 1000 1000" aria-hidden="true">${paths}</svg>`;
   }
 
-  function renderCharSvg(ch, glyphMap, size = 36, strokeW = 58) {
+  function renderCharSvg(ch, glyphMap, size = 36, settings = state.settings) {
+    const strokeR = (Number(settings.strokeWidth) || 52) * 0.5;
     const code = ch.charCodeAt(0);
-    let paths = '';
-    const addCompPath = (prim, box) => {
-      const stRaw = glyphMap[prim];
-      if (!stRaw || !stRaw.length) return false;
-      const isExtra = EXTRAS.includes(prim);
-      const norm = normalizeStrokes(stRaw, isExtra);
-      const [x0, y0, x1, y1] = box;
-      const sx = (x1 - x0) / 1000, sy = (y1 - y0) / 1000;
-      const swBoost = VERT_VOWEL_SET.has(prim) ? 1.24 : 1.0;
-      const effW = Math.max(26, strokeW * ((sx + sy) * 0.52) * swBoost);
-      for (const st of norm) {
-        const mapPt = p => [x0 + p[0] * sx, 850 - (y0 + p[1] * sy)];
+    if (ch === ' ') return `<span style="display:inline-block;width:${Math.round(size * 0.36)}px;"></span>`;
+
+    // English letters rendered with proportional width + real baseline/descender!
+    if (EN_ZONES[ch]) {
+      const enR = strokeR * 0.90;
+      const fitted = fitEnglishStrokes(glyphMap[ch], ch, enR);
+      if (!fitted.strokes.length) {
+        return `<span style="display:inline-flex;align-items:flex-end;justify-content:center;width:${Math.round(size * 0.52)}px;height:${size}px;font-size:${Math.round(size * 0.62)}px;color:var(--text-muted);padding-bottom:${Math.round(size * 0.14)}px;">${ch}</span>`;
+      }
+      const vbW = Math.max(180, fitted.advW);
+      const dispW = Math.max(10, Math.round(size * (vbW / 980)));
+      const lw = (enR * 2).toFixed(1);
+      let paths = '';
+      for (const st of fitted.strokes) {
         if (st.length === 1) {
-          const [cx, cy] = mapPt(st[0]);
-          paths += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(effW / 2).toFixed(1)}" fill="currentColor"/>`;
+          paths += `<circle cx="${st[0][0].toFixed(1)}" cy="${(850 - st[0][1]).toFixed(1)}" r="${enR.toFixed(1)}" fill="currentColor"/>`;
         } else {
-          const d = st.map((p, i) => {
-            const [cx, cy] = mapPt(p);
-            return `${i === 0 ? 'M' : 'L'}${cx.toFixed(1)} ${cy.toFixed(1)}`;
-          }).join(' ');
-          paths += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${effW.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+          const d = st.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)} ${(850 - p[1]).toFixed(1)}`).join(' ');
+          paths += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`;
         }
       }
-      return true;
-    };
+      return `<svg width="${dispW}" height="${size}" viewBox="0 0 ${vbW} 1060" aria-hidden="true" style="color:var(--ink);flex-shrink:0;">${paths}</svg>`;
+    }
 
+    let comps = [];
     if (code >= 0xAC00 && code <= 0xD7A3) {
       const idx = code - 0xAC00;
-      const ci = Math.floor(idx / 588);
-      const vi = Math.floor((idx % 588) / 28);
-      const fi = idx % 28;
-      for (const [prim, box] of getSyllableComponents(CHO_LIST[ci], JUNG_LIST[vi], JONG_LIST[fi])) {
-        addCompPath(prim, box);
-      }
+      comps = getHangulLayout(CHO_LIST[Math.floor(idx / 588)], JUNG_LIST[Math.floor((idx % 588) / 28)], JONG_LIST[idx % 28], settings);
     } else if (code >= 0x3131 && code <= 0x3163) {
-      for (const [prim, box] of expandJamo(ch, [100, 40, 820, 740])) addCompPath(prim, box);
-    } else if (EXTRAS.includes(ch)) {
-      addCompPath(ch, [150, 30, 770, 710]);
-    } else if (ch === ' ') {
-      return `<span style="display:inline-block;width:${Math.round(size * 0.42)}px;"></span>`;
+      comps = getCompatLayout(ch, strokeR);
     } else {
-      return `<span style="display:inline-flex;align-items:center;justify-content:center;width:${Math.round(size * 0.65)}px;height:${size}px;font-size:${Math.round(size * 0.62)}px;color:var(--text-muted);">${ch.replace(/</g,'&lt;')}</span>`;
+      return `<span style="display:inline-flex;align-items:center;justify-content:center;width:${Math.round(size * 0.52)}px;height:${size}px;font-size:${Math.round(size * 0.6)}px;color:var(--text-muted);">${ch.replace(/</g,'&lt;')}</span>`;
+    }
+
+    let paths = '';
+    for (const c of comps) {
+      const raw = glyphMap[c.ch];
+      if (!raw || !raw.length) continue;
+      const rEff = strokeR * VARIANTS[c.variant][2];
+      const fitted = fitJamoStrokes(raw, c.ch, c.box, rEff);
+      const lw = (rEff * 2).toFixed(1);
+      for (const st of fitted) {
+        if (st.length === 1) {
+          paths += `<circle cx="${st[0][0].toFixed(1)}" cy="${(850 - st[0][1]).toFixed(1)}" r="${rEff.toFixed(1)}" fill="currentColor"/>`;
+        } else {
+          const d = st.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)} ${(850 - p[1]).toFixed(1)}`).join(' ');
+          paths += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        }
+      }
     }
 
     if (!paths) {
-      return `<svg width="${size}" height="${size}" viewBox="0 0 920 1000" aria-hidden="true"><rect x="140" y="130" width="640" height="720" rx="80" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="26" stroke-dasharray="48 48"/></svg>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 920 1060" aria-hidden="true"><rect x="130" y="120" width="660" height="720" rx="80" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="26" stroke-dasharray="48 48"/></svg>`;
     }
-    return `<svg width="${size}" height="${size}" viewBox="0 0 920 1000" aria-hidden="true" style="color:var(--ink);flex-shrink:0;">${paths}</svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 920 1060" aria-hidden="true" style="color:var(--ink);flex-shrink:0;">${paths}</svg>`;
   }
 
-  /* ==================== 순수 JS TrueType(.ttf) 바이너리 컴파일러 ==================== */
+  /* ==================== 순수 JS TrueType(.ttf) 바이너리 컴파일러 (등방성 변형 프리셋 + 한글 11,172 + 영어 52) ==================== */
   function signedArea(pts) {
     let a = 0;
     for (let i = 0; i < pts.length; i++) {
@@ -1901,8 +1468,7 @@
   }
 
   function capsulePoly(x1, y1, x2, y2, r, segs = 4) {
-    const dx = x2 - x1, dy = y2 - y1;
-    const len = Math.hypot(dx, dy);
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
     let pts = [];
     if (len < 1e-4) {
       for (let i = 0; i < 8; i++) {
@@ -1934,48 +1500,54 @@
     return { buf, view: new DataView(buf), u8: new Uint8Array(buf) };
   }
 
+  function strokesToSimpleGlyph(fittedStrokes, r) {
+    const contours = [];
+    for (const st of fittedStrokes) {
+      if (!st.length) continue;
+      if (st.length === 1) {
+        const p = capsulePoly(st[0][0], st[0][1], st[0][0], st[0][1], r);
+        if (p) contours.push(p);
+      } else {
+        for (let i = 0; i < st.length - 1; i++) {
+          const p = capsulePoly(st[i][0], st[i][1], st[i + 1][0], st[i + 1][1], r);
+          if (p) contours.push(p);
+        }
+      }
+    }
+    return encodeSimpleGlyph(contours);
+  }
+
   function encodeSimpleGlyph(contours) {
     if (!contours.length) return { bytes: new Uint8Array(0), bbox: [0,0,0,0], pts: 0, cnt: 0 };
     let xmin = 32767, ymin = 32767, xmax = -32768, ymax = -32768, totalPts = 0;
     for (const c of contours) {
       totalPts += c.length;
       for (const p of c) {
-        if (p[0] < xmin) xmin = p[0];
-        if (p[1] < ymin) ymin = p[1];
-        if (p[0] > xmax) xmax = p[0];
-        if (p[1] > ymax) ymax = p[1];
+        if (p[0] < xmin) xmin = p[0]; if (p[1] < ymin) ymin = p[1];
+        if (p[0] > xmax) xmax = p[0]; if (p[1] > ymax) ymax = p[1];
       }
     }
-    const len = 10 + contours.length * 2 + 2 + totalPts + totalPts * 4;
-    const { view, u8 } = makeBufWriter(len);
+    const { view, u8 } = makeBufWriter(10 + contours.length * 2 + 2 + totalPts + totalPts * 4);
     let o = 0;
     view.setInt16(o, contours.length, false); o += 2;
-    view.setInt16(o, xmin, false); o += 2;
-    view.setInt16(o, ymin, false); o += 2;
-    view.setInt16(o, xmax, false); o += 2;
-    view.setInt16(o, ymax, false); o += 2;
+    view.setInt16(o, xmin, false); o += 2; view.setInt16(o, ymin, false); o += 2;
+    view.setInt16(o, xmax, false); o += 2; view.setInt16(o, ymax, false); o += 2;
     let endIdx = -1;
-    for (const c of contours) {
-      endIdx += c.length;
-      view.setUint16(o, endIdx, false); o += 2;
-    }
+    for (const c of contours) { endIdx += c.length; view.setUint16(o, endIdx, false); o += 2; }
     view.setUint16(o, 0, false); o += 2;
     for (let i = 0; i < totalPts; i++) u8[o++] = 0x01;
-    let px = 0;
-    for (const c of contours) for (const p of c) { view.setInt16(o, p[0] - px, false); o += 2; px = p[0]; }
-    let py = 0;
-    for (const c of contours) for (const p of c) { view.setInt16(o, p[1] - py, false); o += 2; py = p[1]; }
+    let px = 0; for (const c of contours) for (const p of c) { view.setInt16(o, p[0] - px, false); o += 2; px = p[0]; }
+    let py = 0; for (const c of contours) for (const p of c) { view.setInt16(o, p[1] - py, false); o += 2; py = p[1]; }
     return { bytes: u8, bbox: [xmin, ymin, xmax, ymax], pts: totalPts, cnt: contours.length };
   }
 
   function f2dot14(v) { return Math.max(-32768, Math.min(32767, Math.round(v * 16384))); }
 
   function encodeCompositeGlyph(rawComps, bboxes, ptsCnt, cntCnt) {
-    const valid = [];
-    for (const c of rawComps) {
+    const valid = rawComps.filter(c => {
       const b = bboxes[c.gid];
-      if (b && (b[2] > b[0] || b[3] > b[1])) valid.push(c);
-    }
+      return b && (b[2] > b[0] || b[3] > b[1]);
+    });
     if (!valid.length) return { bytes: new Uint8Array(0), bbox: [0,0,0,0], cpts: 0, ccnt: 0, elems: 0 };
 
     let gxmin = 32767, gymin = 32767, gxmax = -32768, gymax = -32768, cpts = 0, ccnt = 0;
@@ -1983,31 +1555,24 @@
       const b = bboxes[c.gid];
       const x0 = c.sx * b[0] + c.dx, x1 = c.sx * b[2] + c.dx;
       const y0 = c.sy * b[1] + c.dy, y1 = c.sy * b[3] + c.dy;
-      gxmin = Math.min(gxmin, Math.floor(Math.min(x0, x1)));
-      gxmax = Math.max(gxmax, Math.ceil(Math.max(x0, x1)));
-      gymin = Math.min(gymin, Math.floor(Math.min(y0, y1)));
-      gymax = Math.max(gymax, Math.ceil(Math.max(y0, y1)));
-      cpts += ptsCnt[c.gid] || 0;
-      ccnt += cntCnt[c.gid] || 0;
+      gxmin = Math.min(gxmin, Math.floor(Math.min(x0, x1))); gxmax = Math.max(gxmax, Math.ceil(Math.max(x0, x1)));
+      gymin = Math.min(gymin, Math.floor(Math.min(y0, y1))); gymax = Math.max(gymax, Math.ceil(Math.max(y0, y1)));
+      cpts += ptsCnt[c.gid] || 0; ccnt += cntCnt[c.gid] || 0;
     }
 
     const { view, u8 } = makeBufWriter(10 + valid.length * 12);
     let o = 0;
     view.setInt16(o, -1, false); o += 2;
-    view.setInt16(o, gxmin, false); o += 2;
-    view.setInt16(o, gymin, false); o += 2;
-    view.setInt16(o, gxmax, false); o += 2;
-    view.setInt16(o, gymax, false); o += 2;
+    view.setInt16(o, gxmin, false); o += 2; view.setInt16(o, gymin, false); o += 2;
+    view.setInt16(o, gxmax, false); o += 2; view.setInt16(o, gymax, false); o += 2;
     for (let i = 0; i < valid.length; i++) {
       const c = valid[i];
       let flags = 0x0001 | 0x0002 | 0x0040 | 0x0800;
       if (i < valid.length - 1) flags |= 0x0020;
       view.setUint16(o, flags, false); o += 2;
       view.setUint16(o, c.gid, false); o += 2;
-      view.setInt16(o, Math.round(c.dx), false); o += 2;
-      view.setInt16(o, Math.round(c.dy), false); o += 2;
-      view.setInt16(o, f2dot14(c.sx), false); o += 2;
-      view.setInt16(o, f2dot14(c.sy), false); o += 2;
+      view.setInt16(o, Math.round(c.dx), false); o += 2; view.setInt16(o, Math.round(c.dy), false); o += 2;
+      view.setInt16(o, f2dot14(c.sx), false); o += 2; view.setInt16(o, f2dot14(c.sy), false); o += 2;
     }
     return { bytes: u8, bbox: [gxmin, gymin, gxmax, gymax], cpts, ccnt, elems: valid.length };
   }
@@ -2018,9 +1583,8 @@
     let sum = 0;
     for (let i = 0; i < paddedLen; i += 4) {
       let word = 0;
-      if (i + 4 <= u8.length) {
-        word = view.getUint32(i, false);
-      } else {
+      if (i + 4 <= u8.length) word = view.getUint32(i, false);
+      else {
         for (let j = 0; j < 4; j++) word = (word << 8) | (i + j < u8.length ? u8[i + j] : 0);
         word = word >>> 0;
       }
@@ -2038,29 +1602,21 @@
       if (prev && cp === prev[1] + 1 && gid === prev[2] + (cp - prev[0])) prev[1] = cp;
       else ranges.push([cp, cp, gid]);
     }
-    const segCount = ranges.length + 1;
-    const segCountX2 = segCount * 2;
+    const segCount = ranges.length + 1, segCountX2 = segCount * 2;
     let maxPow2 = 1, entrySel = 0;
     while (maxPow2 * 2 <= segCount) { maxPow2 *= 2; entrySel++; }
-    const searchRange = maxPow2 * 2;
-    const rangeShift = segCountX2 - searchRange;
+    const searchRange = maxPow2 * 2, rangeShift = segCountX2 - searchRange;
     const subLen = 16 + 8 * segCount;
     const { view } = makeBufWriter(20 + subLen);
     let o = 0;
-    view.setUint16(o, 0, false); o += 2;
-    view.setUint16(o, 2, false); o += 2;
+    view.setUint16(o, 0, false); o += 2; view.setUint16(o, 2, false); o += 2;
     view.setUint16(o, 0, false); view.setUint16(o + 2, 3, false); view.setUint32(o + 4, 20, false); o += 8;
     view.setUint16(o, 3, false); view.setUint16(o + 2, 1, false); view.setUint32(o + 4, 20, false); o += 8;
-    view.setUint16(o, 4, false); o += 2;
-    view.setUint16(o, subLen, false); o += 2;
-    view.setUint16(o, 0, false); o += 2;
-    view.setUint16(o, segCountX2, false); o += 2;
-    view.setUint16(o, searchRange, false); o += 2;
-    view.setUint16(o, entrySel, false); o += 2;
-    view.setUint16(o, rangeShift, false); o += 2;
+    view.setUint16(o, 4, false); o += 2; view.setUint16(o, subLen, false); o += 2; view.setUint16(o, 0, false); o += 2;
+    view.setUint16(o, segCountX2, false); o += 2; view.setUint16(o, searchRange, false); o += 2;
+    view.setUint16(o, entrySel, false); o += 2; view.setUint16(o, rangeShift, false); o += 2;
     for (const r of ranges) { view.setUint16(o, r[1], false); o += 2; }
-    view.setUint16(o, 0xFFFF, false); o += 2;
-    view.setUint16(o, 0, false); o += 2;
+    view.setUint16(o, 0xFFFF, false); o += 2; view.setUint16(o, 0, false); o += 2;
     for (const r of ranges) { view.setUint16(o, r[0], false); o += 2; }
     view.setUint16(o, 0xFFFF, false); o += 2;
     for (const r of ranges) { view.setUint16(o, (r[2] - r[0]) & 0xFFFF, false); o += 2; }
@@ -2074,47 +1630,32 @@
     for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); arr[i] = c < 128 ? c : 63; }
     return arr;
   }
-
   function encodeUtf16Be(str) {
     const arr = new Uint8Array(str.length * 2);
-    for (let i = 0; i < str.length; i++) {
-      const c = str.charCodeAt(i);
-      arr[i * 2] = (c >> 8) & 0xFF;
-      arr[i * 2 + 1] = c & 0xFF;
-    }
+    for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); arr[i * 2] = (c >> 8) & 0xFF; arr[i * 2 + 1] = c & 0xFF; }
     return arr;
   }
 
   function buildNameTable(familyEn, familyKo) {
     const ps = familyEn.replace(/[^A-Za-z0-9-]/g, '').slice(0, 60) || 'MyHandFont';
-    const enMap = [
-      [0, 'Created with Handwriting Studio'],
-      [1, familyEn], [2, 'Regular'], [3, ps + '-1.0'],
-      [4, familyEn], [5, 'Version 1.0'], [6, ps]
-    ];
-    const koMap = [[1, familyKo], [2, 'Regular'], [4, familyKo]];
-    const recs = [], chunks = [];
-    let strOff = 0;
-    const add = (pid, eid, lid, nid, bytes) => {
-      recs.push([pid, eid, lid, nid, bytes.length, strOff]);
-      chunks.push(bytes); strOff += bytes.length;
-    };
+    const enMap = [[0,'Created with Handwriting Studio'],[1,familyEn],[2,'Regular'],[3,ps+'-1.0'],[4,familyEn],[5,'Version 1.0'],[6,ps]];
+    const koMap = [[1,familyKo],[2,'Regular'],[4,familyKo]];
+    const recs = [], chunks = []; let strOff = 0;
+    const add = (pid, eid, lid, nid, bytes) => { recs.push([pid, eid, lid, nid, bytes.length, strOff]); chunks.push(bytes); strOff += bytes.length; };
     for (const [nid, txt] of enMap) add(1, 0, 0, nid, encodeAscii(txt));
     for (const [nid, txt] of enMap) add(3, 1, 0x0409, nid, encodeUtf16Be(txt));
     for (const [nid, txt] of koMap) add(3, 1, 0x0412, nid, encodeUtf16Be(txt));
     const headerLen = 6 + 12 * recs.length;
     const { view, u8 } = makeBufWriter(headerLen + strOff);
     view.setUint16(0, 0, false); view.setUint16(2, recs.length, false); view.setUint16(4, headerLen, false);
-    let o = 6;
-    for (const r of recs) for (let i = 0; i < 6; i++) { view.setUint16(o, r[i], false); o += 2; }
+    let o = 6; for (const r of recs) for (let i = 0; i < 6; i++) { view.setUint16(o, r[i], false); o += 2; }
     for (const ch of chunks) { u8.set(ch, o); o += ch.length; }
     return u8;
   }
 
   function compileTTF(glyphMap, koName, enInput, settings) {
-    const strokeW = Number(settings.strokeWidth) || 58;
+    const strokeR = (Number(settings.strokeWidth) || 52) * 0.5;
     const tracking = Number(settings.tracking) || 20;
-    const scaleFactor = (Number(settings.scalePct) || 100) / 100;
     const baseAdv = Math.max(680, Math.round(920 + tracking));
 
     const familyKo = String(koName || '').trim() || '내손글씨';
@@ -2123,48 +1664,41 @@
     const glyphBytes = [], glyphMetrics = [], bboxes = [], ptsCnt = [], cntCnt = [];
     const cpToGid = {};
 
-    const nd = encodeSimpleGlyph([
-      [[60, 0], [60, 700], [440, 700], [440, 0]],
-      [[110, 50], [390, 50], [390, 650], [110, 650]]
-    ]);
-    glyphBytes.push(nd.bytes); glyphMetrics.push([500, 60]);
-    bboxes.push(nd.bbox); ptsCnt.push(nd.pts); cntCnt.push(nd.cnt);
+    // 0: .notdef
+    const nd = encodeSimpleGlyph([[[60,0],[60,700],[440,700],[440,0]],[[110,50],[390,50],[390,650],[110,650]]]);
+    glyphBytes.push(nd.bytes); glyphMetrics.push([500, 60]); bboxes.push(nd.bbox); ptsCnt.push(nd.pts); cntCnt.push(nd.cnt);
 
-    glyphBytes.push(new Uint8Array(0)); glyphMetrics.push([Math.round(350 + tracking * 0.4), 0]);
-    bboxes.push([0, 0, 0, 0]); ptsCnt.push(0); cntCnt.push(0);
+    // 1: space
+    glyphBytes.push(new Uint8Array(0)); glyphMetrics.push([Math.round(330 + tracking * 0.4), 0]);
+    bboxes.push([0,0,0,0]); ptsCnt.push(0); cntCnt.push(0);
     cpToGid[0x0020] = 1;
 
+    // 2.. : 등방성 한글 자모 변형 글리프 (필요한 자모만 생성)
     const primGid = {};
-    for (const ch of ALL_CHARS) {
+    const ensureVariantGlyph = (ch, variant) => {
+      const key = `${ch}__${variant}`;
+      if (primGid[key] !== undefined) return primGid[key];
       const raw = glyphMap[ch];
-      const isExtra = EXTRAS.includes(ch);
-      let res;
-      if (raw && raw.length) {
-        const simplified = raw.map(st => rdpSimplify(st, 12));
-        const norm = normalizeStrokes(simplified, isExtra);
-        const boost = VERT_VOWEL_SET.has(ch) ? 1.24 : 1.0;
-        const r = Math.max(24, (strokeW * 0.92) * boost);
-        const contours = [];
-        for (const st of norm) {
-          if (st.length === 1) {
-            const p = capsulePoly(st[0][0], st[0][1], st[0][0], st[0][1], r);
-            if (p) contours.push(p);
-          } else {
-            for (let i = 0; i < st.length - 1; i++) {
-              const p = capsulePoly(st[i][0], st[i][1], st[i + 1][0], st[i + 1][1], r);
-              if (p) contours.push(p);
-            }
-          }
-        }
-        res = encodeSimpleGlyph(contours);
-      } else {
-        res = { bytes: new Uint8Array(0), bbox: [0, 0, 0, 0], pts: 0, cnt: 0 };
-      }
+      if (!raw || !raw.length) return undefined;
+      const [refW, refH, rScale] = VARIANTS[variant];
+      const rEff = strokeR * rScale;
+      const simplified = raw.map(st => rdpSimplify(st, 12));
+      const fitted = fitJamoStrokes(simplified, ch, [0, 0, refW, refH], rEff);
+      const res = strokesToSimpleGlyph(fitted, rEff);
       const gid = glyphBytes.length;
-      primGid[ch] = gid;
+      primGid[key] = gid;
       glyphBytes.push(res.bytes);
       glyphMetrics.push([baseAdv, res.bytes.length ? res.bbox[0] : 0]);
       bboxes.push(res.bbox); ptsCnt.push(res.pts); cntCnt.push(res.cnt);
+      return gid;
+    };
+
+    // 자음·모음 모든 변형 미리 등록 (그려진 것만 실제 바이트 생성)
+    for (const ch of CONS) {
+      for (const v of ['c_sq','c_wd','c_nr','c_jw']) ensureVariantGlyph(ch, v);
+    }
+    for (const ch of VOWELS) {
+      for (const v of ['v_tl','v_tn','v_ti','v_hd','v_hm']) ensureVariantGlyph(ch, v);
     }
 
     let maxPts = 0, maxCnt = 0, maxCompPts = 0, maxCompCnt = 0, maxCompElems = 0;
@@ -2173,23 +1707,37 @@
       if (cntCnt[i] > maxCnt) maxCnt = cntCnt[i];
     }
 
-    const scaleBox = box => {
-      const cx = 460, cy = 365;
-      return [
-        cx + (box[0] - cx) * scaleFactor,
-        cy + (box[1] - cy) * scaleFactor,
-        cx + (box[2] - cx) * scaleFactor,
-        cy + (box[3] - cy) * scaleFactor
-      ];
-    };
+    // 영어 대·소문자 52자 (가변 폭 + baseline/cap/x-height/descender 정확한 직접 글리프)
+    const enR = strokeR * 0.90;
+    for (const ch of EN_ALL) {
+      const raw = glyphMap[ch];
+      if (!raw || !raw.length) continue;
+      const simplified = raw.map(st => rdpSimplify(st, 12));
+      const fitted = fitEnglishStrokes(simplified, ch, enR);
+      const res = strokesToSimpleGlyph(fitted.strokes, enR);
+      const gid = glyphBytes.length;
+      const adv = Math.max(180, Math.round(fitted.advW + tracking * 0.55));
+      glyphBytes.push(res.bytes);
+      glyphMetrics.push([adv, res.bytes.length ? res.bbox[0] : 0]);
+      bboxes.push(res.bbox); ptsCnt.push(res.pts); cntCnt.push(res.cnt);
+      if (res.pts > maxPts) maxPts = res.pts;
+      if (res.cnt > maxCnt) maxCnt = res.cnt;
+      cpToGid[ch.charCodeAt(0)] = gid;
+    }
 
     const addComposite = (compList, advW) => {
       const mapped = [];
-      for (const [prim, box] of compList) {
-        const gid = primGid[prim];
+      for (const c of compList) {
+        const gid = primGid[c.key];
         if (gid === undefined) continue;
-        const sb = scaleBox(box);
-        mapped.push({ gid, sx: (sb[2] - sb[0]) / 1000, sy: (sb[3] - sb[1]) / 1000, dx: sb[0], dy: sb[1] });
+        const [refW, refH] = VARIANTS[c.variant];
+        mapped.push({
+          gid,
+          sx: (c.box[2] - c.box[0]) / refW,
+          sy: (c.box[3] - c.box[1]) / refH,
+          dx: c.box[0],
+          dy: c.box[1]
+        });
       }
       const res = encodeCompositeGlyph(mapped, bboxes, ptsCnt, cntCnt);
       const gid = glyphBytes.length;
@@ -2202,30 +1750,17 @@
       return gid;
     };
 
-    for (const ch of EXTRAS) {
-      if (glyphMap[ch] && glyphMap[ch].length) {
-        const cp = ch.charCodeAt(0);
-        const box = (ch === '.' || ch === ',') ? [220, 20, 440, 220]
-          : (ch === '-') ? [160, 320, 620, 420]
-          : (ch === '~') ? [140, 280, 680, 470]
-          : (ch === '!' || ch === '?') ? [200, 30, 560, 740]
-          : [130, 30, 630, 720];
-        const adv = (ch === '.' || ch === ',') ? Math.round(420 + tracking * 0.4)
-          : (ch === '!') ? Math.round(460 + tracking * 0.4)
-          : Math.round(640 + tracking * 0.5);
-        cpToGid[cp] = addComposite([[ch, box]], adv);
-      }
-    }
-
+    // 호환 자모 U+3131..U+3163 (51자)
     for (let cp = 0x3131; cp <= 0x3163; cp++) {
-      cpToGid[cp] = addComposite(expandJamo(String.fromCharCode(cp), [100, 40, 820, 740]), baseAdv);
+      cpToGid[cp] = addComposite(getCompatLayout(String.fromCharCode(cp), strokeR), baseAdv);
     }
 
+    // 한글 완성형 11,172자 (U+AC00..U+D7A3)
     for (let ci = 0; ci < 19; ci++) {
       for (let vi = 0; vi < 21; vi++) {
         for (let fi = 0; fi < 28; fi++) {
           const cp = 0xAC00 + (ci * 21 + vi) * 28 + fi;
-          cpToGid[cp] = addComposite(getSyllableComponents(CHO_LIST[ci], JUNG_LIST[vi], JONG_LIST[fi]), baseAdv);
+          cpToGid[cp] = addComposite(getHangulLayout(CHO_LIST[ci], JUNG_LIST[vi], JONG_LIST[fi], settings), baseAdv);
         }
       }
     }
@@ -2279,9 +1814,10 @@
     headW.view.setUint16(44, 0, false); headW.view.setUint16(46, 8, false);
     headW.view.setInt16(48, 2, false); headW.view.setInt16(50, 1, false); headW.view.setInt16(52, 0, false);
 
+    // descender = -210 (영어 g,j,p,q,y 아랫획 잘림 방지)
     const hheaW = makeBufWriter(36);
     hheaW.view.setUint32(0, 0x00010000, false);
-    hheaW.view.setInt16(4, 850, false); hheaW.view.setInt16(6, -150, false); hheaW.view.setInt16(8, 0, false);
+    hheaW.view.setInt16(4, 850, false); hheaW.view.setInt16(6, -210, false); hheaW.view.setInt16(8, 0, false);
     hheaW.view.setUint16(10, maxAw, false); hheaW.view.setInt16(12, minLsb, false);
     hheaW.view.setInt16(14, minRsb, false); hheaW.view.setInt16(16, maxExt, false);
     hheaW.view.setInt16(18, 1, false); hheaW.view.setUint16(34, numGlyphs, false);
@@ -2299,7 +1835,7 @@
     maxpW.view.setUint16(14, 1, false); maxpW.view.setUint16(28, maxCompElems, false); maxpW.view.setUint16(30, 1, false);
 
     const os2W = makeBufWriter(96);
-    os2W.view.setUint16(0, 4, false); os2W.view.setInt16(2, baseAdv, false);
+    os2W.view.setUint16(0, 4, false); os2W.view.setInt16(2, Math.round(baseAdv * 0.72), false);
     os2W.view.setUint16(4, 400, false); os2W.view.setUint16(6, 5, false); os2W.view.setUint16(8, 0, false);
     os2W.view.setInt16(10, 650, false); os2W.view.setInt16(12, 600, false); os2W.view.setInt16(16, 140, false);
     os2W.view.setInt16(18, 650, false); os2W.view.setInt16(20, 600, false); os2W.view.setInt16(24, 480, false);
@@ -2309,47 +1845,38 @@
     os2W.view.setUint32(46, (1 << 19) | (1 << 24), false);
     os2W.u8.set(encodeAscii('MHSF'), 58);
     os2W.view.setUint16(62, 0x00C0, false); os2W.view.setUint16(64, 0x0020, false); os2W.view.setUint16(66, 0xD7A3, false);
-    os2W.view.setInt16(68, 850, false); os2W.view.setInt16(70, -150, false); os2W.view.setInt16(72, 0, false);
-    os2W.view.setUint16(74, 950, false); os2W.view.setUint16(76, 200, false);
-    os2W.view.setUint32(78, 0x00080001, false); os2W.view.setInt16(86, 500, false); os2W.view.setInt16(88, 700, false);
+    os2W.view.setInt16(68, 850, false); os2W.view.setInt16(70, -210, false); os2W.view.setInt16(72, 0, false);
+    os2W.view.setUint16(74, 920, false); os2W.view.setUint16(76, 230, false);
+    os2W.view.setUint32(78, 0x00080001, false); os2W.view.setInt16(86, 465, false); os2W.view.setInt16(88, 690, false);
 
     const postW = makeBufWriter(32);
-    postW.view.setUint32(0, 0x00030000, false); postW.view.setInt16(8, -100, false); postW.view.setInt16(10, 50, false);
+    postW.view.setUint32(0, 0x00030000, false); postW.view.setInt16(8, -120, false); postW.view.setInt16(10, 50, false);
 
     const cmap = buildCmapTable(cpToGid);
     const name = buildNameTable(familyEn, familyKo);
 
-    const tables = { 'OS/2': os2W.u8, 'cmap': cmap, 'glyf': glyf, 'head': headW.u8, 'hhea': hheaW.u8, 'hmtx': hmtxW.u8, 'loca': locaW.u8, 'maxp': maxpW.u8, 'name': name, 'post': postW.u8 };
-    const tags = Object.keys(tables).sort();
-    const nt = tags.length;
-    let sr = 1, es = 0;
-    while (sr * 2 <= nt) { sr *= 2; es++; }
-    sr *= 16;
+    const tables = { 'OS/2':os2W.u8, 'cmap':cmap, 'glyf':glyf, 'head':headW.u8, 'hhea':hheaW.u8, 'hmtx':hmtxW.u8, 'loca':locaW.u8, 'maxp':maxpW.u8, 'name':name, 'post':postW.u8 };
+    const tags = Object.keys(tables).sort(), nt = tags.length;
+    let sr = 1, es = 0; while (sr * 2 <= nt) { sr *= 2; es++; } sr *= 16;
     const rshift = nt * 16 - sr;
 
-    let bodySize = 0;
-    for (const tag of tags) bodySize += (tables[tag].length + 3) & ~3;
+    let bodySize = 0; for (const tag of tags) bodySize += (tables[tag].length + 3) & ~3;
     const out = makeBufWriter(12 + 16 * nt + bodySize);
-
     out.view.setUint32(0, 0x00010000, false); out.view.setUint16(4, nt, false);
     out.view.setUint16(6, sr, false); out.view.setUint16(8, es, false); out.view.setUint16(10, rshift, false);
 
     let offset = 12 + 16 * nt, dirOff = 12, headOff = 0;
     for (const tag of tags) {
       const data = tables[tag];
-      const cs = calcChecksum(data);
       out.u8.set(encodeAscii(tag), dirOff);
-      out.view.setUint32(dirOff + 4, cs, false);
+      out.view.setUint32(dirOff + 4, calcChecksum(data), false);
       out.view.setUint32(dirOff + 8, offset, false);
       out.view.setUint32(dirOff + 12, data.length, false);
       out.u8.set(data, offset);
       if (tag === 'head') headOff = offset;
-      offset += (data.length + 3) & ~3;
-      dirOff += 16;
+      offset += (data.length + 3) & ~3; dirOff += 16;
     }
-
-    const adj = (0xB1B0AFBA - calcChecksum(out.u8)) >>> 0;
-    out.view.setUint32(headOff + 8, adj, false);
+    out.view.setUint32(headOff + 8, (0xB1B0AFBA - calcChecksum(out.u8)) >>> 0, false);
 
     return { blob: new Blob([out.u8], { type: 'font/ttf' }), bytes: out.u8, familyEn, familyKo, glyphCount: numGlyphs };
   }
@@ -2358,11 +1885,7 @@
   function blobToBase64(blob) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = () => {
-        const res = String(reader.result || '');
-        const idx = res.indexOf(',');
-        resolve(idx >= 0 ? res.slice(idx + 1) : res);
-      };
+      reader.onload = () => { const s = String(reader.result || ''); resolve(s.slice(s.indexOf(',') + 1)); };
       reader.onerror = () => reject(new Error('파일 Base64 변환에 실패했습니다.'));
       reader.readAsDataURL(blob);
     });
@@ -2371,12 +1894,8 @@
   async function uploadToGoogleDrive(ttfBlob, baseName, jsonText) {
     const url = getActiveDriveUrl();
     if (!url) throw new Error('NO_URL');
-    if (!/^https:\/\/script\.google\.com\//.test(url)) {
-      throw new Error('올바른 Apps Script 웹 앱 주소(https://script.google.com/...)가 아닙니다.');
-    }
-    if (url.indexOf('/exec') === -1) {
-      throw new Error('주소 끝이 /exec 로 끝나야 합니다. 배포 관리에서 웹 앱 URL을 다시 복사하세요.');
-    }
+    if (!/^https:\/\/script\.google\.com\//.test(url)) throw new Error('올바른 Apps Script 웹 앱 주소가 아닙니다.');
+    if (url.indexOf('/exec') === -1) throw new Error('주소 끝이 /exec 로 끝나야 합니다.');
     const ttfBase64 = await blobToBase64(ttfBlob);
     const res = await fetch(url, {
       method: 'POST',
@@ -2393,21 +1912,13 @@
 
   function downloadBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = filename;
+    const a = document.createElement('a'); a.href = url; a.download = filename;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
   function buildJsonBackupText(glyphs, studentName, fontNameEn, settings) {
-    return JSON.stringify({
-      version: 2,
-      studentName: studentName || '내손글씨',
-      fontNameEn: fontNameEn || '',
-      savedAt: new Date().toISOString(),
-      settings,
-      glyphs
-    });
+    return JSON.stringify({ version: 3, studentName: studentName || '내손글씨', fontNameEn: fontNameEn || '', savedAt: new Date().toISOString(), settings, glyphs });
   }
 
   /* ==================== 그리기 캔버스 ==================== */
@@ -2415,20 +1926,36 @@
   const ctx = canvas.getContext('2d');
   let canvasSizeCss = 360;
 
-  function resizeCanvas() {
-    const frame = $('canvasFrame');
-    const rect = frame.getBoundingClientRect();
-    const cssSize = Math.max(220, Math.round(rect.width || 360));
-    canvasSizeCss = cssSize;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    canvas.width = Math.round(cssSize * dpr);
-    canvas.height = Math.round(cssSize * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    redrawCanvas();
+  function renderCanvasGuideGrid(ch) {
+    const svg = $('canvasGridSvg');
+    if (EN_ZONES[ch]) {
+      // 영어 칸일 때: 기준선(baseline)과 x-height 보조선 (글자 따라쓰기 없음!)
+      const isDesc = 'gpqyj'.includes(ch);
+      const isLowX = 'aceimnorsuvwxz'.includes(ch);
+      const baseLine = isDesc ? 72 : 78;
+      const topLine = (EN_UPPER.includes(ch) || 'bdfhkl'.includes(ch)) ? 20 : (isLowX ? 36 : 26);
+      svg.innerHTML = `
+        <line x1="8" y1="${topLine}" x2="92" y2="${topLine}" stroke="currentColor" stroke-width="0.45" stroke-dasharray="2 2"/>
+        <line x1="8" y1="${baseLine}" x2="92" y2="${baseLine}" stroke="var(--guide-base)" stroke-width="0.55"/>
+        <line x1="50" y1="8" x2="50" y2="92" stroke="currentColor" stroke-width="0.35" stroke-dasharray="2 2"/>
+      `;
+    } else {
+      svg.innerHTML = `
+        <rect x="12" y="12" width="76" height="76" fill="none" stroke="currentColor" stroke-width="0.45" stroke-dasharray="2 2"/>
+        <line x1="50" y1="8" x2="50" y2="92" stroke="currentColor" stroke-width="0.4" stroke-dasharray="2 2"/>
+        <line x1="8" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="0.4" stroke-dasharray="2 2"/>
+      `;
+    }
   }
 
-  function getInkColor() {
-    return getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#171715';
+  function resizeCanvas() {
+    const rect = $('canvasFrame').getBoundingClientRect();
+    canvasSizeCss = Math.max(220, Math.round(rect.width || 360));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = Math.round(canvasSizeCss * dpr);
+    canvas.height = Math.round(canvasSizeCss * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redrawCanvas();
   }
 
   function redrawCanvas() {
@@ -2436,80 +1963,56 @@
     const strokes = state.glyphs[state.activeChar] || [];
     const scale = canvasSizeCss / 1000;
     const lw = Math.max(4, (state.settings.strokeWidth * 0.72) * scale);
-    ctx.strokeStyle = getInkColor();
-    ctx.fillStyle = getInkColor();
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = lw;
+    const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#171715';
+    ctx.strokeStyle = ink; ctx.fillStyle = ink;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = lw;
 
     const drawOne = st => {
       if (!st || !st.length) return;
-      if (st.length === 1) {
-        ctx.beginPath();
-        ctx.arc(st[0][0] * scale, st[0][1] * scale, lw / 2, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.moveTo(st[0][0] * scale, st[0][1] * scale);
+      if (st.length === 1) { ctx.beginPath(); ctx.arc(st[0][0] * scale, st[0][1] * scale, lw / 2, 0, Math.PI * 2); ctx.fill(); }
+      else {
+        ctx.beginPath(); ctx.moveTo(st[0][0] * scale, st[0][1] * scale);
         for (let i = 1; i < st.length; i++) ctx.lineTo(st[i][0] * scale, st[i][1] * scale);
         ctx.stroke();
       }
     };
     for (const st of strokes) drawOne(st);
     if (activeStroke) drawOne(activeStroke);
-
-    const hasAny = strokes.length > 0 || (activeStroke && activeStroke.length > 0);
-    $('canvasEmptyNote').classList.toggle('hidden', hasAny);
+    $('canvasEmptyNote').classList.toggle('hidden', strokes.length > 0 || (activeStroke && activeStroke.length > 0));
   }
 
   function pointerToNorm(e) {
     const rect = canvas.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1000, ((e.clientX - rect.left) / rect.width) * 1000));
-    const y = Math.max(0, Math.min(1000, ((e.clientY - rect.top) / rect.height) * 1000));
-    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+    return [
+      Math.round(Math.max(0, Math.min(1000, ((e.clientX - rect.left) / rect.width) * 1000)) * 10) / 10,
+      Math.round(Math.max(0, Math.min(1000, ((e.clientY - rect.top) / rect.height) * 1000)) * 10) / 10
+    ];
   }
 
   canvas.addEventListener('pointerdown', e => {
     if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
-    e.preventDefault();
-    canvas.setPointerCapture(e.pointerId);
-    drawing = true;
-    activeStroke = [pointerToNorm(e)];
-    redrawCanvas();
+    e.preventDefault(); canvas.setPointerCapture(e.pointerId);
+    drawing = true; activeStroke = [pointerToNorm(e)]; redrawCanvas();
   });
-
   canvas.addEventListener('pointermove', e => {
     if (!drawing || !activeStroke) return;
     e.preventDefault();
-    const pt = pointerToNorm(e);
-    const last = activeStroke[activeStroke.length - 1];
-    if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) >= 4.5) {
-      activeStroke.push(pt);
-      redrawCanvas();
-    }
+    const pt = pointerToNorm(e), last = activeStroke[activeStroke.length - 1];
+    if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) >= 4.5) { activeStroke.push(pt); redrawCanvas(); }
   });
-
   function finishStroke(e) {
     if (!drawing || !activeStroke) return;
     drawing = false;
     const ch = state.activeChar;
     const prev = state.glyphs[ch] ? state.glyphs[ch].map(s => s.slice()) : [];
     if (!undoStack[ch]) undoStack[ch] = [];
-    undoStack[ch].push(prev);
-    if (undoStack[ch].length > 30) undoStack[ch].shift();
+    undoStack[ch].push(prev); if (undoStack[ch].length > 30) undoStack[ch].shift();
     redoStack[ch] = [];
     if (!state.glyphs[ch]) state.glyphs[ch] = [];
     state.glyphs[ch].push(activeStroke);
     activeStroke = null;
-    invalidateVerifiedFont();
-    saveState();
-    redrawCanvas();
-    renderJamoGrid();
-    renderComboStrip();
-    renderProgress();
-    if (e && canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) {
-      canvas.releasePointerCapture(e.pointerId);
-    }
+    invalidateVerifiedFont(); saveState(); redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress();
+    if (e && canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
   }
   canvas.addEventListener('pointerup', finishStroke);
   canvas.addEventListener('pointercancel', finishStroke);
@@ -2518,20 +2021,37 @@
   function getCategoryChars(cat) {
     if (cat === 'cons') return CONS;
     if (cat === 'vowel') return VOWELS;
-    return EXTRAS;
+    if (cat === 'upper') return EN_UPPER;
+    return EN_LOWER;
   }
 
   function selectChar(ch) {
     state.activeChar = ch;
     if (CONS.includes(ch)) state.activeCat = 'cons';
     else if (VOWELS.includes(ch)) state.activeCat = 'vowel';
-    else state.activeCat = 'extra';
+    else if (EN_UPPER.includes(ch)) state.activeCat = 'upper';
+    else state.activeCat = 'lower';
 
     document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === state.activeCat));
-    $('targetCharBadge').textContent = ch;
-    const typeLabel = CONS.includes(ch) ? '자음' : VOWELS.includes(ch) ? '모음' : '숫자·기호';
-    $('targetCharName').textContent = `${typeLabel} ${ch}`;
-    $('targetCharHint').textContent = CHAR_HINTS[ch] || '빈 칸에 편하게 써보세요';
+    const badge = $('targetCharBadge');
+    badge.textContent = ch;
+    badge.classList.toggle('is-en', !!EN_ZONES[ch]);
+
+    if (CONS.includes(ch)) {
+      $('targetCharName').textContent = `한글 자음 ${ch}`;
+      $('targetCharHint').textContent = CHAR_HINTS[ch];
+    } else if (VOWELS.includes(ch)) {
+      $('targetCharName').textContent = `한글 모음 ${ch}`;
+      $('targetCharHint').textContent = CHAR_HINTS[ch];
+    } else if (EN_UPPER.includes(ch)) {
+      $('targetCharName').textContent = `영어 대문자 ${ch}`;
+      $('targetCharHint').textContent = '기준선(높이)은 자동 정렬됩니다';
+    } else {
+      $('targetCharName').textContent = `영어 소문자 ${ch}`;
+      $('targetCharHint').textContent = 'gpqyj 아랫획 · x-height 자동 정렬';
+    }
+
+    renderCanvasGuideGrid(ch);
     redrawCanvas();
     renderJamoGrid();
     renderComboStrip();
@@ -2546,9 +2066,9 @@
 
   function renderProgress() {
     const reqDone = REQUIRED.filter(c => state.glyphs[c] && state.glyphs[c].length > 0).length;
-    const optDone = EXTRAS.filter(c => state.glyphs[c] && state.glyphs[c].length > 0).length;
+    const enDone = EN_ALL.filter(c => state.glyphs[c] && state.glyphs[c].length > 0).length;
     $('reqDoneCount').textContent = reqDone;
-    $('optDoneLabel').textContent = `숫자·기호(선택) ${optDone} / 16`;
+    $('enDoneLabel').textContent = `영어 대·소 ${enDone} / 52`;
     $('reqProgressFill').style.width = `${Math.round((reqDone / 24) * 100)}%`;
   }
 
@@ -2563,9 +2083,7 @@
         ${done ? `<span class="dot-ok"></span>${renderJamoThumbSvg(state.glyphs[ch])}` : ''}
       </button>`;
     }).join('');
-    grid.querySelectorAll('.jamo-chip').forEach(btn => {
-      btn.addEventListener('click', () => selectChar(btn.dataset.char));
-    });
+    grid.querySelectorAll('.jamo-chip').forEach(btn => btn.addEventListener('click', () => selectChar(btn.dataset.char)));
     updateUndoRedoBtns();
   }
 
@@ -2574,24 +2092,30 @@
     const row = $('comboRow');
     const samples = COMBO_SAMPLES[ch];
     if (!samples) {
-      $('comboSubLabel').textContent = '단독 문자';
-      row.innerHTML = `<div class="combo-tile">${renderCharSvg(ch, state.glyphs, 32, state.settings.strokeWidth)}<span>${ch}</span></div>`;
+      $('comboSubLabel').textContent = '영어 높이·기준선 자동 정렬 결과';
+      const partner = EN_UPPER.includes(ch) ? ['H', ch, 'e', 'l', 'o', ch.toLowerCase()] : ['H', ch, 'o', 'p', 'y', ch.toUpperCase()];
+      row.innerHTML = partner.map(s => `<div class="combo-tile">${renderCharSvg(s, state.glyphs, 32, state.settings)}<span>${s}</span></div>`).join('');
       return;
     }
-    $('comboSubLabel').textContent = `'${ch}' 조합 예시`;
-    row.innerHTML = samples.map(s => `<div class="combo-tile">${renderCharSvg(s, state.glyphs, 32, state.settings.strokeWidth)}<span>${s}</span></div>`).join('');
+    $('comboSubLabel').textContent = `'${ch}' 자동 위치 보정 조합`;
+    row.innerHTML = samples.map(s => `<div class="combo-tile">${renderCharSvg(s, state.glyphs, 34, state.settings)}<span>${s}</span></div>`).join('');
   }
 
   function invalidateVerifiedFont() {
     verifiedFontName = null;
     const badge = $('verifyBadge');
     badge.className = 'verify-badge';
-    badge.textContent = '조합 엔진 미리보기';
+    badge.textContent = '실제 .ttf 동일 배치 미리보기';
     $('previewSvgLines').style.display = '';
     $('previewFontVerified').style.display = 'none';
   }
 
   function renderPreviewBoard() {
+    // 어려운 조합 점검 스트립 갱신
+    $('checkStripRow').innerHTML = TRICKY_CHECK_CHARS.map(ch =>
+      `<div class="check-tile">${renderCharSvg(ch, state.glyphs, 32, state.settings)}<span>${ch}</span></div>`
+    ).join('');
+
     const text = $('previewInput').value || '';
     if (verifiedFontName) {
       $('previewSvgLines').style.display = 'none';
@@ -2604,7 +2128,7 @@
     $('previewSvgLines').style.display = '';
     $('previewFontVerified').style.display = 'none';
     $('previewSvgLines').innerHTML = text.split('\n').map(line =>
-      `<div class="preview-svg-line">${Array.from(line).map(c => renderCharSvg(c, state.glyphs, 38, state.settings.strokeWidth)).join('')}</div>`
+      `<div class="preview-svg-line">${Array.from(line).map(c => renderCharSvg(c, state.glyphs, 40, state.settings)).join('')}</div>`
     ).join('');
   }
 
@@ -2612,10 +2136,7 @@
     let chars = 0, strokes = 0, points = 0;
     for (const ch of ALL_CHARS) {
       const stList = state.glyphs[ch];
-      if (stList && stList.length) {
-        chars++; strokes += stList.length;
-        for (const st of stList) points += st.length;
-      }
+      if (stList && stList.length) { chars++; strokes += stList.length; for (const st of stList) points += st.length; }
     }
     const raw = localStorage.getItem(STORAGE_KEY) || '';
     $('statChars').textContent = `${chars} / ${ALL_CHARS.length}`;
@@ -2637,24 +2158,21 @@
       badge.textContent = `실제 .ttf 검증 완료 · ${(compiled.bytes.length / 1024).toFixed(0)} KB · ${compiled.glyphCount.toLocaleString()}자`;
       renderPreviewBoard();
       return true;
-    } catch (e) {
-      return false;
-    }
+    } catch (e) { return false; }
   }
 
   function confirmIfIncomplete(proceedFn) {
     const missing = REQUIRED.filter(c => !state.glyphs[c] || !state.glyphs[c].length);
+    const hasEn = EN_ALL.some(c => state.glyphs[c] && state.glyphs[c].length > 0);
     if (missing.length === 0) { proceedFn(); return; }
-    if (missing.length === REQUIRED.length) {
-      openModal('아직 쓴 글자가 없어요', '먼저 [글자 쓰기] 탭에서 자음·모음을 최소 1자 이상 써주세요.', '확인', null, false);
+    if (missing.length === REQUIRED.length && !hasEn) {
+      openModal('아직 쓴 글자가 없어요', '먼저 [글자 쓰기] 탭에서 한글 자모 또는 영어를 최소 1자 이상 써주세요.', '확인', null, false);
       return;
     }
     openModal(
-      `필수 자모 ${missing.length}자가 비어 있어요`,
-      `안 쓴 글자(${missing.slice(0, 8).join(' ')}${missing.length > 8 ? ' …' : ''})는 빈 칸으로 생성됩니다. 그대로 진행할까요?`,
-      '진행하기',
-      proceedFn,
-      true
+      `한글 필수 자모 ${missing.length}자가 비어 있어요`,
+      `안 쓴 자모(${missing.slice(0, 8).join(' ')}${missing.length > 8 ? ' …' : ''})는 빈 칸으로 생성됩니다. 그래도 진행할까요?`,
+      '진행하기', proceedFn, true
     );
   }
 
@@ -2672,27 +2190,16 @@
   });
 
   $('goSubmitBtn').addEventListener('click', () => document.querySelector('.nav-btn[data-tab="export"]').click());
-
-  $('themeBtn').addEventListener('click', () => {
-    state.theme = state.theme === 'light' ? 'dark' : 'light';
-    applyTheme(); saveState();
-  });
-
+  $('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'light' ? 'dark' : 'light'; applyTheme(); saveState(); });
   $('toggleGrid').addEventListener('change', e => {
     state.showGrid = e.target.checked;
     $('canvasGridSvg').classList.toggle('show', state.showGrid);
     $('gridToggleLabel').classList.toggle('active', state.showGrid);
     saveState();
   });
-
   document.querySelectorAll('.paper-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.paperStyle = btn.dataset.paper;
-      applyPaperStyle();
-      saveState();
-    });
+    btn.addEventListener('click', () => { state.paperStyle = btn.dataset.paper; applyPaperStyle(); saveState(); });
   });
-
   document.querySelectorAll('.seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       state.activeCat = btn.dataset.cat;
@@ -2707,53 +2214,31 @@
     const ch = state.activeChar;
     const cur = state.glyphs[ch] ? state.glyphs[ch].map(s => s.slice()) : [];
     if (undoStack[ch] && undoStack[ch].length) {
-      if (!redoStack[ch]) redoStack[ch] = [];
-      redoStack[ch].push(cur);
-      state.glyphs[ch] = undoStack[ch].pop();
+      if (!redoStack[ch]) redoStack[ch] = []; redoStack[ch].push(cur); state.glyphs[ch] = undoStack[ch].pop();
     } else if (cur.length) {
-      if (!redoStack[ch]) redoStack[ch] = [];
-      redoStack[ch].push(cur);
-      cur.pop();
-      state.glyphs[ch] = cur;
+      if (!redoStack[ch]) redoStack[ch] = []; redoStack[ch].push(cur); cur.pop(); state.glyphs[ch] = cur;
     }
-    invalidateVerifiedFont(); saveState();
-    redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress();
+    invalidateVerifiedFont(); saveState(); redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress();
   });
-
   $('redoBtn').addEventListener('click', () => {
-    const ch = state.activeChar;
-    if (!redoStack[ch] || !redoStack[ch].length) return;
-    if (!undoStack[ch]) undoStack[ch] = [];
-    undoStack[ch].push(state.glyphs[ch] ? state.glyphs[ch].map(s => s.slice()) : []);
+    const ch = state.activeChar; if (!redoStack[ch] || !redoStack[ch].length) return;
+    if (!undoStack[ch]) undoStack[ch] = []; undoStack[ch].push(state.glyphs[ch] ? state.glyphs[ch].map(s => s.slice()) : []);
     state.glyphs[ch] = redoStack[ch].pop();
-    invalidateVerifiedFont(); saveState();
-    redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress();
+    invalidateVerifiedFont(); saveState(); redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress();
   });
-
   $('clearCharBtn').addEventListener('click', () => {
-    const ch = state.activeChar;
-    if (!state.glyphs[ch] || !state.glyphs[ch].length) return;
-    if (!undoStack[ch]) undoStack[ch] = [];
-    undoStack[ch].push(state.glyphs[ch].map(s => s.slice()));
-    redoStack[ch] = [];
-    state.glyphs[ch] = [];
-    invalidateVerifiedFont(); saveState();
-    redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress();
+    const ch = state.activeChar; if (!state.glyphs[ch] || !state.glyphs[ch].length) return;
+    if (!undoStack[ch]) undoStack[ch] = []; undoStack[ch].push(state.glyphs[ch].map(s => s.slice()));
+    redoStack[ch] = []; state.glyphs[ch] = [];
+    invalidateVerifiedFont(); saveState(); redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress();
   });
-
-  $('prevCharBtn').addEventListener('click', () => {
-    const idx = ALL_CHARS.indexOf(state.activeChar);
-    selectChar(ALL_CHARS[(idx - 1 + ALL_CHARS.length) % ALL_CHARS.length]);
-  });
-  $('nextCharBtn').addEventListener('click', () => {
-    const idx = ALL_CHARS.indexOf(state.activeChar);
-    selectChar(ALL_CHARS[(idx + 1) % ALL_CHARS.length]);
-  });
+  $('prevCharBtn').addEventListener('click', () => { selectChar(ALL_CHARS[(ALL_CHARS.indexOf(state.activeChar) - 1 + ALL_CHARS.length) % ALL_CHARS.length]); });
+  $('nextCharBtn').addEventListener('click', () => { selectChar(ALL_CHARS[(ALL_CHARS.indexOf(state.activeChar) + 1) % ALL_CHARS.length]); });
   $('jumpNextEmptyBtn').addEventListener('click', () => {
     const empty = REQUIRED.find(c => !state.glyphs[c] || !state.glyphs[c].length)
-      || EXTRAS.find(c => !state.glyphs[c] || !state.glyphs[c].length);
+      || EN_ALL.find(c => !state.glyphs[c] || !state.glyphs[c].length);
     if (empty) { selectChar(empty); showToast(`'${empty}' 칸으로 이동했습니다`); }
-    else showToast('모든 글자를 채우셨습니다');
+    else showToast('한글 24자·영어 52자를 모두 채우셨습니다');
   });
 
   $('previewInput').addEventListener('input', renderPreviewBoard);
@@ -2764,18 +2249,17 @@
     $(id).addEventListener('input', e => {
       state.settings[key] = Number(e.target.value);
       $(valId).textContent = e.target.value + suffix;
-      invalidateVerifiedFont(); saveState();
-      redrawCanvas(); renderComboStrip(); renderPreviewBoard();
+      invalidateVerifiedFont(); saveState(); redrawCanvas(); renderComboStrip(); renderPreviewBoard();
     });
   };
   bindSlider('strokeWidthRange', 'strokeWidthVal', 'strokeWidth');
+  bindSlider('jamoGapRange', 'jamoGapVal', 'jamoGap');
+  bindSlider('jongScaleRange', 'jongScaleVal', 'jongScale', '%');
   bindSlider('trackingRange', 'trackingVal', 'tracking');
-  bindSlider('scalePctRange', 'scalePctVal', 'scalePct', '%');
 
   $('testCompileBtn').addEventListener('click', () => {
     confirmIfIncomplete(async () => {
-      showToast('실제 .ttf 생성 및 검증 중...');
-      await new Promise(r => setTimeout(r, 30));
+      showToast('실제 .ttf 생성 및 검증 중...'); await new Promise(r => setTimeout(r, 30));
       const compiled = compileTTF(state.glyphs, state.studentName, state.fontNameEn, state.settings);
       const ok = await verifyAndLoadFontFace(compiled);
       showToast(ok ? '실제 .ttf 검증 완료' : '생성 완료 (미리보기 미지원 환경)');
@@ -2784,8 +2268,7 @@
 
   $('downloadTtfBtn').addEventListener('click', () => {
     confirmIfIncomplete(async () => {
-      showToast('.ttf 폰트 생성 중...');
-      await new Promise(r => setTimeout(r, 30));
+      showToast('.ttf 폰트 생성 중...'); await new Promise(r => setTimeout(r, 30));
       const base = sanitizeBaseName(state.studentName);
       const compiled = compileTTF(state.glyphs, state.studentName || base, state.fontNameEn, state.settings);
       await verifyAndLoadFontFace(compiled);
@@ -2796,90 +2279,71 @@
 
   $('downloadJsonBtn').addEventListener('click', () => {
     const base = sanitizeBaseName(state.studentName);
-    const jsonText = buildJsonBackupText(state.glyphs, state.studentName || base, state.fontNameEn, state.settings);
-    downloadBlob(new Blob([jsonText], { type: 'application/json' }), base + '.json');
+    downloadBlob(new Blob([buildJsonBackupText(state.glyphs, state.studentName || base, state.fontNameEn, state.settings)], { type: 'application/json' }), base + '.json');
     showToast(`${base}.json 백업 저장 완료`);
   });
 
   $('importSingleJsonBtn').addEventListener('click', () => $('importSingleJsonInput').click());
   $('importSingleJsonInput').addEventListener('change', async e => {
-    const f = e.target.files[0]; e.target.value = '';
-    if (!f) return;
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     try {
       const data = JSON.parse(await f.text());
       if (!data.glyphs || typeof data.glyphs !== 'object') throw new Error('손글씨 JSON 형식이 아닙니다.');
-      state.glyphs = data.glyphs;
+      const cleaned = {};
+      for (const ch of ALL_CHARS) { if (Array.isArray(data.glyphs[ch]) && data.glyphs[ch].length) cleaned[ch] = data.glyphs[ch]; }
+      state.glyphs = cleaned;
       if (data.studentName) { state.studentName = data.studentName; $('studentNameInput').value = data.studentName; }
       if (data.fontNameEn) { state.fontNameEn = data.fontNameEn; $('fontNameEnInput').value = data.fontNameEn; }
       if (data.settings) {
         state.settings = {
-          strokeWidth: Number(data.settings.strokeWidth) || 58,
-          tracking: Number(data.settings.tracking) || 20,
-          scalePct: Number(data.settings.scalePct) || 100
+          strokeWidth: Math.min(82, Math.max(30, Number(data.settings.strokeWidth) || 52)),
+          jamoGap: Math.min(36, Math.max(-14, (data.settings.jamoGap !== undefined ? Number(data.settings.jamoGap) : 4))),
+          jongScale: Math.min(115, Math.max(80, Number(data.settings.jongScale) || 100)),
+          tracking: Math.min(140, Math.max(-60, (data.settings.tracking !== undefined ? Number(data.settings.tracking) : 20)))
         };
-        $('strokeWidthRange').value = state.settings.strokeWidth; $('strokeWidthVal').textContent = state.settings.strokeWidth;
-        $('trackingRange').value = state.settings.tracking; $('trackingVal').textContent = state.settings.tracking;
-        $('scalePctRange').value = state.settings.scalePct; $('scalePctVal').textContent = state.settings.scalePct + '%';
+        syncSlidersUI();
       }
-      invalidateVerifiedFont(); saveState();
-      redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress(); renderPreviewBoard();
+      invalidateVerifiedFont(); saveState(); redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress(); renderPreviewBoard();
       showToast(`'${f.name}' 불러오기 완료`);
-    } catch (err) {
-      openModal('불러오기 오류', err.message, '확인', null, false);
-    }
+    } catch (err) { openModal('불러오기 오류', err.message, '확인', null, false); }
   });
 
-  $('saveInlineUrlBtn').addEventListener('click', () => {
-    const v = $('inlineUrlInput').value.trim();
-    if (!v) { showToast('웹 앱 URL을 입력해 주세요'); return; }
-    state.runtimeDriveUrl = v; saveState(); updateDriveBadge();
-    $('urlInlineBox').classList.remove('show');
-    showToast('드라이브 주소 저장 완료');
-  });
-  $('guideSaveUrlBtn').addEventListener('click', () => {
-    state.runtimeDriveUrl = $('guideUrlInput').value.trim();
-    saveState(); updateDriveBadge();
-    showToast(state.runtimeDriveUrl ? '임시 주소 저장됨' : '임시 주소 삭제됨');
-  });
-  $('guideClearUrlBtn').addEventListener('click', () => {
-    state.runtimeDriveUrl = ''; $('guideUrlInput').value = '';
-    saveState(); updateDriveBadge();
-    showToast('임시 주소를 지웠습니다');
-  });
-
-  function setUploadStatus(type, msg) {
-    const el = $('uploadStatus');
-    el.className = 'upload-status show ' + type;
-    el.textContent = msg;
+  function syncSlidersUI() {
+    $('strokeWidthRange').value = state.settings.strokeWidth; $('strokeWidthVal').textContent = state.settings.strokeWidth;
+    $('jamoGapRange').value = state.settings.jamoGap; $('jamoGapVal').textContent = state.settings.jamoGap;
+    $('jongScaleRange').value = state.settings.jongScale; $('jongScaleVal').textContent = state.settings.jongScale + '%';
+    $('trackingRange').value = state.settings.tracking; $('trackingVal').textContent = state.settings.tracking;
   }
 
+  $('saveInlineUrlBtn').addEventListener('click', () => {
+    const v = $('inlineUrlInput').value.trim(); if (!v) { showToast('웹 앱 URL을 입력해 주세요'); return; }
+    state.runtimeDriveUrl = v; saveState(); updateDriveBadge(); $('urlInlineBox').classList.remove('show');
+    showToast('드라이브 주소 저장 완료');
+  });
+  $('guideSaveUrlBtn').addEventListener('click', () => { state.runtimeDriveUrl = $('guideUrlInput').value.trim(); saveState(); updateDriveBadge(); showToast(state.runtimeDriveUrl ? '임시 주소 저장됨' : '임시 주소 삭제됨'); });
+  $('guideClearUrlBtn').addEventListener('click', () => { state.runtimeDriveUrl = ''; $('guideUrlInput').value = ''; saveState(); updateDriveBadge(); showToast('임시 주소를 지웠습니다'); });
+
+  function setUploadStatus(type, msg) { const el = $('uploadStatus'); el.className = 'upload-status show ' + type; el.textContent = msg; }
   $('uploadDriveBtn').addEventListener('click', () => {
     if (!getActiveDriveUrl()) {
-      $('urlInlineBox').classList.add('show');
-      $('inlineUrlInput').focus();
+      $('urlInlineBox').classList.add('show'); $('inlineUrlInput').focus();
       setUploadStatus('err', '먼저 아래에 구글 드라이브 웹 앱 URL(.../exec)을 입력하거나 index.html 상단에 넣어주세요.');
       return;
     }
     confirmIfIncomplete(async () => {
-      const btn = $('uploadDriveBtn');
-      btn.disabled = true;
-      setUploadStatus('loading', '.ttf 폰트 파일 생성 중...');
+      const btn = $('uploadDriveBtn'); btn.disabled = true; setUploadStatus('loading', '.ttf 폰트 파일 생성 중...');
       try {
         await new Promise(r => setTimeout(r, 30));
         const base = sanitizeBaseName(state.studentName);
         const compiled = compileTTF(state.glyphs, state.studentName || base, state.fontNameEn, state.settings);
         await verifyAndLoadFontFace(compiled);
-        const includeJson = $('includeJsonCheck').checked;
-        const jsonText = includeJson ? buildJsonBackupText(state.glyphs, state.studentName || base, state.fontNameEn, state.settings) : '';
+        const jsonText = $('includeJsonCheck').checked ? buildJsonBackupText(state.glyphs, state.studentName || base, state.fontNameEn, state.settings) : '';
         setUploadStatus('loading', `구글 드라이브로 제출 중... (${(compiled.bytes.length / 1024).toFixed(0)} KB)`);
         const res = await uploadToGoogleDrive(compiled.blob, base, jsonText);
         setUploadStatus('ok', `제출 완료 · 저장명: ${res.fileName}${res.jsonName ? ` (+ ${res.jsonName})` : ''} · ${(res.size / 1024).toFixed(0)} KB`);
         showToast('구글 드라이브 제출 완료', 2800);
-      } catch (err) {
-        setUploadStatus('err', `업로드 실패: ${err.message}`);
-      } finally {
-        btn.disabled = false;
-      }
+      } catch (err) { setUploadStatus('err', `업로드 실패: ${err.message}`); }
+      finally { btn.disabled = false; }
     });
   });
 
@@ -2897,19 +2361,17 @@
       try {
         const data = JSON.parse(await f.text());
         if (!data.glyphs || typeof data.glyphs !== 'object') continue;
-        const sName = String(data.studentName || f.name.replace(/\.json$/i, '')).trim();
         mergeStudents.push({
           id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          name: sName,
+          name: String(data.studentName || f.name.replace(/\.json$/i, '')).trim(),
           glyphs: data.glyphs,
           color: SWATCH_COLORS[mergeStudents.length % SWATCH_COLORS.length]
         });
         added++;
-      } catch (err) { /* ignore invalid */ }
+      } catch (err) { /* skip invalid */ }
     }
     if (!added) { showToast('유효한 손글씨 .json 파일을 찾지 못했어요'); return; }
-    shuffleMergeMap(); renderMergeUI();
-    showToast(`학생 파일 ${added}개 추가 완료`);
+    shuffleMergeMap(); renderMergeUI(); showToast(`학생 파일 ${added}개 추가 완료`);
   }
 
   function shuffleMergeMap() {
@@ -2919,7 +2381,6 @@
       if (cands.length) mergeMap[ch] = cands[Math.floor(Math.random() * cands.length)].id;
     }
   }
-
   function buildMergedGlyphs() {
     const out = {};
     for (const ch of ALL_CHARS) {
@@ -2928,99 +2389,74 @@
     }
     return out;
   }
-
   function renderMergeUI() {
     $('mergeStudentPills').innerHTML = mergeStudents.map(s => `
-      <div class="student-pill">
-        <span class="swatch" style="background:${s.color}"></span>
-        <span>${s.name.replace(/</g,'&lt;')}</span>
-        <button type="button" data-rm="${s.id}" title="제거">×</button>
-      </div>
+      <div class="student-pill"><span class="swatch" style="background:${s.color}"></span><span>${s.name.replace(/</g,'&lt;')}</span><button type="button" data-rm="${s.id}" title="제거">×</button></div>
     `).join('');
     $('mergeStudentPills').querySelectorAll('button[data-rm]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        mergeStudents = mergeStudents.filter(s => s.id !== btn.dataset.rm);
-        shuffleMergeMap(); renderMergeUI();
-      });
+      btn.addEventListener('click', () => { mergeStudents = mergeStudents.filter(s => s.id !== btn.dataset.rm); shuffleMergeMap(); renderMergeUI(); });
     });
-
     $('mergeControls').style.display = mergeStudents.length ? '' : 'none';
     if (!mergeStudents.length) return;
-
     $('mergeMapGrid').innerHTML = REQUIRED.map(ch => {
       const st = mergeStudents.find(s => s.id === mergeMap[ch]);
       return `<button type="button" class="merge-cell" data-mch="${ch}" style="border-top:2.5px solid ${st ? st.color : 'var(--border)'}">
-        <div class="ch">${ch}</div>
-        <div class="who">${st ? st.name.replace(/</g,'&lt;') : '비어있음'}</div>
+        <div class="ch">${ch}</div><div class="who">${st ? st.name.replace(/</g,'&lt;') : '비어있음'}</div>
       </button>`;
     }).join('');
     $('mergeMapGrid').querySelectorAll('.merge-cell').forEach(btn => {
       btn.addEventListener('click', () => {
-        const ch = btn.dataset.mch;
-        const cands = mergeStudents.filter(s => s.glyphs[ch] && s.glyphs[ch].length > 0);
+        const ch = btn.dataset.mch, cands = mergeStudents.filter(s => s.glyphs[ch] && s.glyphs[ch].length > 0);
         if (!cands.length) return;
-        const curIdx = cands.findIndex(s => s.id === mergeMap[ch]);
-        mergeMap[ch] = cands[(curIdx + 1) % cands.length].id;
+        mergeMap[ch] = cands[(cands.findIndex(s => s.id === mergeMap[ch]) + 1) % cands.length].id;
         renderMergeUI();
       });
     });
   }
-
   $('shuffleMergeBtn').addEventListener('click', () => { shuffleMergeMap(); renderMergeUI(); showToast('배정을 새로 섞었습니다'); });
   $('clearMergeBtn').addEventListener('click', () => { mergeStudents = []; mergeMap = {}; renderMergeUI(); });
-
   $('downloadMergeTtfBtn').addEventListener('click', async () => {
-    const merged = buildMergedGlyphs();
-    const name = $('mergeNameInput').value.trim() || '합작_키메라체';
-    const base = sanitizeBaseName(name);
-    showToast('합작 .ttf 생성 중...');
-    await new Promise(r => setTimeout(r, 30));
-    const compiled = compileTTF(merged, name, '', state.settings);
+    const name = $('mergeNameInput').value.trim() || '합작_키메라체', base = sanitizeBaseName(name);
+    showToast('합작 .ttf 생성 중...'); await new Promise(r => setTimeout(r, 30));
+    const compiled = compileTTF(buildMergedGlyphs(), name, '', state.settings);
     downloadBlob(compiled.blob, base + '.ttf');
     showToast(`${base}.ttf 저장 완료 (${(compiled.bytes.length / 1024).toFixed(0)} KB)`);
   });
-
   $('uploadMergeDriveBtn').addEventListener('click', async () => {
-    if (!getActiveDriveUrl()) {
-      openModal('드라이브 주소 미설정', '먼저 [미리보기 · 제출] 또는 [연결 · 설치] 탭에서 웹 앱 주소를 설정해 주세요.', '확인', null, false);
-      return;
-    }
-    const merged = buildMergedGlyphs();
-    const name = $('mergeNameInput').value.trim() || '합작_키메라체';
-    const base = sanitizeBaseName(name);
+    if (!getActiveDriveUrl()) { openModal('드라이브 주소 미설정', '먼저 [미리보기 · 제출] 또는 [연결 · 설치] 탭에서 웹 앱 주소를 설정해 주세요.', '확인', null, false); return; }
+    const name = $('mergeNameInput').value.trim() || '합작_키메라체', base = sanitizeBaseName(name);
     showToast('합작 .ttf 업로드 중...');
     try {
-      const compiled = compileTTF(merged, name, '', state.settings);
+      const compiled = compileTTF(buildMergedGlyphs(), name, '', state.settings);
       const res = await uploadToGoogleDrive(compiled.blob, base, '');
       showToast(`제출 완료: ${res.fileName}`, 3000);
-    } catch (err) {
-      openModal('업로드 실패', err.message, '확인', null, false);
-    }
+    } catch (err) { openModal('업로드 실패', err.message, '확인', null, false); }
   });
 
-  /* ==================== 초기화 & 데모 샘플 ==================== */
+  /* ==================== 초기화 & 데모 샘플 (한글 24 + 영어 52) ==================== */
   $('resetAllBtn').addEventListener('click', () => {
-    openModal('다음 학생 시작 (전체 초기화)', '현재 기기에 저장된 모든 글자와 학생 이름을 지울까요? 먼저 .ttf 저장이나 드라이브 제출이 끝났는지 확인하세요.', '모두 지우기', () => {
+    openModal('다음 학생 시작 (전체 초기화)', '현재 기기에 저장된 모든 글자와 학생 이름을 지울까요?', '모두 지우기', () => {
       state.glyphs = {}; state.studentName = ''; state.fontNameEn = '';
       undoStack = {}; redoStack = {};
       $('studentNameInput').value = ''; $('fontNameEnInput').value = '';
       $('uploadStatus').className = 'upload-status';
-      invalidateVerifiedFont(); saveState();
-      selectChar('ㄱ'); renderProgress();
+      invalidateVerifiedFont(); saveState(); selectChar('ㄱ'); renderProgress();
       showToast('새 학생 준비 완료');
     }, true);
   });
 
   function loadDemoSample() {
-    const circle = (cx, cy, rx, ry, n = 16) => {
+    const arc = (cx, cy, rx, ry, a0, a1, n = 14) => {
       const pts = [];
       for (let i = 0; i <= n; i++) {
-        const t = (i / n) * Math.PI * 2;
+        const t = a0 + ((a1 - a0) * i) / n;
         pts.push([Math.round(cx + rx * Math.cos(t)), Math.round(cy + ry * Math.sin(t))]);
       }
       return pts;
     };
+    const circ = (cx, cy, rx, ry) => arc(cx, cy, rx, ry, 0, Math.PI * 2, 16);
     state.glyphs = {
+      // 한글 자음 14
       'ㄱ': [[[210,250],[770,225],[720,785]]],
       'ㄴ': [[[255,220],[245,760],[785,735]]],
       'ㄷ': [[[255,240],[760,225]],[[260,240],[255,765],[775,745]]],
@@ -3028,27 +2464,82 @@
       'ㅁ': [[[255,245],[755,235],[745,755],[260,750],[255,245]]],
       'ㅂ': [[[265,215],[265,765]],[[735,215],[725,765]],[[265,485],[730,480]],[[265,750],[725,745]]],
       'ㅅ': [[[500,215],[225,775]],[[485,405],[785,765]]],
-      'ㅇ': [circle(500, 500, 250, 255)],
+      'ㅇ': [circ(500,500,250,255)],
       'ㅈ': [[[245,270],[765,250]],[[500,265],[225,775]],[[490,445],[785,775]]],
       'ㅊ': [[[400,145],[615,140]],[[240,295],[770,275]],[[500,285],[235,775]],[[490,455],[775,775]]],
       'ㅋ': [[[225,240],[765,220],[725,775]],[[245,490],[725,475]]],
       'ㅌ': [[[245,240],[755,225]],[[245,485],[725,475]],[[250,240],[245,765],[775,745]]],
       'ㅍ': [[[235,245],[775,235]],[[360,245],[360,745]],[[645,245],[640,745]],[[215,755],[795,740]]],
-      'ㅎ': [[[390,145],[620,140]],[[215,285],[785,270]],[circle(500, 570, 230, 190)]],
-      'ㅏ': [[[405,120],[400,880]],[[405,490],[700,480]]],
-      'ㅑ': [[[395,120],[390,880]],[[395,380],[695,375]],[[395,610],[695,605]]],
-      'ㅓ': [[[605,120],[600,880]],[[305,490],[600,485]]],
-      'ㅕ': [[[610,120],[605,880]],[[305,380],[605,375]],[[305,610],[605,605]]],
+      'ㅎ': [[[390,145],[620,140]],[[215,285],[785,270]],circ(500,570,230,190)],
+      // 한글 모음 10
+      'ㅏ': [[[415,120],[410,880]],[[415,490],[700,480]]],
+      'ㅑ': [[[405,120],[400,880]],[[405,380],[695,375]],[[405,610],[695,605]]],
+      'ㅓ': [[[600,120],[595,880]],[[305,490],[595,485]]],
+      'ㅕ': [[[605,120],[600,880]],[[305,380],[600,375]],[[305,610],[600,605]]],
       'ㅗ': [[[500,340],[500,665]],[[140,670],[860,655]]],
       'ㅛ': [[[360,345],[360,665]],[[640,345],[640,665]],[[140,670],[860,655]]],
       'ㅜ': [[[140,355],[860,340]],[[500,350],[500,690]]],
       'ㅠ': [[[140,355],[860,340]],[[360,350],[360,690]],[[640,350],[640,690]]],
       'ㅡ': [[[135,505],[865,490]]],
-      'ㅣ': [[[500,115],[495,885]]]
+      'ㅣ': [[[500,115],[495,885]]],
+      // 영어 대문자 26
+      'A': [[[260,820],[500,180],[740,820]],[[340,590],[660,590]]],
+      'B': [[[280,180],[280,820]],[[280,180],[620,180],[700,310],[610,480],[280,480]],[[280,480],[650,480],[730,650],[630,820],[280,820]]],
+      'C': [arc(540,500,250,310,-Math.PI*0.28,-Math.PI*1.72,16)],
+      'D': [[[270,180],[270,820]],[[270,180],[540,180],[740,360],[740,640],[540,820],[270,820]]],
+      'E': [[[720,180],[280,180],[280,820],[720,820]],[[280,495],[640,495]]],
+      'F': [[[720,180],[280,180],[280,820]],[[280,495],[640,495]]],
+      'G': [arc(520,500,255,310,-Math.PI*0.25,-Math.PI*2.02,16),[[520,515],[775,515]]],
+      'H': [[[260,180],[260,820]],[[740,180],[740,820]],[[260,495],[740,495]]],
+      'I': [[[360,190],[640,190]],[[500,190],[500,810]],[[360,810],[640,810]]],
+      'J': [[[620,180],[620,670],[480,820],[320,740]]],
+      'K': [[[280,180],[280,820]],[[710,180],[290,520],[730,820]]],
+      'L': [[[280,180],[280,820],[730,820]]],
+      'M': [[[200,820],[220,180],[500,560],[780,180],[800,820]]],
+      'N': [[[260,820],[260,180],[740,820],[740,180]]],
+      'O': [circ(500,500,260,315)],
+      'P': [[[280,820],[280,180],[610,180],[720,330],[600,495],[280,495]]],
+      'Q': [circ(500,490,255,305),[[555,610],[775,830]]],
+      'R': [[[275,820],[275,180],[600,180],[710,330],[595,490],[275,490]],[[510,490],[735,820]]],
+      'S': [[[700,275],[560,185],[350,220],[295,355],[460,475],[680,585],[675,755],[470,820],[285,735]]],
+      'T': [[[210,190],[790,190]],[[500,190],[500,820]]],
+      'U': [[[260,185],[260,640],[390,810],[610,810],[740,640],[740,185]]],
+      'V': [[[230,190],[500,820],[770,190]]],
+      'W': [[[165,190],[320,815],[500,420],[680,815],[835,190]]],
+      'X': [[[250,190],[750,815]],[[750,190],[250,815]]],
+      'Y': [[[250,190],[500,500],[750,190]],[[500,500],[500,820]]],
+      'Z': [[[255,195],[745,195],[255,815],[745,815]]],
+      // 영어 소문자 26
+      'a': [circ(470,565,205,195),[[675,375],[675,765]]],
+      'b': [[[290,175],[290,770]],circ(505,575,210,195)],
+      'c': [arc(530,575,220,195,-Math.PI*0.28,-Math.PI*1.72,14)],
+      'd': [[[700,175],[700,770]],circ(485,575,210,195)],
+      'e': [[[275,575],[725,575],[695,435],[500,375],[295,465],[285,680],[490,770],[705,690]]],
+      'f': [[[665,220],[550,175],[445,260],[445,775]],[[300,445],[635,445]]],
+      'g': [circ(490,460,200,185),[[690,290],[690,785],[540,910],[330,850]]],
+      'h': [[[285,175],[285,770]],[[285,525],[475,380],[695,445],[705,770]]],
+      'i': [[[500,205],[500,220]],[[500,390],[500,775]]],
+      'j': [[[540,205],[540,220]],[[540,390],[540,810],[395,910],[285,840]]],
+      'k': [[[295,175],[295,770]],[[685,395],[315,590],[705,770]]],
+      'l': [[[500,175],[500,775]]],
+      'm': [[[180,770],[185,385]],[[185,495],[340,380],[490,495],[490,770]],[[490,495],[655,380],[810,495],[810,770]]],
+      'n': [[[295,770],[295,385]],[[295,515],[495,380],[700,465],[705,770]]],
+      'o': [circ(500,575,225,195)],
+      'p': [[[300,295],[300,910]],circ(510,480,200,180)],
+      'q': [[[695,295],[695,910]],circ(485,480,200,180)],
+      'r': [[[330,770],[330,390]],[[330,520],[500,385],[685,425]]],
+      's': [[[675,435],[520,375],[335,425],[335,535],[650,625],[655,735],[470,775],[310,705]]],
+      't': [[[490,230],[490,735],[615,775]],[[325,405],[665,405]]],
+      'u': [[[290,385],[290,665],[455,770],[685,685],[695,385],[695,770]]],
+      'v': [[[275,385],[500,770],[725,385]]],
+      'w': [[[175,385],[335,770],[500,485],[665,770],[825,385]]],
+      'x': [[[290,390],[710,765]],[[710,390],[290,765]]],
+      'y': [[[275,295],[490,610]],[[730,295],[340,910]]],
+      'z': [[[295,390],[705,390],[295,765],[705,765]]]
     };
     invalidateVerifiedFont(); saveState();
     redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress(); renderPreviewBoard();
-    showToast('데모 자모 24자를 채웠습니다. 미리보기 탭에서 확인해 보세요');
+    showToast('한글 24자 + 영어 52자 데모를 채웠습니다');
   }
   $('loadSampleBtn').addEventListener('click', loadDemoSample);
 
@@ -3062,9 +2553,7 @@
   $('gridToggleLabel').classList.toggle('active', state.showGrid);
   $('studentNameInput').value = state.studentName;
   $('fontNameEnInput').value = state.fontNameEn;
-  $('strokeWidthRange').value = state.settings.strokeWidth; $('strokeWidthVal').textContent = state.settings.strokeWidth;
-  $('trackingRange').value = state.settings.tracking; $('trackingVal').textContent = state.settings.tracking;
-  $('scalePctRange').value = state.settings.scalePct; $('scalePctVal').textContent = state.settings.scalePct + '%';
+  syncSlidersUI();
   updateDriveBadge();
   renderProgress();
   selectChar('ㄱ');
