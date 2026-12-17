@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>손글씨 스튜디오 · 한글·영어 TTF 제작</title>
-<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=49413"></script>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=49888"></script>
 <script>
   /* =====================================================================
    * [드라이브 업로드 주소 설정]
@@ -571,40 +571,119 @@
   .color-swatch-btn:hover { transform: scale(1.08); }
   .color-swatch-btn.active { box-shadow: 0 0 0 2.5px var(--accent); transform: scale(1.08); }
 
-  /* ==================== TAB 3: 합치기 · 관리 ==================== */
-  .dropzone {
-    border: 1.5px dashed var(--accent-border); border-radius: 18px; padding: 32px 18px;
-    text-align: center; background: var(--accent-soft); cursor: pointer;
-    transition: border-color .16s ease, background .16s ease, transform .16s ease;
+  /* ==================== TAB 4: 명작 필사 & AI 일치도 채점 ==================== */
+  .classics-top-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 14px;
   }
-  .dropzone:hover, .dropzone.drag { border-color: var(--accent); transform: translateY(-1px); }
-  .dropzone strong { display: block; font-size: 14px; margin-bottom: 4px; }
-  .dropzone span { font-size: 12px; color: var(--text-sub); }
-
-  .student-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
-  .student-pill {
-    display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
-    border-radius: 999px; background: var(--surface-solid); border: 1px solid var(--border);
-    box-shadow: var(--shadow-pill); font-size: 12px; font-weight: 700;
+  .classics-work-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .work-pill {
+    border: 1px solid var(--border); background: var(--surface-solid); color: var(--text-sub);
+    font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 12px;
+    border-radius: 999px; cursor: pointer; transition: all .15s ease;
   }
-  .student-pill .swatch { width: 8px; height: 8px; border-radius: 50%; }
-  .student-pill button { border: none; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 14px; line-height: 1; padding: 0 2px; }
-
-  .merge-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 7px; margin-top: 12px; }
-  .merge-cell {
-    padding: 8px 4px; border-radius: 11px; border: 1px solid var(--border);
-    background: var(--paper); text-align: center; cursor: pointer;
-    transition: background .14s ease, border-color .14s ease, transform .12s ease;
+  .work-pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .work-pill.active {
+    background: var(--accent-grad); color: #FFFFFF; border-color: transparent;
+    box-shadow: 0 6px 16px rgba(123, 106, 214, 0.25);
   }
-  .merge-cell:hover { transform: translateY(-1px); border-color: var(--border-strong); }
-  .merge-cell .ch { font-size: 17px; font-weight: 800; line-height: 1.15; }
-  .merge-cell .who { font-size: 10px; font-weight: 600; color: var(--text-sub); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .classics-mode-group {
+    display: inline-flex; gap: 3px; padding: 3px; border-radius: 10px;
+    background: var(--surface-muted); border: 1px solid var(--border);
+  }
+  .cmode-btn {
+    border: none; background: transparent; color: var(--text-sub);
+    font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 6px 10px;
+    border-radius: 7px; cursor: pointer;
+  }
+  .cmode-btn.active { background: var(--surface-solid); color: var(--text); box-shadow: var(--shadow-pill); }
 
-  .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0 16px; }
-  @media (min-width: 640px) { .metrics-grid { grid-template-columns: repeat(4, 1fr); } }
-  .metric-box { padding: 14px 16px; border-radius: 15px; background: var(--surface-muted); border: 1px solid var(--border); }
-  .metric-box span { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
-  .metric-box strong { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .classics-line-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; border-radius: 14px; background: var(--surface-muted);
+    border: 1px solid var(--border); margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .classics-target-quote {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif;
+    font-size: 16px; font-weight: 700; letter-spacing: -0.015em; color: var(--text);
+  }
+  .classics-line-meta { font-size: 11.5px; font-weight: 700; color: var(--accent); margin-right: 6px; }
+
+  .classics-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 900px) {
+    .classics-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: start; }
+  }
+
+  .classics-pad-stage {
+    position: relative; width: 100%; height: 330px; border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.96), rgba(246,243,253,0.92));
+    border: 1.5px solid var(--border-strong);
+    box-shadow: inset 0 2px 8px rgba(34, 30, 68, 0.03), 0 8px 22px rgba(34, 30, 68, 0.05);
+    overflow: hidden; touch-action: none;
+  }
+  [data-theme="dark"] .classics-pad-stage {
+    background: linear-gradient(160deg, rgba(26,29,42,0.94), rgba(18,20,31,0.96));
+  }
+  .classics-pad-stage.full-page { height: 460px; }
+
+  .classics-guide-layer {
+    position: absolute; inset: 0; pointer-events: none; user-select: none;
+    padding: 24px 26px; display: flex; flex-direction: column; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif;
+    color: var(--text); transition: opacity .15s ease;
+  }
+  .classics-guide-layer.single-mode {
+    align-items: center; text-align: center;
+    font-size: clamp(24px, 4.2vw, 38px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.45;
+  }
+  .classics-guide-layer.page-mode {
+    justify-content: flex-start; gap: 8px; padding-top: 22px;
+    font-size: 16.5px; font-weight: 600; line-height: 1.58; letter-spacing: -0.015em;
+  }
+  .classics-guide-line.active-line {
+    color: var(--accent); background: var(--accent-soft);
+    border-radius: 8px; padding: 1px 8px; margin-left: -8px;
+  }
+  .classics-pad-stage canvas { position: relative; z-index: 2; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+
+  .classics-opt-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-top: 12px; padding: 10px 14px; border-radius: 14px;
+    background: var(--surface-muted); border: 1px solid var(--border);
+  }
+  .opacity-ctl { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--text-sub); }
+  .opacity-ctl input { width: 110px; }
+
+  .score-hero-box {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 18px; border-radius: 18px;
+    background: linear-gradient(135deg, rgba(123, 106, 214, 0.12), rgba(192, 136, 218, 0.14));
+    border: 1px solid var(--accent-border); margin-bottom: 12px;
+  }
+  .score-hero-box .lbl { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+  .score-hero-box .val { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .score-hero-box .grade { font-size: 12.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px; background: var(--surface-solid); color: var(--text); }
+
+  .sub-score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .sub-score-card {
+    padding: 10px 11px; border-radius: 13px; background: var(--surface-muted); border: 1px solid var(--border);
+    text-align: center;
+  }
+  .sub-score-card span { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
+  .sub-score-card strong { font-size: 15px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+
+  .overlay-compare-box {
+    border-radius: 16px; background: var(--surface-muted); border: 1px solid var(--border);
+    padding: 10px; margin-bottom: 12px;
+  }
+  .overlay-compare-box canvas {
+    width: 100%; height: 150px; border-radius: 11px; background: var(--paper); display: block;
+  }
+  .ai-feedback-text {
+    font-size: 12.5px; line-height: 1.58; color: var(--text-sub);
+    padding: 12px 14px; border-radius: 14px; background: var(--surface-muted); border: 1px solid var(--border);
+    margin: 0 0 12px;
+  }
 
   /* ==================== 토스트 & 모달 ==================== */
   .toast {
@@ -629,6 +708,90 @@
   .modal-card p { margin: 0 0 20px; font-size: 13px; color: var(--text-sub); line-height: 1.55; }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
   .hidden-input { display: none; }
+
+  /* ==================== 커스텀 스티커 패드 & 세련된 목업 스타일 ==================== */
+  .sticker-pad-layout {
+    display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start;
+  }
+  @media (min-width: 820px) {
+    .sticker-pad-layout { grid-template-columns: 224px minmax(0, 1fr); }
+  }
+  .sticker-canvas-box {
+    position: relative; width: 100%; max-width: 224px; aspect-ratio: 1 / 1; margin: 0 auto;
+    border-radius: 18px; background: var(--paper); border: 1.5px solid var(--border-strong);
+    box-shadow: inset 0 2px 6px rgba(34, 30, 68, 0.04); overflow: hidden; touch-action: none;
+  }
+  .sticker-canvas-box canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+  .sticker-empty-hint {
+    position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%);
+    font-size: 10.5px; color: var(--text-muted); pointer-events: none; white-space: nowrap;
+    transition: opacity .16s ease;
+  }
+  .sticker-empty-hint.hidden { opacity: 0; }
+  .sticker-toolbar {
+    display: flex; gap: 6px; margin-top: 9px; max-width: 224px; margin-left: auto; margin-right: auto; flex-wrap: wrap;
+  }
+  .sticker-pen-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .spen-dot {
+    width: 24px; height: 24px; border-radius: 999px; border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 1.5px var(--border-strong); cursor: pointer; transition: transform .13s ease;
+  }
+  .spen-dot.active { box-shadow: 0 0 0 2.5px var(--accent); transform: scale(1.1); }
+  .sticker-thick-range { width: 96px; }
+  .stamp-preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stamp-btn {
+    border: 1px solid var(--border); background: var(--surface-solid); color: var(--text);
+    font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 6px 10px;
+    border-radius: 999px; cursor: pointer; transition: all .14s ease;
+  }
+  .stamp-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .placed-sticker-list { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; }
+  .placed-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+    border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: var(--surface-solid); border: 1px solid var(--border); cursor: pointer;
+  }
+  .placed-chip.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .placed-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .sticker-transform-bar {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 8px; align-items: center;
+    margin-top: 12px; padding: 10px 12px; border-radius: 14px;
+    background: var(--surface-muted); border: 1px solid var(--border);
+  }
+  @media (max-width: 600px) { .sticker-transform-bar { grid-template-columns: 1fr 1fr; } }
+  .st-item span { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
+
+  .mockup-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 900px) {
+    .mockup-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: start; }
+  }
+  .mockup-stage-wrap {
+    border-radius: 20px; background: var(--surface-muted); border: 1px solid var(--border);
+    padding: 14px; display: grid; place-items: center;
+  }
+  .mockup-canvas {
+    width: 100%; max-width: 520px; aspect-ratio: 4 / 3; border-radius: 16px;
+    display: block; box-shadow: 0 14px 34px rgba(24, 20, 56, 0.12); background: #FFFFFF;
+  }
+  .mockup-type-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px;
+  }
+  @media (max-width: 540px) { .mockup-type-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .mtype-btn {
+    border: 1px solid var(--border); background: var(--surface-solid); color: var(--text-sub);
+    font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 8px 4px;
+    border-radius: 11px; cursor: pointer; text-align: center; transition: all .15s ease;
+  }
+  .mtype-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .mtype-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .color-chip-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .color-swatch-btn {
+    width: 28px; height: 28px; border-radius: 999px; border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 1.5px var(--border-strong); cursor: pointer; transition: transform .14s ease, box-shadow .14s ease;
+  }
+  .color-swatch-btn:hover { transform: scale(1.08); }
+  .color-swatch-btn.active { box-shadow: 0 0 0 2.5px var(--accent); transform: scale(1.08); }
+
 </style>
 </head>
 <body>
@@ -649,12 +812,12 @@
       </div>
     </div>
 
-    <!-- 상단 4탭 내비게이션 -->
+    <!-- 상단 4탭 내비게이션 (맨 끝에 '명작 필사' 추가) -->
     <nav class="nav-tabs" aria-label="주요 메뉴">
       <button class="nav-btn active" type="button" data-tab="draw">글자 쓰기</button>
       <button class="nav-btn" type="button" data-tab="export">미리보기 · 제출</button>
       <button class="nav-btn" type="button" data-tab="mockup">목업 · 브랜딩</button>
-      <button class="nav-btn" type="button" data-tab="merge">합치기 · 관리</button>
+      <button class="nav-btn" type="button" data-tab="classics">명작 필사</button>
     </nav>
 
     <div class="header-right">
@@ -872,35 +1035,109 @@
 
   <!-- ==================== TAB 3: 목업 · 브랜딩 ==================== -->
   <section class="view" id="view-mockup">
+
+    <!-- 상단: 실시간 스티커 그림 그리기 도구 -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-head">
+        <h2>직접 그리는 커스텀 스티커 패드</h2>
+        <span class="card-note">그림을 그려 목업 위에 스티커처럼 붙일 수 있습니다</span>
+      </div>
+
+      <div class="sticker-pad-layout">
+        <div>
+          <div class="sticker-canvas-box" id="stickerCanvasBox">
+            <canvas id="stickerCanvas" width="320" height="320"></canvas>
+            <div class="sticker-empty-hint" id="stickerEmptyHint">여기에 자유롭게 그림을 그려보세요</div>
+          </div>
+          <div class="sticker-toolbar">
+            <button class="btn btn-sm btn-ghost" type="button" id="stickerUndoBtn">↩ 취소</button>
+            <button class="btn btn-sm btn-danger-soft" type="button" id="stickerClearBtn">지우기</button>
+            <button class="btn btn-sm btn-accent" type="button" id="stickerAddBtn">+ 스티커로 붙이기</button>
+          </div>
+        </div>
+
+        <div class="sticker-side">
+          <div class="field">
+            <label>스티커 펜 색상 · 굵기</label>
+            <div class="sticker-pen-row">
+              <button class="spen-dot active" type="button" data-scolor="#FF4D6D" style="background:#FF4D6D" title="코랄 핑크"></button>
+              <button class="spen-dot" type="button" data-scolor="#7B6AD6" style="background:#7B6AD6" title="아이리스 퍼플"></button>
+              <button class="spen-dot" type="button" data-scolor="#14151C" style="background:#14151C" title="잉크 블랙"></button>
+              <button class="spen-dot" type="button" data-scolor="#0E9F6E" style="background:#0E9F6E" title="에메랄드"></button>
+              <button class="spen-dot" type="button" data-scolor="#F59E0B" style="background:#F59E0B" title="골드 옐로우"></button>
+              <input class="sticker-thick-range" id="stickerThickRange" type="range" min="4" max="24" value="10" title="펜 굵기">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <label>빠른 도장 스티커 (원클릭 추가)</label>
+            <div class="stamp-preset-row" id="stampPresetRow">
+              <button class="stamp-btn" type="button" data-stamp="heart">♥ 하트</button>
+              <button class="stamp-btn" type="button" data-stamp="star">★ 스타</button>
+              <button class="stamp-btn" type="button" data-stamp="bolt">⚡ 번개</button>
+              <button class="stamp-btn" type="button" data-stamp="smile">☺ 스마일</button>
+              <button class="stamp-btn" type="button" data-stamp="crown">♛ 크라운</button>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <label>목업 위에 올라간 스티커 (<span id="placedStickerCount">0</span>개 · 선택 후 위치·크기 조절)</label>
+            <div class="placed-sticker-list" id="placedStickerList"></div>
+          </div>
+
+          <div class="sticker-transform-bar" id="stickerTransformBar" style="display:none;">
+            <div class="st-item">
+              <span>가로 위치</span>
+              <input type="range" id="stPosXRange" min="8" max="92" value="50">
+            </div>
+            <div class="st-item">
+              <span>세로 위치</span>
+              <input type="range" id="stPosYRange" min="12" max="88" value="45">
+            </div>
+            <div class="st-item">
+              <span>크기</span>
+              <input type="range" id="stScaleRange" min="45" max="185" value="100">
+            </div>
+            <button class="btn btn-sm btn-danger-soft" type="button" id="stDeleteBtn">선택 삭제</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단: 세련된 브랜드 패키지 & 물류 목업 스튜디오 -->
     <div class="mockup-layout">
 
       <div class="card">
         <div class="card-head">
-          <h2>내 손글씨 제품·물류 목업</h2>
-          <span class="card-note" id="mockupTypeCaption">음료 캔 패키지</span>
+          <h2>제품·브랜드 목업 미리보기</h2>
+          <span class="card-note" id="mockupTypeCaption">캔 음료 패키지</span>
         </div>
 
         <div class="mockup-stage-wrap">
           <canvas class="mockup-canvas" id="mockupCanvas" width="960" height="720"></canvas>
         </div>
 
-        <div class="action-pair" style="margin-top:14px;">
-          <button class="btn btn-accent" type="button" id="downloadMockupPngBtn">목업 이미지 PNG 저장</button>
-          <button class="btn btn-ghost" type="button" id="resetMockupBtn">기본 문구·설정 초기화</button>
+        <div class="action-stack" style="margin-top:14px;">
+          <button class="btn btn-accent btn-full" type="button" id="uploadMockupDriveBtn">목업 PNG 구글 드라이브 제출</button>
+          <div class="upload-status" id="mockupUploadStatus"></div>
+          <div class="action-pair">
+            <button class="btn btn-primary" type="button" id="downloadMockupPngBtn">목업 이미지 PNG 저장</button>
+            <button class="btn btn-ghost" type="button" id="resetMockupBtn">기본 문구·설정 초기화</button>
+          </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <h2>템플릿 선택 &amp; 브랜딩 옵션</h2>
+          <h2>브랜드 룩 &amp; 패키지 커스텀</h2>
         </div>
 
         <div class="field">
-          <label>제품·물류 목업 선택</label>
+          <label>목업 스타일 선택</label>
           <div class="mockup-type-grid" id="mockupTypeGrid">
-            <button class="mtype-btn active" type="button" data-mtype="can">음료 캔</button>
-            <button class="mtype-btn" type="button" data-mtype="cup">컵홀더</button>
-            <button class="mtype-btn" type="button" data-mtype="bag">쇼핑백</button>
+            <button class="mtype-btn active" type="button" data-mtype="can">캔 음료</button>
+            <button class="mtype-btn" type="button" data-mtype="cup">카페 컵홀더</button>
+            <button class="mtype-btn" type="button" data-mtype="bag">브랜드 쇼핑백</button>
             <button class="mtype-btn" type="button" data-mtype="parcel">택배 송장</button>
             <button class="mtype-btn" type="button" data-mtype="receipt">편의점 영수증</button>
           </div>
@@ -909,17 +1146,17 @@
         <div class="form-grid two">
           <div class="field">
             <label for="mockupBrandInput">브랜드명 / 받는분 (내 손글씨 적용)</label>
-            <input class="input" id="mockupBrandInput" type="text" maxlength="16" placeholder="예: 민수콜라 / 홍길동">
+            <input class="input" id="mockupBrandInput" type="text" maxlength="16" placeholder="예: VELVET / 민수콜라">
           </div>
           <div class="field">
-            <label for="mockupPriceInput">가상 판매가 / 가격표 (원)</label>
-            <input class="input" id="mockupPriceInput" type="text" maxlength="14" value="2,500원">
+            <label for="mockupPriceInput">가상 판매가 / 가격표</label>
+            <input class="input" id="mockupPriceInput" type="text" maxlength="14" value="2,900원">
           </div>
         </div>
 
         <div class="field" style="margin-top:10px;">
           <label for="mockupSloganInput">슬로건 / 배송 메모 (내 손글씨 적용)</label>
-          <input class="input" id="mockupSloganInput" type="text" maxlength="24" value="한 모금에 터지는 상쾌함">
+          <input class="input" id="mockupSloganInput" type="text" maxlength="24" value="오늘을 깨우는 나만의 시그니처">
         </div>
 
         <div class="field" style="margin-top:10px;">
@@ -928,13 +1165,13 @@
         </div>
 
         <div class="field" style="margin-top:12px;">
-          <label>패키지 컬러</label>
+          <label>브랜드 테마 컬러</label>
           <div class="color-chip-row" id="mockupColorRow">
-            <button class="color-swatch-btn active" type="button" data-mcolor="#14151C" style="background:#14151C" title="매트 블랙"></button>
-            <button class="color-swatch-btn" type="button" data-mcolor="#7B6AD6" style="background:#7B6AD6" title="아이리스 퍼플"></button>
-            <button class="color-swatch-btn" type="button" data-mcolor="#C83E37" style="background:#C83E37" title="크림슨 레드"></button>
-            <button class="color-swatch-btn" type="button" data-mcolor="#0E8A68" style="background:#0E8A68" title="에메랄드 그린"></button>
-            <button class="color-swatch-btn" type="button" data-mcolor="#26547C" style="background:#26547C" title="딥 네이비"></button>
+            <button class="color-swatch-btn active" type="button" data-mcolor="#1C1926" style="background:#1C1926" title="벨벳 차콜"></button>
+            <button class="color-swatch-btn" type="button" data-mcolor="#C8283C" style="background:#C8283C" title="크림슨 캔 레드"></button>
+            <button class="color-swatch-btn" type="button" data-mcolor="#6E56CF" style="background:#6E56CF" title="아이리스 바이올렛"></button>
+            <button class="color-swatch-btn" type="button" data-mcolor="#16654E" style="background:#16654E" title="딥 포레스트"></button>
+            <button class="color-swatch-btn" type="button" data-mcolor="#1E4B7A" style="background:#1E4B7A" title="미드나잇 네이비"></button>
           </div>
         </div>
 
@@ -947,42 +1184,101 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 3: 합치기 · 관리 ==================== -->
-  <section class="view" id="view-merge">
+  <!-- ==================== TAB 4: 명작 필사 & AI 일치도 채점 ==================== -->
+  <section class="view" id="view-classics">
     <div class="card">
       <div class="card-head">
-        <h2>합작 폰트(키메라체) 병합</h2>
-        <span class="card-note">모아둔 .json 파일 한글·영어 일괄 결합</span>
+        <h2>명작 필사 &amp; AI 일치도 채점</h2>
+        <span class="card-note">저작권 만료 한국 명작 · 아이폰 기본 글꼴(SF Pro / Apple SD Gothic Neo) 가이드</span>
       </div>
 
-      <div class="dropzone" id="mergeDropzone">
-        <strong>학생 .json 파일을 여기에 끌어다 놓거나 클릭해 선택하세요</strong>
-        <span>여러 개를 동시에 올릴 수 있습니다 (브라우저 안에서만 처리됩니다)</span>
-        <input class="hidden-input" type="file" id="mergeFileInput" accept=".json,application/json,text/plain" multiple>
+      <div class="classics-top-bar">
+        <div class="classics-work-pills" id="classicsWorkPills">
+          <button class="work-pill active" type="button" data-work="seosi">윤동주 · 서시</button>
+          <button class="work-pill" type="button" data-work="azalea">김소월 · 진달래꽃</button>
+          <button class="work-pill" type="button" data-work="mirror">이상 · 거울</button>
+          <button class="work-pill" type="button" data-work="wilderness">이육사 · 광야</button>
+        </div>
+
+        <div class="classics-mode-group" role="group" aria-label="필사 범위">
+          <button class="cmode-btn active" type="button" data-cmode="single">한 줄 집중</button>
+          <button class="cmode-btn" type="button" data-cmode="page">한 페이지</button>
+        </div>
       </div>
 
-      <div class="student-pills" id="mergeStudentPills"></div>
+      <div class="classics-line-nav">
+        <div>
+          <span class="classics-line-meta" id="classicsLineBadge">1 / 6행</span>
+          <span class="classics-target-quote" id="classicsTargetQuote">죽는 날까지 하늘을 우러러</span>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-sm btn-ghost" type="button" id="classicsPrevLineBtn">← 윗줄</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="classicsNextLineBtn">아랫줄 →</button>
+        </div>
+      </div>
 
-      <div id="mergeControls" style="display:none; margin-top:16px;">
-        <div class="form-grid two" style="margin-bottom:12px;">
-          <div class="field">
-            <label for="mergeNameInput">합작 폰트 이름</label>
-            <input class="input" id="mergeNameInput" type="text" value="합작_키메라체">
+      <div class="classics-layout">
+        <div>
+          <div class="classics-pad-stage" id="classicsPadStage">
+            <div class="classics-guide-layer single-mode" id="classicsGuideLayer"></div>
+            <canvas id="classicsCanvas" width="840" height="420"></canvas>
           </div>
-          <div class="field" style="display:flex; align-items:flex-end; gap:8px;">
-            <button class="btn btn-ghost" style="flex:1;" type="button" id="shuffleMergeBtn">골고루 섞기</button>
-            <button class="btn btn-ghost" style="flex:1;" type="button" id="clearMergeBtn">목록 비우기</button>
+
+          <div class="classics-opt-row">
+            <label class="grid-toggle active" id="classicsGuideToggleLabel">
+              <input type="checkbox" id="classicsShowGuideCheck" checked>
+              아이폰 기본폰트 가이드 표시
+            </label>
+            <div class="opacity-ctl">
+              <span>가이드 흐림도</span>
+              <input type="range" id="classicsOpacityRange" min="12" max="55" value="28">
+              <span id="classicsOpacityVal">28%</span>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="btn-group">
+              <button class="btn btn-sm btn-ghost" type="button" id="classicsUndoBtn">↩ 취소</button>
+              <button class="btn btn-sm btn-danger-soft" type="button" id="classicsClearBtn">지우기</button>
+            </div>
+            <button class="btn btn-sm btn-accent" type="button" id="classicsGradeBtn">AI 일치도 채점하기</button>
           </div>
         </div>
-        <p class="card-note">한글 자모 24자 기준 배정표입니다. 각 칸을 누르면 작성 학생이 바뀝니다. (영어 52자도 함께 섞여 저장됩니다.)</p>
-        <div class="merge-map-grid" id="mergeMapGrid"></div>
-        <div class="action-pair" style="margin-top:16px;">
-          <button class="btn btn-primary" type="button" id="downloadMergeTtfBtn">합작 .ttf 저장</button>
-          <button class="btn btn-accent" type="button" id="uploadMergeDriveBtn">합작 .ttf 드라이브 제출</button>
+
+        <div>
+          <div class="score-hero-box">
+            <div>
+              <div class="lbl">AI 글꼴 일치도 점수</div>
+              <div class="val" id="classicsScoreVal">--점</div>
+            </div>
+            <div class="grade" id="classicsGradeBadge">필사 대기 중</div>
+          </div>
+
+          <div class="sub-score-grid">
+            <div class="sub-score-card"><span>형태 커버리지</span><strong id="subCovVal">--%</strong></div>
+            <div class="sub-score-card"><span>필기 흐름</span><strong id="subFlowVal">--%</strong></div>
+            <div class="sub-score-card"><span>위치·균형</span><strong id="subAlignVal">--%</strong></div>
+          </div>
+
+          <div class="overlay-compare-box">
+            <div class="card-head" style="margin-bottom:6px;">
+              <span style="font-size:11.5px;font-weight:800;">아이폰 기본폰트(빨강) vs 내 필사(보라) 겹쳐 보기</span>
+            </div>
+            <canvas id="classicsCompareCanvas" width="640" height="220"></canvas>
+          </div>
+
+          <p class="ai-feedback-text" id="classicsFeedbackText">
+            왼쪽 패드에 명작 문장을 따라 써본 뒤 <strong>[AI 일치도 채점하기]</strong>를 누르면 글자 위치·획 흐름 일치도와 피드백을 알려줍니다.
+          </p>
+
+          <button class="btn btn-primary btn-full" type="button" id="classicsSavePngBtn">필사 결과 카드 PNG 저장</button>
         </div>
       </div>
     </div>
+  </section>
 
+  <!-- ==================== TAB 3: 합치기 · 관리 ==================== -->
+  <section class="view" id="view-merge">
     <div class="card">
       <div class="card-head">
         <h2>기기 저장 현황</h2>
@@ -2056,22 +2352,49 @@
     });
   }
 
-  async function uploadToGoogleDrive(ttfBlob, baseName, jsonText) {
+  async function uploadToGoogleDrive(ttfBlob, baseName, jsonText, extraPayload = null) {
     const url = getActiveDriveUrl();
     if (!url) throw new Error('NO_URL');
     if (!/^https:\/\/script\.google\.com\//.test(url)) throw new Error('올바른 Apps Script 웹 앱 주소가 아닙니다.');
     if (url.indexOf('/exec') === -1) throw new Error('주소 끝이 /exec 로 끝나야 합니다.');
-    const ttfBase64 = await blobToBase64(ttfBlob);
+    const payload = { baseName, jsonText: jsonText || '' };
+    if (ttfBlob) payload.ttfBase64 = await blobToBase64(ttfBlob);
+    if (extraPayload && typeof extraPayload === 'object') Object.assign(payload, extraPayload);
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ baseName, ttfBase64, jsonText: jsonText || '' })
+      body: JSON.stringify(payload)
     });
     const text = await res.text();
     let data;
     try { data = JSON.parse(text); }
     catch { throw new Error('서버 응답을 읽지 못했습니다. 배포 시 액세스 권한을 "모든 사용자"로 설정했는지 확인하세요.'); }
     if (!data.ok) throw new Error(data.error || '구글 드라이브 저장에 실패했습니다.');
+    return data;
+  }
+
+  async function uploadMockupPngToGoogleDrive(pngBlob, baseName) {
+    const url = getActiveDriveUrl();
+    if (!url) throw new Error('NO_URL');
+    if (!/^https:\/\/script\.google\.com\//.test(url)) throw new Error('올바른 Apps Script 웹 앱 주소가 아닙니다.');
+    if (url.indexOf('/exec') === -1) throw new Error('주소 끝이 /exec 로 끝나야 합니다.');
+    const pngBase64 = await blobToBase64(pngBlob);
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        kind: 'mockup_png',
+        baseName,
+        fileName: baseName + '.png',
+        pngBase64,
+        imageBase64: pngBase64
+      })
+    });
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); }
+    catch { throw new Error('서버 응답을 읽지 못했습니다. 배포 시 액세스 권한을 "모든 사용자"로 설정했는지 확인하세요.'); }
+    if (!data.ok) throw new Error(data.error || '구글 드라이브 목업 저장에 실패했습니다.');
     return data;
   }
 
@@ -2340,7 +2663,6 @@
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
       if (tab === 'draw') setTimeout(resizeCanvas, 20);
       if (tab === 'export') { applyPaperStyle(); renderPreviewBoard(); }
-      if (tab === 'merge') updateStats();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
@@ -2519,125 +2841,70 @@
     });
   });
 
-  /* ==================== 합치기(키메라체) ==================== */
-  const dz = $('mergeDropzone');
-  dz.addEventListener('click', () => $('mergeFileInput').click());
-  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
-  dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
-  dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag'); handleMergeFiles(e.dataTransfer.files); });
-  $('mergeFileInput').addEventListener('change', e => { handleMergeFiles(e.target.files); e.target.value = ''; });
-
-  async function handleMergeFiles(fileList) {
-    let added = 0;
-    for (const f of fileList) {
-      try {
-        const data = JSON.parse(await f.text());
-        if (!data.glyphs || typeof data.glyphs !== 'object') continue;
-        mergeStudents.push({
-          id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          name: String(data.studentName || f.name.replace(/\.json$/i, '')).trim(),
-          glyphs: data.glyphs,
-          color: SWATCH_COLORS[mergeStudents.length % SWATCH_COLORS.length]
-        });
-        added++;
-      } catch (err) { /* skip invalid */ }
-    }
-    if (!added) { showToast('유효한 손글씨 .json 파일을 찾지 못했어요'); return; }
-    shuffleMergeMap(); renderMergeUI(); showToast(`학생 파일 ${added}개 추가 완료`);
-  }
-
-  function shuffleMergeMap() {
-    mergeMap = {};
-    for (const ch of ALL_CHARS) {
-      const cands = mergeStudents.filter(s => s.glyphs[ch] && s.glyphs[ch].length > 0);
-      if (cands.length) mergeMap[ch] = cands[Math.floor(Math.random() * cands.length)].id;
-    }
-  }
-  function buildMergedGlyphs() {
-    const out = {};
-    for (const ch of ALL_CHARS) { const st = mergeStudents.find(s => s.id === mergeMap[ch]); if (st && st.glyphs[ch]) out[ch] = st.glyphs[ch]; }
-    return out;
-  }
-  function renderMergeUI() {
-    $('mergeStudentPills').innerHTML = mergeStudents.map(s => `
-      <div class="student-pill"><span class="swatch" style="background:${s.color}"></span><span>${s.name.replace(/</g,'&lt;')}</span><button type="button" data-rm="${s.id}" title="제거">×</button></div>
-    `).join('');
-    $('mergeStudentPills').querySelectorAll('button[data-rm]').forEach(btn => {
-      btn.addEventListener('click', () => { mergeStudents = mergeStudents.filter(s => s.id !== btn.dataset.rm); shuffleMergeMap(); renderMergeUI(); });
-    });
-    $('mergeControls').style.display = mergeStudents.length ? '' : 'none';
-    if (!mergeStudents.length) return;
-    $('mergeMapGrid').innerHTML = REQUIRED.map(ch => {
-      const st = mergeStudents.find(s => s.id === mergeMap[ch]);
-      return `<button type="button" class="merge-cell" data-mch="${ch}" style="border-top:2.5px solid ${st ? st.color : 'var(--border)'}">
-        <div class="ch">${ch}</div><div class="who">${st ? st.name.replace(/</g,'&lt;') : '비어있음'}</div>
-      </button>`;
-    }).join('');
-    $('mergeMapGrid').querySelectorAll('.merge-cell').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const ch = btn.dataset.mch, cands = mergeStudents.filter(s => s.glyphs[ch] && s.glyphs[ch].length > 0);
-        if (!cands.length) return;
-        mergeMap[ch] = cands[(cands.findIndex(s => s.id === mergeMap[ch]) + 1) % cands.length].id;
-        renderMergeUI();
-      });
-    });
-  }
-  $('shuffleMergeBtn').addEventListener('click', () => { shuffleMergeMap(); renderMergeUI(); showToast('배정을 새로 섞었습니다'); });
-  $('clearMergeBtn').addEventListener('click', () => { mergeStudents = []; mergeMap = {}; renderMergeUI(); });
-  $('downloadMergeTtfBtn').addEventListener('click', async () => {
-    const name = $('mergeNameInput').value.trim() || '합작_키메라체', base = sanitizeBaseName(name);
-    showToast('합작 .ttf 생성 중...'); await new Promise(r => setTimeout(r, 30));
-    const compiled = compileTTF(buildMergedGlyphs(), name, '', state.settings);
-    downloadBlob(compiled.blob, base + '.ttf');
-    showToast(`${base}.ttf 저장 완료 (${(compiled.bytes.length / 1024).toFixed(0)} KB)`);
-  });
-  $('uploadMergeDriveBtn').addEventListener('click', async () => {
-    if (!getActiveDriveUrl()) { openModal('드라이브 주소 미설정', '먼저 [미리보기 · 제출] 탭에서 웹 앱 주소를 설정해 주세요.', '확인', null, false); return; }
-    const name = $('mergeNameInput').value.trim() || '합작_키메라체', base = sanitizeBaseName(name);
-    showToast('합작 .ttf 업로드 중...');
-    try {
-      const compiled = compileTTF(buildMergedGlyphs(), name, '', state.settings);
-      const res = await uploadToGoogleDrive(compiled.blob, base, '');
-      showToast(`제출 완료: ${res.fileName}`, 3000);
-    } catch (err) { openModal('업로드 실패', err.message, '확인', null, false); }
-  });
-
-  /* ==================== 목업 · 브랜딩 Canvas 합성기 ==================== */
+  /* ==================== 목업 · 브랜딩 & 커스텀 스티커 패드 ==================== */
   let mockupState = {
     type: 'can',
     brand: '',
-    price: '2,500원',
-    slogan: '한 모금에 터지는 상쾌함',
+    price: '2,900원',
+    slogan: '오늘을 깨우는 나만의 시그니처',
     watermark: '경기물류고등학교 · 물류·유통·마케팅과',
-    color: '#14151C',
+    color: '#1C1926',
     showBarcode: true
   };
 
   const MOCKUP_CAPTIONS = {
-    can: '음료 캔 패키지',
-    cup: '커피 컵홀더',
-    bag: '쇼핑백 패키지',
+    can: '캔 음료 패키지',
+    cup: '카페 컵홀더',
+    bag: '브랜드 쇼핑백',
     parcel: '택배 송장 (물류·유통)',
     receipt: '편의점 영수증'
   };
 
+  let stickerPenColor = '#FF4D6D';
+  let stickerPenWidth = 10;
+  let stickerStrokes = [];
+  let stickerCurStroke = null;
+  let stickerDrawing = false;
+  let placedStickers = [];
+  let selectedStickerId = null;
+
+  function getMockupBrandInputRaw() {
+    return ($('mockupBrandInput') ? $('mockupBrandInput').value : '').trim();
+  }
+
+  function getMockupUploadBaseName() {
+    const typed = getMockupBrandInputRaw();
+    if (typed) return sanitizeBaseName(typed);
+    const stu = (state.studentName || '').trim();
+    if (stu) return sanitizeBaseName(stu);
+    return sanitizeBaseName('내손글씨_목업_' + mockupState.type);
+  }
+
   function getMockupBrandText() {
-    const typed = ($('mockupBrandInput') ? $('mockupBrandInput').value : '').trim();
+    const typed = getMockupBrandInputRaw();
     if (typed) return typed;
     const stu = (state.studentName || '').trim();
     if (stu) return stu.replace(/^[0-9_\-\s]+/, '') || stu;
-    return '우리브랜드';
+    return 'STUDIO';
+  }
+
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return [28, 25, 38];
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function shadeHex(hex, factor) {
+    const [r, g, b] = hexToRgb(hex);
+    const cl = v => Math.max(0, Math.min(255, Math.round(v * factor)));
+    return `rgb(${cl(r)}, ${cl(g)}, ${cl(b)})`;
   }
 
   function drawHandStringToCanvas(mctx, text, glyphMap, cx, cy, maxW, maxH, align = 'center', color = '#14151E', settings = state.settings) {
     const chars = Array.from(String(text || ''));
     if (!chars.length) return;
     const strokeR = (Number(settings.strokeWidth) || DEFAULT_SETTINGS.strokeWidth) * 0.5;
-    const g = Number(settings.jamoGap) || 0;
-    const js = (Number(settings.jongScale) || 100) / 100;
     const tr = Number(settings.tracking) || 0;
-
-    // Build per-char stroke segments in local box [0..adv, -240..880]
     const items = [];
     let totalW = 0;
     const gapUnit = Math.max(20, tr * 0.65);
@@ -2681,30 +2948,23 @@
           for (const st of fitJamoStrokes(raw, c.ch, c.box, rEff)) segs.push({ pts: st, r: rEff });
         }
       }
-
       items.push({ space: 0, w: adv, segs });
       totalW += adv + gapUnit;
     }
     if (totalW > gapUnit) totalW -= gapUnit;
     if (!totalW) return;
 
-    // Fit inside maxW & maxH
-    const scaleByW = maxW / Math.max(100, totalW);
-    const scaleByH = maxH / 980;
-    const sc = Math.min(scaleByW, scaleByH);
+    const sc = Math.min(maxW / Math.max(100, totalW), maxH / 980);
     const drawW = totalW * sc;
     const drawH = 980 * sc;
-
     let startX = cx - drawW / 2;
     if (align === 'left') startX = cx;
     else if (align === 'right') startX = cx - drawW;
     const baseY = cy + drawH * 0.34;
 
     mctx.save();
-    mctx.strokeStyle = color;
-    mctx.fillStyle = color;
-    mctx.lineCap = 'round';
-    mctx.lineJoin = 'round';
+    mctx.strokeStyle = color; mctx.fillStyle = color;
+    mctx.lineCap = 'round'; mctx.lineJoin = 'round';
 
     let curX = startX;
     for (const it of items) {
@@ -2713,15 +2973,10 @@
         const lw = Math.max(1.5, sg.r * 2 * sc);
         mctx.lineWidth = lw;
         if (sg.pts.length === 1) {
-          mctx.beginPath();
-          mctx.arc(curX + sg.pts[0][0] * sc, baseY - sg.pts[0][1] * sc, lw / 2, 0, Math.PI * 2);
-          mctx.fill();
+          mctx.beginPath(); mctx.arc(curX + sg.pts[0][0] * sc, baseY - sg.pts[0][1] * sc, lw / 2, 0, Math.PI * 2); mctx.fill();
         } else if (sg.pts.length > 1) {
-          mctx.beginPath();
-          mctx.moveTo(curX + sg.pts[0][0] * sc, baseY - sg.pts[0][1] * sc);
-          for (let i = 1; i < sg.pts.length; i++) {
-            mctx.lineTo(curX + sg.pts[i][0] * sc, baseY - sg.pts[i][1] * sc);
-          }
+          mctx.beginPath(); mctx.moveTo(curX + sg.pts[0][0] * sc, baseY - sg.pts[0][1] * sc);
+          for (let i = 1; i < sg.pts.length; i++) mctx.lineTo(curX + sg.pts[i][0] * sc, baseY - sg.pts[i][1] * sc);
           mctx.stroke();
         }
       }
@@ -2730,13 +2985,13 @@
     mctx.restore();
   }
 
-  function drawBarcodeGraphic(mctx, x, y, w, h, codeText = '8801234567890') {
+  function drawBarcodeGraphic(mctx, x, y, w, h, codeText = '880202600355') {
     mctx.save();
     mctx.fillStyle = '#FFFFFF';
-    mctx.fillRect(x - 6, y - 4, w + 12, h + 18);
+    mctx.strokeStyle = 'rgba(20,21,34,0.12)'; mctx.lineWidth = 1;
+    mctx.beginPath(); mctx.roundRect(x - 6, y - 5, w + 12, h + 20, 6); mctx.fill(); mctx.stroke();
     mctx.fillStyle = '#14151E';
-    let cur = x;
-    let seed = 17;
+    let cur = x, seed = 17;
     for (let i = 0; i < codeText.length; i++) seed = (seed * 31 + codeText.charCodeAt(i)) % 997;
     while (cur < x + w - 4) {
       seed = (seed * 1103515245 + 12345) >>> 0;
@@ -2751,21 +3006,18 @@
     mctx.restore();
   }
 
-  function drawWatermarkBadge(mctx, x, y, text, align = 'right', pillBg = 'rgba(255,255,255,0.88)', pillFg = '#14151E') {
+  function drawWatermarkBadge(mctx, x, y, text, align = 'right') {
     const t = String(text || '').trim();
     if (!t) return;
     mctx.save();
     mctx.font = '700 13px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
     const tw = mctx.measureText(t).width;
-    const pw = tw + 22, ph = 26;
+    const pw = tw + 24, ph = 28;
     const bx = align === 'right' ? (x - pw) : (align === 'center' ? x - pw / 2 : x);
-    mctx.fillStyle = pillBg;
-    mctx.beginPath();
-    mctx.roundRect(bx, y, pw, ph, 13);
-    mctx.fill();
-    mctx.fillStyle = pillFg;
-    mctx.textAlign = 'center';
-    mctx.textBaseline = 'middle';
+    mctx.fillStyle = 'rgba(255,255,255,0.92)';
+    mctx.strokeStyle = 'rgba(20,21,34,0.10)'; mctx.lineWidth = 1;
+    mctx.beginPath(); mctx.roundRect(bx, y, pw, ph, 14); mctx.fill(); mctx.stroke();
+    mctx.fillStyle = '#14151E'; mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
     mctx.fillText(t, bx + pw / 2, y + ph / 2 + 0.5);
     mctx.restore();
   }
@@ -2775,19 +3027,62 @@
     if (!p) return;
     mctx.save();
     mctx.font = '800 16px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-    const tw = mctx.measureText(p).width;
-    const pw = Math.max(88, tw + 28), ph = 32;
-    mctx.fillStyle = '#FFFFFF';
-    mctx.strokeStyle = accentColor;
-    mctx.lineWidth = 2;
-    mctx.beginPath();
-    mctx.roundRect(cx - pw / 2, cy - ph / 2, pw, ph, 16);
-    mctx.fill();
-    mctx.stroke();
-    mctx.fillStyle = accentColor;
-    mctx.textAlign = 'center';
-    mctx.textBaseline = 'middle';
+    const pw = Math.max(92, mctx.measureText(p).width + 28), ph = 34;
+    mctx.fillStyle = '#FFFFFF'; mctx.strokeStyle = accentColor; mctx.lineWidth = 2.2;
+    mctx.beginPath(); mctx.roundRect(cx - pw / 2, cy - ph / 2, pw, ph, 17); mctx.fill(); mctx.stroke();
+    mctx.fillStyle = accentColor; mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
     mctx.fillText(p, cx, cy + 0.5);
+    mctx.restore();
+  }
+
+  function drawPlacedStickerOnMockup(mctx, stObj, W, H) {
+    const baseSize = 112 * (stObj.scale / 100);
+    const cx = (stObj.nx / 100) * W;
+    const cy = (stObj.ny / 100) * H;
+    const x0 = cx - baseSize / 2;
+    const y0 = cy - baseSize / 2;
+    const sc = baseSize / 1000;
+
+    mctx.save();
+    mctx.lineCap = 'round';
+    mctx.lineJoin = 'round';
+
+    mctx.save();
+    mctx.shadowColor = 'rgba(18, 19, 26, 0.22)';
+    mctx.shadowBlur = 10;
+    mctx.shadowOffsetY = 4;
+    mctx.strokeStyle = '#FFFFFF';
+    for (const s of stObj.strokes) {
+      if (!s.pts || !s.pts.length) continue;
+      mctx.lineWidth = Math.max(10, (s.width || 10) * 1.45 * sc * 10) + 9;
+      mctx.beginPath();
+      mctx.moveTo(x0 + s.pts[0][0] * sc, y0 + s.pts[0][1] * sc);
+      for (let i = 1; i < s.pts.length; i++) mctx.lineTo(x0 + s.pts[i][0] * sc, y0 + s.pts[i][1] * sc);
+      mctx.stroke();
+    }
+    mctx.restore();
+
+    for (const s of stObj.strokes) {
+      if (!s.pts || !s.pts.length) continue;
+      mctx.strokeStyle = s.color;
+      mctx.fillStyle = s.color;
+      const lw = Math.max(2, (s.width || 10) * 1.45 * sc * 10);
+      mctx.lineWidth = lw;
+      if (s.pts.length === 1) {
+        mctx.beginPath(); mctx.arc(x0 + s.pts[0][0] * sc, y0 + s.pts[0][1] * sc, lw / 2, 0, Math.PI * 2); mctx.fill();
+      } else {
+        mctx.beginPath(); mctx.moveTo(x0 + s.pts[0][0] * sc, y0 + s.pts[0][1] * sc);
+        for (let i = 1; i < s.pts.length; i++) mctx.lineTo(x0 + s.pts[i][0] * sc, y0 + s.pts[i][1] * sc);
+        mctx.stroke();
+      }
+    }
+
+    if (stObj.id === selectedStickerId) {
+      mctx.strokeStyle = '#7B6AD6';
+      mctx.lineWidth = 2;
+      mctx.setLineDash([5, 4]);
+      mctx.strokeRect(x0 - 8, y0 - 8, baseSize + 16, baseSize + 16);
+    }
     mctx.restore();
   }
 
@@ -2801,230 +3096,447 @@
     const slogan = (mockupState.slogan || '').trim();
     const price = (mockupState.price || '').trim();
     const watermark = (mockupState.watermark || '').trim();
-    const mainColor = mockupState.color || '#14151C';
+    const mainColor = mockupState.color || '#1C1926';
     const showBc = !!mockupState.showBarcode;
 
-    // Studio backdrop
-    const bgGrad = mctx.createLinearGradient(0, 0, W, H);
+    const bgGrad = mctx.createRadialGradient(W * 0.45, H * 0.42, 40, W * 0.5, H * 0.5, W * 0.72);
     if (isDark) {
-      bgGrad.addColorStop(0, '#161824');
-      bgGrad.addColorStop(1, '#10121B');
+      bgGrad.addColorStop(0, '#232638');
+      bgGrad.addColorStop(1, '#0F111A');
     } else {
-      bgGrad.addColorStop(0, '#F5F3FC');
-      bgGrad.addColorStop(0.55, '#FAF8F6');
-      bgGrad.addColorStop(1, '#F9EBEF');
+      bgGrad.addColorStop(0, '#FFFFFF');
+      bgGrad.addColorStop(0.55, '#F4F1FA');
+      bgGrad.addColorStop(1, '#ECE7F6');
     }
     mctx.fillStyle = bgGrad;
     mctx.fillRect(0, 0, W, H);
 
-    // Subtle studio grid lines
     mctx.save();
-    mctx.strokeStyle = isDark ? 'rgba(255,255,255,0.03)' : 'rgba(123,106,214,0.06)';
-    mctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 48) { mctx.beginPath(); mctx.moveTo(x, 0); mctx.lineTo(x, H); mctx.stroke(); }
-    for (let y = 0; y < H; y += 48) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(W, y); mctx.stroke(); }
+    mctx.fillStyle = isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.65)';
+    mctx.beginPath(); mctx.ellipse(420, 618, 250, 34, 0, 0, Math.PI * 2); mctx.fill();
     mctx.restore();
 
     if (mockupState.type === 'can') {
-      // 355mL 음료 캔
-      const cx = 420, topY = 105, canW = 240, canH = 490, rx = 120, ry = 22;
-      // shadow
-      mctx.fillStyle = isDark ? 'rgba(0,0,0,0.45)' : 'rgba(34,30,68,0.12)';
-      mctx.beginPath(); mctx.ellipse(cx, topY + canH + 14, 132, 24, 0, 0, Math.PI * 2); mctx.fill();
+      const cx = 420, topY = 100, canW = 246, canH = 500, rx = 123, ry = 24;
+      mctx.fillStyle = isDark ? 'rgba(0,0,0,0.52)' : 'rgba(28,25,38,0.15)';
+      mctx.beginPath(); mctx.ellipse(cx, topY + canH + 12, 134, 24, 0, 0, Math.PI * 2); mctx.fill();
 
-      // can body
-      const bodyGrad = mctx.createLinearGradient(cx - canW / 2, 0, cx + canW / 2, 0);
-      bodyGrad.addColorStop(0, '#B8BCC8');
-      bodyGrad.addColorStop(0.22, '#F4F5F8');
-      bodyGrad.addColorStop(0.55, mainColor);
-      bodyGrad.addColorStop(0.85, mainColor);
-      bodyGrad.addColorStop(1, '#585C6E');
+      const bodyGrad = mctx.createLinearGradient(cx - rx, 0, cx + rx, 0);
+      bodyGrad.addColorStop(0.00, shadeHex(mainColor, 0.58));
+      bodyGrad.addColorStop(0.16, shadeHex(mainColor, 1.15));
+      bodyGrad.addColorStop(0.32, '#FFFFFF');
+      bodyGrad.addColorStop(0.46, mainColor);
+      bodyGrad.addColorStop(0.78, shadeHex(mainColor, 0.86));
+      bodyGrad.addColorStop(1.00, shadeHex(mainColor, 0.45));
       mctx.fillStyle = bodyGrad;
-      mctx.fillRect(cx - canW / 2, topY + ry, canW, canH - ry * 2);
+      mctx.beginPath(); mctx.roundRect(cx - rx, topY + ry * 0.5, canW, canH - ry, 18); mctx.fill();
 
-      // label band
+      const sheenGrad = mctx.createLinearGradient(cx - 58, 0, cx - 10, 0);
+      sheenGrad.addColorStop(0, 'rgba(255,255,255,0)');
+      sheenGrad.addColorStop(0.5, 'rgba(255,255,255,0.28)');
+      sheenGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      mctx.fillStyle = sheenGrad;
+      mctx.fillRect(cx - 58, topY + ry + 10, 48, canH - ry * 2 - 20);
+
+      mctx.save();
+      mctx.shadowColor = 'rgba(0,0,0,0.14)'; mctx.shadowBlur = 16; mctx.shadowOffsetY = 6;
       mctx.fillStyle = '#FFFFFF';
-      mctx.beginPath();
-      mctx.roundRect(cx - canW / 2 + 8, topY + 115, canW - 16, 255, 18);
-      mctx.fill();
+      mctx.beginPath(); mctx.roundRect(cx - 104, topY + 125, 208, 248, 22); mctx.fill();
+      mctx.restore();
 
-      // top silver rim & lid
-      mctx.fillStyle = '#D8DCE6';
+      mctx.fillStyle = mainColor;
+      mctx.fillRect(cx - 82, topY + 144, 164, 5);
+      mctx.fillRect(cx - 82, topY + 350, 164, 4);
+
+      const lidGrad = mctx.createLinearGradient(cx - rx, topY, cx + rx, topY + ry * 2);
+      lidGrad.addColorStop(0, '#E8ECF4'); lidGrad.addColorStop(0.5, '#B7BECF'); lidGrad.addColorStop(1, '#DCE1EC');
+      mctx.fillStyle = lidGrad;
       mctx.beginPath(); mctx.ellipse(cx, topY + ry, rx, ry, 0, 0, Math.PI * 2); mctx.fill();
-      mctx.strokeStyle = '#9AA0B2'; mctx.lineWidth = 2; mctx.stroke();
-      mctx.fillStyle = '#B4B9C8';
-      mctx.beginPath(); mctx.ellipse(cx, topY + ry, rx * 0.78, ry * 0.72, 0, 0, Math.PI * 2); mctx.fill();
+      mctx.strokeStyle = 'rgba(255,255,255,0.85)'; mctx.lineWidth = 2; mctx.stroke();
 
-      // bottom silver rim
-      mctx.fillStyle = '#C6CAD6';
-      mctx.beginPath(); mctx.ellipse(cx, topY + canH - ry, rx, ry, 0, 0, Math.PI * 2); mctx.fill();
+      mctx.fillStyle = '#9BA2B4';
+      mctx.beginPath(); mctx.ellipse(cx, topY + ry, rx * 0.76, ry * 0.70, 0, 0, Math.PI * 2); mctx.fill();
+      mctx.fillStyle = '#D5DAE6';
+      mctx.beginPath(); mctx.roundRect(cx - 22, topY + ry - 8, 44, 16, 8); mctx.fill();
 
-      // Handwritten brand & slogan on can label
-      drawHandStringToCanvas(mctx, brand, state.glyphs, cx, topY + 195, canW - 36, 95, 'center', mainColor);
-      if (slogan) drawHandStringToCanvas(mctx, slogan, state.glyphs, cx, topY + 282, canW - 44, 52, 'center', '#54566A');
+      mctx.fillStyle = '#C5CBD8';
+      mctx.beginPath(); mctx.ellipse(cx, topY + canH - ry * 0.6, rx * 0.98, ry * 0.72, 0, 0, Math.PI * 2); mctx.fill();
+
+      drawHandStringToCanvas(mctx, brand, state.glyphs, cx, topY + 205, 178, 92, 'center', mainColor);
+      if (slogan) drawHandStringToCanvas(mctx, slogan, state.glyphs, cx, topY + 296, 174, 48, 'center', '#4C4E62');
+      mctx.fillStyle = '#84869A'; mctx.font = '700 11px ui-monospace, monospace'; mctx.textAlign = 'center';
+      mctx.fillText('355mL · CRAFT EDITION', cx, topY + 336);
+
       if (showBc) {
-        drawPriceTagPill(mctx, 735, 225, price, mainColor);
-        drawBarcodeGraphic(mctx, 675, 290, 120, 56, '880202600355');
+        drawPriceTagPill(mctx, 742, 215, price, mainColor);
+        drawBarcodeGraphic(mctx, 682, 278, 120, 56, '880202600355');
       }
-      if (watermark) drawWatermarkBadge(mctx, W - 28, H - 46, watermark, 'right');
+      if (watermark) drawWatermarkBadge(mctx, W - 26, H - 44, watermark, 'right');
 
     } else if (mockupState.type === 'cup') {
-      // 커피 컵홀더
-      const cx = 420, topY = 115, h = 470;
-      // cup body
-      mctx.fillStyle = isDark ? '#252836' : '#FFFFFF';
-      mctx.strokeStyle = 'rgba(20,21,34,0.14)'; mctx.lineWidth = 2;
-      mctx.beginPath();
-      mctx.moveTo(cx - 145, topY);
-      mctx.lineTo(cx + 145, topY);
-      mctx.lineTo(cx + 105, topY + h);
-      mctx.lineTo(cx - 105, topY + h);
-      mctx.closePath();
-      mctx.fill(); mctx.stroke();
+      const cx = 420, topY = 112, h = 480;
+      mctx.fillStyle = isDark ? 'rgba(0,0,0,0.5)' : 'rgba(28,25,38,0.14)';
+      mctx.beginPath(); mctx.ellipse(cx, topY + h + 10, 122, 20, 0, 0, Math.PI * 2); mctx.fill();
 
-      // lid
+      const cupGrad = mctx.createLinearGradient(cx - 148, 0, cx + 148, 0);
+      cupGrad.addColorStop(0, 'rgba(255,255,255,0.68)');
+      cupGrad.addColorStop(0.5, isDark ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.92)');
+      cupGrad.addColorStop(1, 'rgba(180,186,204,0.45)');
+      mctx.fillStyle = cupGrad;
+      mctx.strokeStyle = 'rgba(20,21,34,0.16)'; mctx.lineWidth = 2;
+      mctx.beginPath();
+      mctx.moveTo(cx - 146, topY); mctx.lineTo(cx + 146, topY);
+      mctx.lineTo(cx + 104, topY + h); mctx.lineTo(cx - 104, topY + h);
+      mctx.closePath(); mctx.fill(); mctx.stroke();
+
       mctx.fillStyle = mainColor;
-      mctx.beginPath(); mctx.roundRect(cx - 158, topY - 22, 316, 28, 12); mctx.fill();
+      mctx.beginPath(); mctx.roundRect(cx - 160, topY - 24, 320, 28, 12); mctx.fill();
 
-      // kraft/colored sleeve
-      const slTop = topY + 145, slBot = topY + 345;
-      mctx.fillStyle = isDark ? '#2D261E' : '#E7D5BE';
+      const slTop = topY + 150, slBot = topY + 345;
+      mctx.save();
+      mctx.shadowColor = 'rgba(0,0,0,0.10)'; mctx.shadowBlur = 12; mctx.shadowOffsetY = 5;
+      mctx.fillStyle = '#EFE3D0';
       mctx.beginPath();
-      mctx.moveTo(cx - 132, slTop);
-      mctx.lineTo(cx + 132, slTop);
-      mctx.lineTo(cx + 118, slBot);
-      mctx.lineTo(cx - 118, slBot);
-      mctx.closePath();
-      mctx.fill();
-      mctx.strokeStyle = mainColor; mctx.lineWidth = 3; mctx.stroke();
+      mctx.moveTo(cx - 132, slTop); mctx.lineTo(cx + 132, slTop);
+      mctx.lineTo(cx + 117, slBot); mctx.lineTo(cx - 117, slBot);
+      mctx.closePath(); mctx.fill();
+      mctx.restore();
+      mctx.strokeStyle = mainColor; mctx.lineWidth = 2.5; mctx.stroke();
 
-      drawHandStringToCanvas(mctx, brand, state.glyphs, cx, slTop + 72, 220, 88, 'center', mainColor);
-      if (slogan) drawHandStringToCanvas(mctx, slogan, state.glyphs, cx, slTop + 156, 210, 48, 'center', '#3A352F');
+      drawHandStringToCanvas(mctx, brand, state.glyphs, cx, slTop + 72, 215, 86, 'center', mainColor);
+      if (slogan) drawHandStringToCanvas(mctx, slogan, state.glyphs, cx, slTop + 156, 205, 46, 'center', '#3D3832');
       if (showBc) {
-        drawPriceTagPill(mctx, 735, 225, price, mainColor);
-        drawBarcodeGraphic(mctx, 675, 290, 120, 56, '880202600450');
+        drawPriceTagPill(mctx, 742, 215, price, mainColor);
+        drawBarcodeGraphic(mctx, 682, 278, 120, 56, '880202600450');
       }
-      if (watermark) drawWatermarkBadge(mctx, W - 28, H - 46, watermark, 'right');
+      if (watermark) drawWatermarkBadge(mctx, W - 26, H - 44, watermark, 'right');
 
     } else if (mockupState.type === 'bag') {
-      // 쇼핑백
-      const cx = 420, topY = 165, w = 300, h = 410;
-      // handles
-      mctx.strokeStyle = mainColor; mctx.lineWidth = 10; mctx.lineCap = 'round';
-      mctx.beginPath(); mctx.arc(cx - 65, topY, 55, Math.PI, 0); mctx.stroke();
-      mctx.beginPath(); mctx.arc(cx + 65, topY, 55, Math.PI, 0); mctx.stroke();
+      const cx = 420, topY = 168, w = 308, h = 415;
+      mctx.fillStyle = isDark ? 'rgba(0,0,0,0.48)' : 'rgba(28,25,38,0.14)';
+      mctx.beginPath(); mctx.ellipse(cx, topY + h + 10, 168, 22, 0, 0, Math.PI * 2); mctx.fill();
 
-      // bag body
+      mctx.strokeStyle = shadeHex(mainColor, 0.75); mctx.lineWidth = 10; mctx.lineCap = 'round';
+      mctx.beginPath(); mctx.arc(cx - 68, topY + 2, 56, Math.PI, 0); mctx.stroke();
+      mctx.beginPath(); mctx.arc(cx + 68, topY + 2, 56, Math.PI, 0); mctx.stroke();
+
+      mctx.save();
+      mctx.shadowColor = 'rgba(0,0,0,0.10)'; mctx.shadowBlur = 18; mctx.shadowOffsetY = 8;
       mctx.fillStyle = '#FFFFFF';
-      mctx.strokeStyle = mainColor; mctx.lineWidth = 4;
-      mctx.beginPath(); mctx.roundRect(cx - w / 2, topY, w, h, 18); mctx.fill(); mctx.stroke();
+      mctx.beginPath(); mctx.roundRect(cx - w / 2, topY, w, h, 20); mctx.fill();
+      mctx.restore();
+      mctx.strokeStyle = 'rgba(20,21,34,0.14)'; mctx.lineWidth = 1.5; mctx.stroke();
 
-      // top accent strip
       mctx.fillStyle = mainColor;
-      mctx.beginPath(); mctx.roundRect(cx - w / 2, topY, w, 46, [18, 18, 0, 0]); mctx.fill();
+      mctx.beginPath(); mctx.roundRect(cx - w / 2, topY, w, 44, [20, 20, 0, 0]); mctx.fill();
 
-      drawHandStringToCanvas(mctx, brand, state.glyphs, cx, topY + 175, w - 50, 105, 'center', mainColor);
-      if (slogan) drawHandStringToCanvas(mctx, slogan, state.glyphs, cx, topY + 275, w - 56, 54, 'center', '#54566A');
+      drawHandStringToCanvas(mctx, brand, state.glyphs, cx, topY + 175, w - 54, 102, 'center', mainColor);
+      if (slogan) drawHandStringToCanvas(mctx, slogan, state.glyphs, cx, topY + 276, w - 58, 52, 'center', '#54566A');
       if (showBc) {
-        drawPriceTagPill(mctx, 735, 225, price, mainColor);
-        drawBarcodeGraphic(mctx, 675, 290, 120, 56, '880202600700');
+        drawPriceTagPill(mctx, 742, 215, price, mainColor);
+        drawBarcodeGraphic(mctx, 682, 278, 120, 56, '880202600700');
       }
-      if (watermark) drawWatermarkBadge(mctx, W - 28, H - 46, watermark, 'right');
+      if (watermark) drawWatermarkBadge(mctx, W - 26, H - 44, watermark, 'right');
 
     } else if (mockupState.type === 'parcel') {
-      // 택배 송장 (물류·유통)
-      const x = 110, y = 70, w = 540, h = 560;
+      const x = 105, y = 66, w = 545, h = 568;
+      mctx.save();
+      mctx.shadowColor = 'rgba(24,20,56,0.12)'; mctx.shadowBlur = 22; mctx.shadowOffsetY = 10;
       mctx.fillStyle = '#FFFFFF';
-      mctx.strokeStyle = '#14151E'; mctx.lineWidth = 2.5;
-      mctx.beginPath(); mctx.roundRect(x, y, w, h, 14); mctx.fill(); mctx.stroke();
+      mctx.beginPath(); mctx.roundRect(x, y, w, h, 16); mctx.fill();
+      mctx.restore();
+      mctx.strokeStyle = 'rgba(20,21,34,0.18)'; mctx.lineWidth = 1.8; mctx.stroke();
 
-      // header bar
       mctx.fillStyle = mainColor;
-      mctx.fillRect(x, y, w, 54);
+      mctx.beginPath(); mctx.roundRect(x, y, w, 54, [16, 16, 0, 0]); mctx.fill();
       mctx.fillStyle = '#FFFFFF';
-      mctx.font = '800 18px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      mctx.textAlign = 'left';
-      mctx.fillText('물류·유통 특송 운송장 (WAYBILL)', x + 20, y + 34);
-      mctx.textAlign = 'right';
-      mctx.fillText('익일도착 · 우선취급', x + w - 20, y + 34);
+      mctx.font = '800 17px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+      mctx.textAlign = 'left'; mctx.fillText('물류·유통 특송 운송장 (WAYBILL)', x + 20, y + 34);
+      mctx.textAlign = 'right'; mctx.fillText('익일배송 · 우선취급', x + w - 20, y + 34);
 
-      // Sender & Receiver boxes
-      mctx.strokeStyle = 'rgba(20,21,34,0.22)'; mctx.lineWidth = 1.5;
-      mctx.strokeRect(x + 18, y + 72, w - 36, 115);
-      mctx.strokeRect(x + 18, y + 200, w - 36, 155);
-      mctx.strokeRect(x + 18, y + 368, w - 36, 105);
+      mctx.strokeStyle = 'rgba(20,21,34,0.16)'; mctx.lineWidth = 1.4;
+      mctx.beginPath();
+      mctx.roundRect(x + 18, y + 70, w - 36, 112, 10);
+      mctx.roundRect(x + 18, y + 196, w - 36, 158, 10);
+      mctx.roundRect(x + 18, y + 368, w - 36, 106, 10);
+      mctx.stroke();
 
-      mctx.fillStyle = '#54566A';
-      mctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      mctx.textAlign = 'left';
+      mctx.fillStyle = '#54566A'; mctx.font = '700 12px sans-serif'; mctx.textAlign = 'left';
       mctx.fillText('보내는 곳 (HUB)', x + 30, y + 92);
-      mctx.fillStyle = '#14151E';
-      mctx.font = '700 15px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      mctx.fillText(watermark || '경기물류고등학교 물류센터', x + 30, y + 122);
+      mctx.fillStyle = '#14151E'; mctx.font = '700 15px sans-serif';
+      mctx.fillText(watermark || '경기물류고등학교 물류센터', x + 30, y + 124);
 
-      mctx.fillStyle = mainColor;
-      mctx.font = '800 12px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      mctx.fillText('받는 분 (수하인 손글씨)', x + 30, y + 220);
-      drawHandStringToCanvas(mctx, brand, state.glyphs, x + 190, y + 282, 310, 78, 'center', '#14151E');
+      mctx.fillStyle = mainColor; mctx.font = '800 12px sans-serif';
+      mctx.fillText('받는 분 (수하인 손글씨)', x + 30, y + 218);
+      drawHandStringToCanvas(mctx, brand, state.glyphs, x + 210, y + 282, 320, 78, 'center', '#14151E');
 
-      mctx.fillStyle = '#54566A';
-      mctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      mctx.fillText('배송 메모 / 상품명', x + 30, y + 388);
-      drawHandStringToCanvas(mctx, slogan || '고교 진학 축하 키트', mctx, x + 270, y + 432, 460, 56, 'center', mainColor);
+      mctx.fillStyle = '#54566A'; mctx.font = '700 12px sans-serif';
+      mctx.fillText('배송 메모 / 상품명', x + 30, y + 390);
+      drawHandStringToCanvas(mctx, slogan || '고교 진학 축하 키트', state.glyphs, x + 270, y + 434, 460, 56, 'center', mainColor);
 
       if (showBc) {
-        drawBarcodeGraphic(mctx, x + 36, y + 490, 290, 44, '6802-2026-0001');
-        drawPriceTagPill(mctx, x + w - 95, y + 514, price, mainColor);
+        drawBarcodeGraphic(mctx, x + 34, y + 492, 290, 44, '6802-2026-0001');
+        drawPriceTagPill(mctx, x + w - 96, y + 516, price, mainColor);
       }
 
     } else if (mockupState.type === 'receipt') {
-      // 편의점 영수증
-      const x = 215, y = 55, w = 390, h = 610;
+      const x = 215, y = 52, w = 390, h = 616;
+      mctx.save();
+      mctx.shadowColor = 'rgba(24,20,56,0.12)'; mctx.shadowBlur = 20; mctx.shadowOffsetY = 8;
       mctx.fillStyle = '#FFFDF9';
-      mctx.strokeStyle = 'rgba(20,21,34,0.18)'; mctx.lineWidth = 1.5;
-      mctx.fillRect(x, y, w, h);
-      mctx.strokeRect(x, y, w, h);
+      mctx.beginPath(); mctx.roundRect(x, y, w, h, 14); mctx.fill();
+      mctx.restore();
+      mctx.strokeStyle = 'rgba(20,21,34,0.16)'; mctx.lineWidth = 1.5; mctx.stroke();
 
-      mctx.fillStyle = '#14151E';
-      mctx.textAlign = 'center';
-      mctx.font = '800 18px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      mctx.fillText('[영수증] 1인 브랜드 론칭', x + w / 2, y + 38);
-      mctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-      mctx.fillStyle = '#54566A';
-      mctx.fillText(watermark || '경기물류고등학교 · 물류·유통·마케팅과', x + w / 2, y + 60);
+      mctx.fillStyle = mainColor;
+      mctx.beginPath(); mctx.roundRect(x, y, w, 8, [14, 14, 0, 0]); mctx.fill();
 
-      // dashed line
+      mctx.fillStyle = '#14151E'; mctx.textAlign = 'center'; mctx.font = '800 18px sans-serif';
+      mctx.fillText('[RECEIPT] 1인 브랜드 론칭', x + w / 2, y + 40);
+      mctx.font = '600 12px sans-serif'; mctx.fillStyle = '#54566A';
+      mctx.fillText(watermark || '경기물류고등학교 · 물류·유통·마케팅과', x + w / 2, y + 62);
+
       mctx.setLineDash([5, 5]);
-      mctx.beginPath(); mctx.moveTo(x + 20, y + 78); mctx.lineTo(x + w - 20, y + 78); mctx.stroke();
+      mctx.beginPath(); mctx.moveTo(x + 22, y + 80); mctx.lineTo(x + w - 22, y + 80); mctx.stroke();
       mctx.setLineDash([]);
 
       mctx.textAlign = 'left'; mctx.fillStyle = '#54566A'; mctx.font = '700 12px sans-serif';
-      mctx.fillText('브랜드명', x + 24, y + 104);
-      drawHandStringToCanvas(mctx, brand, state.glyphs, x + w / 2, y + 152, w - 56, 74, 'center', '#14151E');
+      mctx.fillText('브랜드명', x + 26, y + 106);
+      drawHandStringToCanvas(mctx, brand, state.glyphs, x + w / 2, y + 154, w - 58, 74, 'center', '#14151E');
 
       mctx.textAlign = 'left'; mctx.fillStyle = '#54566A'; mctx.font = '700 12px sans-serif';
-      mctx.fillText('슬로건', x + 24, y + 216);
-      drawHandStringToCanvas(mctx, slogan || '내 손글씨 첫 출시', mctx, x + w / 2, y + 258, w - 56, 52, 'center', mainColor);
+      mctx.fillText('슬로건', x + 26, y + 218);
+      drawHandStringToCanvas(mctx, slogan || '내 손글씨 첫 출시', state.glyphs, x + w / 2, y + 260, w - 58, 52, 'center', mainColor);
 
       mctx.textAlign = 'left'; mctx.fillStyle = '#14151E'; mctx.font = '700 14px sans-serif';
-      mctx.fillText('폰트 제작비', x + 24, y + 322);
-      mctx.textAlign = 'right';
-      mctx.fillText('0원 (직접 제작)', x + w - 24, y + 322);
+      mctx.fillText('폰트 제작비', x + 26, y + 324);
+      mctx.textAlign = 'right'; mctx.fillText('0원 (직접 제작)', x + w - 26, y + 324);
 
       mctx.textAlign = 'left'; mctx.fillStyle = mainColor; mctx.font = '800 16px sans-serif';
-      mctx.fillText('예상 소비자 가격', x + 24, y + 356);
-      mctx.textAlign = 'right';
-      mctx.fillText(price || '2,500원', x + w - 24, y + 356);
+      mctx.fillText('예상 소비자 가격', x + 26, y + 358);
+      mctx.textAlign = 'right'; mctx.fillText(price || '2,900원', x + w - 26, y + 358);
 
-      if (showBc) {
-        drawBarcodeGraphic(mctx, x + 55, y + 410, w - 110, 68, '2026-FONT-0087');
-      }
+      if (showBc) drawBarcodeGraphic(mctx, x + 56, y + 412, w - 112, 68, '2026-FONT-0087');
       mctx.textAlign = 'center'; mctx.fillStyle = '#84869A'; mctx.font = '600 11px sans-serif';
-      mctx.fillText('이용해 주셔서 감사합니다 · PNG로 저장해 보세요', x + w / 2, y + 530);
+      mctx.fillText('이용해 주셔서 감사합니다 · PNG로 저장해 보세요', x + w / 2, y + 534);
+    }
+
+    for (const stObj of placedStickers) {
+      drawPlacedStickerOnMockup(mctx, stObj, W, H);
+    }
+  }
+
+  const sCanvas = $('stickerCanvas');
+  const sCtx = sCanvas ? sCanvas.getContext('2d') : null;
+
+  function redrawStickerPad() {
+    if (!sCanvas || !sCtx) return;
+    const w = sCanvas.width, h = sCanvas.height;
+    sCtx.clearRect(0, 0, w, h);
+    sCtx.lineCap = 'round'; sCtx.lineJoin = 'round';
+    const sc = w / 1000;
+    const drawS = s => {
+      if (!s || !s.pts || !s.pts.length) return;
+      sCtx.strokeStyle = s.color; sCtx.fillStyle = s.color;
+      const lw = Math.max(2, (s.width || 10) * sc * 10);
+      sCtx.lineWidth = lw;
+      if (s.pts.length === 1) { sCtx.beginPath(); sCtx.arc(s.pts[0][0] * sc, s.pts[0][1] * sc, lw / 2, 0, Math.PI * 2); sCtx.fill(); }
+      else {
+        sCtx.beginPath(); sCtx.moveTo(s.pts[0][0] * sc, s.pts[0][1] * sc);
+        for (let i = 1; i < s.pts.length; i++) sCtx.lineTo(s.pts[i][0] * sc, s.pts[i][1] * sc);
+        sCtx.stroke();
+      }
+    };
+    for (const s of stickerStrokes) drawS(s);
+    if (stickerCurStroke) drawS(stickerCurStroke);
+    if ($('stickerEmptyHint')) {
+      $('stickerEmptyHint').classList.toggle('hidden', stickerStrokes.length > 0 || !!(stickerCurStroke && stickerCurStroke.pts.length));
+    }
+  }
+
+  function pointerToStickerNorm(e) {
+    const r = sCanvas.getBoundingClientRect();
+    return [
+      Math.round(Math.max(40, Math.min(960, ((e.clientX - r.left) / r.width) * 1000)) * 10) / 10,
+      Math.round(Math.max(40, Math.min(960, ((e.clientY - r.top) / r.height) * 1000)) * 10) / 10
+    ];
+  }
+
+  function makeStampStrokes(kind, col) {
+    const c = col || stickerPenColor;
+    if (kind === 'heart') {
+      const pts = [];
+      for (let i = 0; i <= 28; i++) {
+        const t = (Math.PI * 2 * i) / 28;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        pts.push([Math.round(500 + hx * 24), Math.round(530 + hy * 22)]);
+      }
+      return [{ color: c, width: 14, pts }];
+    }
+    if (kind === 'star') {
+      const pts = [];
+      for (let i = 0; i <= 10; i++) {
+        const rad = (i % 2 === 0) ? 380 : 165;
+        const a = -Math.PI / 2 + (Math.PI * i) / 5;
+        pts.push([Math.round(500 + rad * Math.cos(a)), Math.round(520 + rad * Math.sin(a))]);
+      }
+      return [{ color: c, width: 14, pts }];
+    }
+    if (kind === 'bolt') {
+      return [{ color: c, width: 15, pts: [[560,130],[270,540],[510,540],[430,880],[740,450],[495,450],[560,130]] }];
+    }
+    if (kind === 'smile') {
+      const face = [];
+      for (let i = 0; i <= 20; i++) {
+        const a = (Math.PI * 2 * i) / 20;
+        face.push([Math.round(500 + 360 * Math.cos(a)), Math.round(500 + 360 * Math.sin(a))]);
+      }
+      const mouth = [];
+      for (let i = 0; i <= 12; i++) {
+        const a = Math.PI * 0.18 + (Math.PI * 0.64 * i) / 12;
+        mouth.push([Math.round(500 + 210 * Math.cos(a)), Math.round(510 + 180 * Math.sin(a))]);
+      }
+      return [
+        { color: c, width: 13, pts: face },
+        { color: c, width: 16, pts: [[360,390],[360,405]] },
+        { color: c, width: 16, pts: [[640,390],[640,405]] },
+        { color: c, width: 13, pts: mouth }
+      ];
+    }
+    return [{ color: c, width: 14, pts: [[160,690],[130,320],[340,510],[500,250],[660,510],[870,320],[840,690],[160,690]] }];
+  }
+
+  function addStickerToMockup(strokes, label, color) {
+    if (!strokes || !strokes.length) { showToast('먼저 스티커 패드에 그림을 그려주세요'); return; }
+    const id = 'stk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+    const offsetStep = (placedStickers.length % 5) * 6;
+    placedStickers.push({
+      id,
+      label: label || '그림 스티커',
+      color: color || stickerPenColor,
+      strokes: strokes.map(s => ({ ...s, pts: s.pts.map(p => p.slice()) })),
+      nx: Math.min(82, 42 + offsetStep),
+      ny: Math.min(76, 36 + offsetStep),
+      scale: 100
+    });
+    selectedStickerId = id;
+    renderPlacedStickersUI();
+    renderMockupCanvas();
+    showToast(`'${label || '그림 스티커'}'를 목업에 붙였어요`);
+  }
+
+  function renderPlacedStickersUI() {
+    $('placedStickerCount').textContent = placedStickers.length;
+    const listEl = $('placedStickerList');
+    if (!placedStickers.length) {
+      listEl.innerHTML = '<span class="card-note">아직 붙인 스티커가 없어요. 왼쪽에 그리거나 도장을 눌러 추가해 보세요.</span>';
+      $('stickerTransformBar').style.display = 'none';
+      return;
+    }
+    listEl.innerHTML = placedStickers.map((s, idx) => `
+      <button type="button" class="placed-chip ${s.id === selectedStickerId ? 'selected' : ''}" data-sid="${s.id}">
+        <span class="dot" style="background:${s.color}"></span>
+        <span>#${idx + 1} ${s.label}</span>
+      </button>
+    `).join('');
+    listEl.querySelectorAll('.placed-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedStickerId = btn.dataset.sid;
+        renderPlacedStickersUI();
+        renderMockupCanvas();
+      });
+    });
+
+    const cur = placedStickers.find(s => s.id === selectedStickerId) || placedStickers[placedStickers.length - 1];
+    if (cur) {
+      selectedStickerId = cur.id;
+      $('stickerTransformBar').style.display = '';
+      $('stPosXRange').value = cur.nx;
+      $('stPosYRange').value = cur.ny;
+      $('stScaleRange').value = cur.scale;
     }
   }
 
   function bindMockupUI() {
+    if (sCanvas) {
+      sCanvas.addEventListener('pointerdown', e => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault(); sCanvas.setPointerCapture(e.pointerId);
+        stickerDrawing = true;
+        stickerCurStroke = { color: stickerPenColor, width: stickerPenWidth, pts: [pointerToStickerNorm(e)] };
+        redrawStickerPad();
+      });
+      sCanvas.addEventListener('pointermove', e => {
+        if (!stickerDrawing || !stickerCurStroke) return;
+        e.preventDefault();
+        const pt = pointerToStickerNorm(e), last = stickerCurStroke.pts[stickerCurStroke.pts.length - 1];
+        if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) >= 5) { stickerCurStroke.pts.push(pt); redrawStickerPad(); }
+      });
+      const endStickerDraw = e => {
+        if (!stickerDrawing || !stickerCurStroke) return;
+        stickerDrawing = false;
+        stickerStrokes.push(stickerCurStroke);
+        stickerCurStroke = null;
+        redrawStickerPad();
+        if (e && sCanvas.hasPointerCapture && sCanvas.hasPointerCapture(e.pointerId)) sCanvas.releasePointerCapture(e.pointerId);
+      };
+      sCanvas.addEventListener('pointerup', endStickerDraw);
+      sCanvas.addEventListener('pointercancel', endStickerDraw);
+    }
+
+    document.querySelectorAll('.spen-dot').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stickerPenColor = btn.dataset.scolor;
+        document.querySelectorAll('.spen-dot').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+    if ($('stickerThickRange')) {
+      $('stickerThickRange').addEventListener('input', e => { stickerPenWidth = Number(e.target.value) || 10; });
+    }
+    if ($('stickerUndoBtn')) {
+      $('stickerUndoBtn').addEventListener('click', () => { stickerStrokes.pop(); redrawStickerPad(); });
+    }
+    if ($('stickerClearBtn')) {
+      $('stickerClearBtn').addEventListener('click', () => { stickerStrokes = []; stickerCurStroke = null; redrawStickerPad(); });
+    }
+    if ($('stickerAddBtn')) {
+      $('stickerAddBtn').addEventListener('click', () => {
+        if (!stickerStrokes.length) { showToast('먼저 스티커 칸에 그림을 그려주세요'); return; }
+        addStickerToMockup(stickerStrokes, '내 그림', stickerPenColor);
+        stickerStrokes = [];
+        redrawStickerPad();
+      });
+    }
+    if ($('stampPresetRow')) {
+      const stampNames = { heart: '하트', star: '스타', bolt: '번개', smile: '스마일', crown: '크라운' };
+      $('stampPresetRow').querySelectorAll('.stamp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.stamp;
+          addStickerToMockup(makeStampStrokes(k, stickerPenColor), stampNames[k] || k, stickerPenColor);
+        });
+      });
+    }
+    const syncSelectedSticker = () => {
+      const cur = placedStickers.find(s => s.id === selectedStickerId);
+      if (!cur) return;
+      cur.nx = Number($('stPosXRange').value);
+      cur.ny = Number($('stPosYRange').value);
+      cur.scale = Number($('stScaleRange').value);
+      renderMockupCanvas();
+    };
+    if ($('stPosXRange')) $('stPosXRange').addEventListener('input', syncSelectedSticker);
+    if ($('stPosYRange')) $('stPosYRange').addEventListener('input', syncSelectedSticker);
+    if ($('stScaleRange')) $('stScaleRange').addEventListener('input', syncSelectedSticker);
+    if ($('stDeleteBtn')) {
+      $('stDeleteBtn').addEventListener('click', () => {
+        placedStickers = placedStickers.filter(s => s.id !== selectedStickerId);
+        selectedStickerId = placedStickers.length ? placedStickers[placedStickers.length - 1].id : null;
+        renderPlacedStickersUI();
+        renderMockupCanvas();
+      });
+    }
+
     if (!$('mockupTypeGrid')) return;
     $('mockupTypeGrid').querySelectorAll('.mtype-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -3051,45 +3563,551 @@
       mockupState = {
         type: 'can',
         brand: '',
-        price: '2,500원',
-        slogan: '한 모금에 터지는 상쾌함',
+        price: '2,900원',
+        slogan: '오늘을 깨우는 나만의 시그니처',
         watermark: '경기물류고등학교 · 물류·유통·마케팅과',
-        color: '#14151C',
+        color: '#1C1926',
         showBarcode: true
       };
+      placedStickers = [];
+      selectedStickerId = null;
       $('mockupBrandInput').value = '';
       $('mockupPriceInput').value = mockupState.price;
       $('mockupSloganInput').value = mockupState.slogan;
       $('mockupWatermarkInput').value = mockupState.watermark;
       $('mockupBarcodeCheck').checked = true;
       $('mockupTypeGrid').querySelectorAll('.mtype-btn').forEach(b => b.classList.toggle('active', b.dataset.mtype === 'can'));
-      $('mockupColorRow').querySelectorAll('.color-swatch-btn').forEach(b => b.classList.toggle('active', b.dataset.mcolor === '#14151C'));
+      $('mockupColorRow').querySelectorAll('.color-swatch-btn').forEach(b => b.classList.toggle('active', b.dataset.mcolor === '#1C1926'));
       $('mockupTypeCaption').textContent = MOCKUP_CAPTIONS.can;
+      if ($('mockupUploadStatus')) $('mockupUploadStatus').className = 'upload-status';
+      renderPlacedStickersUI();
       renderMockupCanvas();
-      showToast('목업 설정을 초기화했습니다');
+      showToast('목업·스티커 설정을 초기화했습니다');
     });
 
+    function setMockupUploadStatus(type, msg) {
+      const el = $('mockupUploadStatus');
+      if (!el) return;
+      el.className = 'upload-status show ' + type;
+      el.textContent = msg;
+    }
+
+    if ($('uploadMockupDriveBtn')) {
+      $('uploadMockupDriveBtn').addEventListener('click', () => {
+        if (!getActiveDriveUrl()) {
+          openModal(
+            '드라이브 주소 미설정',
+            '먼저 [미리보기 · 제출] 탭에서 구글 드라이브 웹 앱 주소(.../exec)를 설정해 주세요.',
+            '확인',
+            null,
+            false
+          );
+          return;
+        }
+        const btn = $('uploadMockupDriveBtn');
+        btn.disabled = true;
+        setMockupUploadStatus('loading', '목업 PNG 이미지 생성 중...');
+        const prevSel = selectedStickerId;
+        selectedStickerId = null;
+        renderMockupCanvas();
+        const mc = $('mockupCanvas');
+        mc.toBlob(async blob => {
+          selectedStickerId = prevSel;
+          renderMockupCanvas();
+          if (!blob) {
+            setMockupUploadStatus('err', 'PNG 이미지 생성에 실패했습니다.');
+            btn.disabled = false;
+            return;
+          }
+          const base = getMockupUploadBaseName();
+          try {
+            setMockupUploadStatus('loading', `구글 드라이브로 제출 중... (${base}.png)`);
+            const res = await uploadMockupPngToGoogleDrive(blob, base);
+            const savedName = res.fileName || (base + '.png');
+            setMockupUploadStatus('ok', `제출 완료 · 저장명: ${savedName} · ${(blob.size / 1024).toFixed(0)} KB`);
+            showToast(`'${savedName}' 구글 드라이브 제출 완료`, 2800);
+          } catch (err) {
+            setMockupUploadStatus('err', `업로드 실패: ${err.message}`);
+          } finally {
+            btn.disabled = false;
+          }
+        }, 'image/png');
+      });
+    }
+
     $('downloadMockupPngBtn').addEventListener('click', () => {
+      const prevSel = selectedStickerId;
+      selectedStickerId = null;
       renderMockupCanvas();
       const mc = $('mockupCanvas');
       mc.toBlob(blob => {
+        selectedStickerId = prevSel;
+        renderMockupCanvas();
         if (!blob) { showToast('PNG 변환에 실패했습니다'); return; }
         const base = sanitizeBaseName(getMockupBrandText() + '_' + mockupState.type);
         downloadBlob(blob, base + '.png');
         showToast(`${base}.png 저장 완료`);
       }, 'image/png');
     });
+
+    renderPlacedStickersUI();
+    redrawStickerPad();
   }
 
-  // Re-render mockup when switching tabs, editing glyphs/name/sliders, or toggling theme
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      if (btn.dataset.tab === 'mockup') setTimeout(renderMockupCanvas, 20);
+      if (btn.dataset.tab === 'mockup') setTimeout(() => { renderMockupCanvas(); redrawStickerPad(); }, 20);
     });
   });
-  $('themeBtn').addEventListener('click', () => setTimeout(renderMockupCanvas, 20));
+  $('themeBtn').addEventListener('click', () => setTimeout(() => { renderMockupCanvas(); redrawStickerPad(); }, 20));
   $('studentNameInput').addEventListener('input', () => {
     if ($('view-mockup') && $('view-mockup').classList.contains('active')) renderMockupCanvas();
+  });
+
+  /* ==================== 명작 필사 & AI 일치도 채점 ==================== */
+  const CLASSICS_WORKS = {
+    seosi: {
+      title: '윤동주 · 서시',
+      lines: [
+        '죽는 날까지 하늘을 우러러',
+        '한 점 부끄럼이 없기를,',
+        '잎새에 이는 바람에도',
+        '나는 괴로워했다.',
+        '별을 노래하는 마음으로',
+        '모든 죽어 가는 것을 사랑해야지'
+      ]
+    },
+    azalea: {
+      title: '김소월 · 진달래꽃',
+      lines: [
+        '나 보기가 역겨워',
+        '가실 때에는',
+        '말없이 고이 보내 드리오리다.',
+        '영변에 약산',
+        '진달래꽃',
+        '아름 따다 가실 길에 뿌리오리다'
+      ]
+    },
+    mirror: {
+      title: '이상 · 거울',
+      lines: [
+        '거울속에는소리가없어오',
+        '저렇게조용한세상은참없을것이오',
+        '거울속에도내게귀가있소',
+        '내말을못알아듣는딱한귀가두개씩이나있소',
+        '거울속의나는왼손잡이오',
+        '내악수를받을줄모르는왼손잡이오'
+      ]
+    },
+    wilderness: {
+      title: '이육사 · 광야',
+      lines: [
+        '까마득한 날에',
+        '하늘이 처음 열리고',
+        '어디 닭 우는 소리 들렸으랴.',
+        '모든 산맥들이',
+        '바다를 연모해 휘달릴 때도',
+        '차마 이곳을 범하던 못하였으리라'
+      ]
+    }
+  };
+
+  let cState = {
+    work: 'seosi',
+    mode: 'single',
+    lineIdx: 0,
+    showGuide: true,
+    opacity: 28,
+    strokes: [],
+    curStroke: null,
+    drawing: false,
+    lastScore: null
+  };
+
+  const cCanvas = $('classicsCanvas');
+  const cCtx = cCanvas ? cCanvas.getContext('2d') : null;
+  const cmpCanvas = $('classicsCompareCanvas');
+  const cmpCtx = cmpCanvas ? cmpCanvas.getContext('2d') : null;
+
+  function getActiveClassicsLines() {
+    return (CLASSICS_WORKS[cState.work] || CLASSICS_WORKS.seosi).lines;
+  }
+
+  function renderClassicsGuide() {
+    const layer = $('classicsGuideLayer');
+    if (!layer) return;
+    const lines = getActiveClassicsLines();
+    if (cState.lineIdx >= lines.length) cState.lineIdx = 0;
+
+    layer.style.opacity = cState.showGuide ? (cState.opacity / 100).toFixed(2) : '0';
+    layer.classList.toggle('single-mode', cState.mode === 'single');
+    layer.classList.toggle('page-mode', cState.mode === 'page');
+
+    if ($('classicsPadStage')) {
+      $('classicsPadStage').classList.toggle('full-page', cState.mode === 'page');
+    }
+
+    if (cState.mode === 'single') {
+      layer.innerHTML = `<div class="classics-guide-line active-line">${lines[cState.lineIdx].replace(/</g,'&lt;')}</div>`;
+    } else {
+      layer.innerHTML = lines.map((ln, idx) =>
+        `<div class="classics-guide-line ${idx === cState.lineIdx ? 'active-line' : ''}">${ln.replace(/</g,'&lt;')}</div>`
+      ).join('');
+    }
+
+    $('classicsLineBadge').textContent = `${cState.lineIdx + 1} / ${lines.length}행`;
+    $('classicsTargetQuote').textContent = lines[cState.lineIdx];
+  }
+
+  function resizeClassicsCanvas() {
+    if (!cCanvas || !$('classicsPadStage')) return;
+    const rect = $('classicsPadStage').getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width || 640));
+    const h = Math.max(220, Math.round(rect.height || 330));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cCanvas.width = Math.round(w * dpr);
+    cCanvas.height = Math.round(h * dpr);
+    cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redrawClassicsCanvas();
+  }
+
+  function redrawClassicsCanvas() {
+    if (!cCanvas || !cCtx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cCanvas.width / dpr, h = cCanvas.height / dpr;
+    cCtx.clearRect(0, 0, w, h);
+    const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#14151E';
+    cCtx.strokeStyle = ink; cCtx.fillStyle = ink;
+    cCtx.lineCap = 'round'; cCtx.lineJoin = 'round'; cCtx.lineWidth = 4.2;
+
+    const drawOne = st => {
+      if (!st || !st.length) return;
+      if (st.length === 1) { cCtx.beginPath(); cCtx.arc(st[0][0] * w, st[0][1] * h, 2.2, 0, Math.PI * 2); cCtx.fill(); }
+      else {
+        cCtx.beginPath(); cCtx.moveTo(st[0][0] * w, st[0][1] * h);
+        for (let i = 1; i < st.length; i++) cCtx.lineTo(st[i][0] * w, st[i][1] * h);
+        cCtx.stroke();
+      }
+    };
+    for (const s of cState.strokes) drawOne(s);
+    if (cState.curStroke) drawOne(cState.curStroke);
+  }
+
+  function renderIphoneReferenceMask(targetCtx, cw, ch, text, isPage) {
+    targetCtx.save();
+    targetCtx.fillStyle = '#14151E';
+    targetCtx.textBaseline = 'middle';
+    const fontSpec = (px, wt = 700) => `${wt} ${px}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif`;
+
+    if (!isPage) {
+      const fsize = Math.min(44, Math.max(22, Math.round(ch * 0.24)));
+      targetCtx.font = fontSpec(fsize, 700);
+      targetCtx.textAlign = 'center';
+      targetCtx.fillText(text, cw * 0.5, ch * 0.52);
+    } else {
+      const lines = getActiveClassicsLines();
+      const lh = Math.min(28, (ch - 24) / Math.max(1, lines.length));
+      targetCtx.font = fontSpec(Math.max(13, Math.round(lh * 0.62)), 600);
+      targetCtx.textAlign = 'left';
+      lines.forEach((ln, idx) => {
+        targetCtx.fillText(ln, 24, 22 + lh * (idx + 0.5));
+      });
+    }
+    targetCtx.restore();
+  }
+
+  function evaluateClassicsMatch() {
+    if (!cState.strokes.length) {
+      showToast('먼저 명작 문장을 필사한 뒤 채점해 주세요');
+      return;
+    }
+    const lines = getActiveClassicsLines();
+    const targetText = cState.mode === 'single' ? lines[cState.lineIdx] : lines.join(' ');
+    const charCount = Math.max(1, Array.from(targetText.replace(/\s+/g, '')).length);
+
+    const mw = 320, mh = 120;
+    const refC = document.createElement('canvas'); refC.width = mw; refC.height = mh;
+    const rctx = refC.getContext('2d');
+    rctx.fillStyle = '#FFFFFF'; rctx.fillRect(0, 0, mw, mh);
+    renderIphoneReferenceMask(rctx, mw, mh, lines[cState.lineIdx], cState.mode === 'page');
+
+    const usrC = document.createElement('canvas'); usrC.width = mw; usrC.height = mh;
+    const uctx = usrC.getContext('2d');
+    uctx.fillStyle = '#FFFFFF'; uctx.fillRect(0, 0, mw, mh);
+    uctx.strokeStyle = '#14151E'; uctx.lineCap = 'round'; uctx.lineJoin = 'round'; uctx.lineWidth = 3.2;
+    for (const st of cState.strokes) {
+      if (st.length < 2) continue;
+      uctx.beginPath(); uctx.moveTo(st[0][0] * mw, st[0][1] * mh);
+      for (let i = 1; i < st.length; i++) uctx.lineTo(st[i][0] * mw, st[i][1] * mh);
+      uctx.stroke();
+    }
+
+    const rData = rctx.getImageData(0, 0, mw, mh).data;
+    const uData = uctx.getImageData(0, 0, mw, mh).data;
+
+    const refMask = new Uint8Array(mw * mh);
+    for (let i = 0; i < mw * mh; i++) if (rData[i * 4] < 185) refMask[i] = 1;
+    const refDil = new Uint8Array(refMask);
+    for (let y = 1; y < mh - 1; y++) {
+      for (let x = 1; x < mw - 1; x++) {
+        const idx = y * mw + x;
+        if (refMask[idx] || refMask[idx - 1] || refMask[idx + 1] || refMask[idx - mw] || refMask[idx + mw]) refDil[idx] = 1;
+      }
+    }
+
+    let refTotal = 0, usrTotal = 0, hitCount = 0;
+    for (let i = 0; i < mw * mh; i++) {
+      const isR = refMask[i] === 1;
+      const isU = uData[i * 4] < 185;
+      if (isR) refTotal++;
+      if (isU) {
+        usrTotal++;
+        if (refDil[i] === 1) hitCount++;
+      }
+    }
+
+    const precision = usrTotal > 0 ? Math.min(1, hitCount / usrTotal) : 0;
+    const recall = refTotal > 0 ? Math.min(1, Math.sqrt(hitCount / Math.max(1, refTotal * 0.45))) : 0;
+    const covScore = Math.round(Math.min(100, Math.max(25, (precision * 0.55 + recall * 0.45) * 100)));
+
+    const totalPts = cState.strokes.reduce((acc, s) => acc + s.length, 0);
+    const idealStrokes = Math.max(2, Math.min(28, Math.round(charCount * 1.4)));
+    const strokeDiffRatio = Math.abs(cState.strokes.length - idealStrokes) / Math.max(4, idealStrokes);
+    const flowScore = Math.round(Math.min(100, Math.max(35, (1 - Math.min(0.8, strokeDiffRatio * 0.65)) * (totalPts >= 12 ? 96 : 68))));
+
+    let ux0 = 1, ux1 = 0, uy0 = 1, uy1 = 0;
+    for (const st of cState.strokes) {
+      for (const [px, py] of st) {
+        if (px < ux0) ux0 = px; if (px > ux1) ux1 = px;
+        if (py < uy0) uy0 = py; if (py > uy1) uy1 = py;
+      }
+    }
+    const uSpanW = Math.max(0, ux1 - ux0);
+    const uMidY = (uy0 + uy1) / 2;
+    const spanScore = Math.min(1, uSpanW / 0.52);
+    const yScore = 1 - Math.min(1, Math.abs(uMidY - 0.50) * 2.2);
+    const alignScore = Math.round(Math.min(100, Math.max(30, (spanScore * 0.55 + yScore * 0.45) * 100)));
+
+    const totalScore = Math.round(covScore * 0.45 + flowScore * 0.25 + alignScore * 0.30);
+    const grade = totalScore >= 88 ? '최상 일치 (A+)'
+      : totalScore >= 75 ? '높은 일치 (A)'
+      : totalScore >= 58 ? '양호 일치 (B)'
+      : '연습 필요 (C)';
+
+    let tip = '';
+    if (covScore < 65) tip = '아이폰 기본폰트 선의 위치와 굵기를 조금 더 가까이 따라 써보세요. ';
+    if (alignScore < 65) tip += '문장 폭을 넓게 쓰고 세로 중앙선에 맞춰 적으면 균형이 훨씬 좋아집니다. ';
+    if (flowScore < 65) tip += '획을 너무 잘게 끊지 말고 한 호흡에 이어 써보세요.';
+    if (!tip) tip = '아이폰 기본 서체(SF Pro / Apple SD Gothic Neo)의 자간·획 흐름과 자연스럽게 잘 어울립니다!';
+
+    cState.lastScore = { totalScore, grade, covScore, flowScore, alignScore, tip, quote: lines[cState.lineIdx] };
+    $('classicsScoreVal').textContent = `${totalScore}점`;
+    $('classicsGradeBadge').textContent = grade;
+    $('subCovVal').textContent = `${covScore}%`;
+    $('subFlowVal').textContent = `${flowScore}%`;
+    $('subAlignVal').textContent = `${alignScore}%`;
+    $('classicsFeedbackText').textContent = tip;
+
+    drawOverlayComparison();
+    showToast(`AI 일치도 채점 완료: ${totalScore}점 (${grade})`);
+  }
+
+  function drawOverlayComparison() {
+    if (!cmpCanvas || !cmpCtx) return;
+    const w = cmpCanvas.width, h = cmpCanvas.height;
+    cmpCtx.clearRect(0, 0, w, h);
+    const lines = getActiveClassicsLines();
+
+    cmpCtx.save();
+    cmpCtx.globalAlpha = 0.34;
+    cmpCtx.fillStyle = '#E11D48';
+    cmpCtx.textBaseline = 'middle';
+    if (cState.mode === 'single') {
+      cmpCtx.font = '700 32px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif';
+      cmpCtx.textAlign = 'center';
+      cmpCtx.fillText(lines[cState.lineIdx], w * 0.5, h * 0.52);
+    } else {
+      const lh = Math.max(14, (h - 20) / Math.max(1, lines.length));
+      cmpCtx.font = `600 ${Math.min(18, Math.round(lh * 0.72))}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif`;
+      cmpCtx.textAlign = 'left';
+      lines.forEach((ln, idx) => cmpCtx.fillText(ln, 18, 14 + lh * (idx + 0.5)));
+    }
+    cmpCtx.restore();
+
+    cmpCtx.save();
+    cmpCtx.strokeStyle = '#6E56CF';
+    cmpCtx.lineWidth = 3.2;
+    cmpCtx.lineCap = 'round';
+    cmpCtx.lineJoin = 'round';
+    for (const st of cState.strokes) {
+      if (st.length < 2) continue;
+      cmpCtx.beginPath();
+      cmpCtx.moveTo(st[0][0] * w, st[0][1] * h);
+      for (let i = 1; i < st.length; i++) cmpCtx.lineTo(st[i][0] * w, st[i][1] * h);
+      cmpCtx.stroke();
+    }
+    cmpCtx.restore();
+  }
+
+  function bindClassicsUI() {
+    if ($('classicsWorkPills')) {
+      $('classicsWorkPills').querySelectorAll('.work-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cState.work = btn.dataset.work;
+          cState.lineIdx = 0;
+          $('classicsWorkPills').querySelectorAll('.work-pill').forEach(b => b.classList.toggle('active', b === btn));
+          renderClassicsGuide();
+          drawOverlayComparison();
+        });
+      });
+    }
+    if (document.querySelectorAll('.cmode-btn').length) {
+      document.querySelectorAll('.cmode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cState.mode = btn.dataset.cmode;
+          document.querySelectorAll('.cmode-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderClassicsGuide();
+          setTimeout(resizeClassicsCanvas, 20);
+          drawOverlayComparison();
+        });
+      });
+    }
+    if ($('classicsPrevLineBtn')) {
+      $('classicsPrevLineBtn').addEventListener('click', () => {
+        const n = getActiveClassicsLines().length;
+        cState.lineIdx = (cState.lineIdx - 1 + n) % n;
+        renderClassicsGuide();
+        drawOverlayComparison();
+      });
+    }
+    if ($('classicsNextLineBtn')) {
+      $('classicsNextLineBtn').addEventListener('click', () => {
+        const n = getActiveClassicsLines().length;
+        cState.lineIdx = (cState.lineIdx + 1) % n;
+        renderClassicsGuide();
+        drawOverlayComparison();
+      });
+    }
+    if ($('classicsShowGuideCheck')) {
+      $('classicsShowGuideCheck').addEventListener('change', e => {
+        cState.showGuide = e.target.checked;
+        $('classicsGuideToggleLabel').classList.toggle('active', cState.showGuide);
+        renderClassicsGuide();
+      });
+    }
+    if ($('classicsOpacityRange')) {
+      $('classicsOpacityRange').addEventListener('input', e => {
+        cState.opacity = Number(e.target.value) || 28;
+        $('classicsOpacityVal').textContent = cState.opacity + '%';
+        renderClassicsGuide();
+      });
+    }
+
+    if (cCanvas) {
+      const toRel = e => {
+        const r = cCanvas.getBoundingClientRect();
+        return [
+          Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))),
+          Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)))
+        ];
+      };
+      cCanvas.addEventListener('pointerdown', e => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault(); cCanvas.setPointerCapture(e.pointerId);
+        cState.drawing = true; cState.curStroke = [toRel(e)]; redrawClassicsCanvas();
+      });
+      cCanvas.addEventListener('pointermove', e => {
+        if (!cState.drawing || !cState.curStroke) return;
+        e.preventDefault();
+        const pt = toRel(e), prev = cState.curStroke[cState.curStroke.length - 1];
+        if (Math.hypot(pt[0] - prev[0], pt[1] - prev[1]) >= 0.005) { cState.curStroke.push(pt); redrawClassicsCanvas(); }
+      });
+      const finishC = e => {
+        if (!cState.drawing || !cState.curStroke) return;
+        cState.drawing = false;
+        cState.strokes.push(cState.curStroke);
+        cState.curStroke = null;
+        redrawClassicsCanvas();
+        drawOverlayComparison();
+        if (e && cCanvas.hasPointerCapture && cCanvas.hasPointerCapture(e.pointerId)) cCanvas.releasePointerCapture(e.pointerId);
+      };
+      cCanvas.addEventListener('pointerup', finishC);
+      cCanvas.addEventListener('pointercancel', finishC);
+    }
+
+    if ($('classicsUndoBtn')) {
+      $('classicsUndoBtn').addEventListener('click', () => { cState.strokes.pop(); redrawClassicsCanvas(); drawOverlayComparison(); });
+    }
+    if ($('classicsClearBtn')) {
+      $('classicsClearBtn').addEventListener('click', () => {
+        cState.strokes = []; cState.curStroke = null; cState.lastScore = null;
+        $('classicsScoreVal').textContent = '--점';
+        $('classicsGradeBadge').textContent = '필사 대기 중';
+        $('subCovVal').textContent = '--%'; $('subFlowVal').textContent = '--%'; $('subAlignVal').textContent = '--%';
+        redrawClassicsCanvas(); drawOverlayComparison();
+      });
+    }
+    if ($('classicsGradeBtn')) $('classicsGradeBtn').addEventListener('click', evaluateClassicsMatch);
+
+    if ($('classicsSavePngBtn')) {
+      $('classicsSavePngBtn').addEventListener('click', () => {
+        if (!cState.strokes.length) { showToast('먼저 명작을 필사해 주세요'); return; }
+        const outC = document.createElement('canvas'); outC.width = 880; outC.height = 520;
+        const octx = outC.getContext('2d');
+        const g = octx.createLinearGradient(0, 0, 880, 520);
+        g.addColorStop(0, '#FAF9F6'); g.addColorStop(0.5, '#F2EFFB'); g.addColorStop(1, '#FCEEF2');
+        octx.fillStyle = g; octx.fillRect(0, 0, 880, 520);
+
+        octx.fillStyle = '#FFFFFF';
+        octx.beginPath(); octx.roundRect(24, 24, 832, 472, 24); octx.fill();
+
+        const wInfo = CLASSICS_WORKS[cState.work] || CLASSICS_WORKS.seosi;
+        octx.fillStyle = '#12131A'; octx.font = '800 20px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
+        octx.textAlign = 'left'; octx.fillText(`명작 필사 기록 · ${wInfo.title}`, 52, 66);
+
+        const scText = cState.lastScore ? `AI 일치도 ${cState.lastScore.totalScore}점 (${cState.lastScore.grade})` : '미채점';
+        octx.fillStyle = '#7B6AD6'; octx.font = '800 18px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
+        octx.textAlign = 'right'; octx.fillText(scText, 828, 66);
+
+        octx.fillStyle = '#54566A'; octx.font = '700 16px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", sans-serif';
+        octx.textAlign = 'left'; octx.fillText(`문장: "${wInfo.lines[cState.lineIdx]}"`, 52, 102);
+
+        octx.fillStyle = '#FAF8FF'; octx.strokeStyle = 'rgba(123,106,214,0.22)'; octx.lineWidth = 1.5;
+        octx.beginPath(); octx.roundRect(52, 122, 776, 336, 16); octx.fill(); octx.stroke();
+
+        octx.strokeStyle = '#14151E'; octx.lineWidth = 4; octx.lineCap = 'round'; octx.lineJoin = 'round';
+        for (const st of cState.strokes) {
+          if (st.length < 2) continue;
+          octx.beginPath();
+          octx.moveTo(52 + st[0][0] * 776, 122 + st[0][1] * 336);
+          for (let i = 1; i < st.length; i++) octx.lineTo(52 + st[i][0] * 776, 122 + st[i][1] * 336);
+          octx.stroke();
+        }
+
+        outC.toBlob(blob => {
+          if (!blob) return;
+          const base = sanitizeBaseName(`${cState.work}_${cState.lineIdx + 1}행_필사`);
+          downloadBlob(blob, base + '.png');
+          showToast(`${base}.png 저장 완료`);
+        }, 'image/png');
+      });
+    }
+
+    renderClassicsGuide();
+    resizeClassicsCanvas();
+    drawOverlayComparison();
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.tab === 'classics') setTimeout(() => { renderClassicsGuide(); resizeClassicsCanvas(); drawOverlayComparison(); }, 20);
+    });
+  });
+  window.addEventListener('resize', () => {
+    if ($('view-classics') && $('view-classics').classList.contains('active')) {
+      resizeClassicsCanvas();
+      drawOverlayComparison();
+    }
   });
 
   /* ==================== 초기화 & 데모 샘플 (한글 24 + 영어 52) ==================== */
@@ -3222,6 +4240,7 @@
   selectChar('ㄱ');
   updateStats();
   bindMockupUI();
+  bindClassicsUI();
   renderMockupCanvas();
   setTimeout(resizeCanvas, 30);
 })();
