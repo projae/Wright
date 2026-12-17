@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>손글씨 스튜디오 · 한글·영어 TTF 제작</title>
-<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=41888"></script>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=42509"></script>
 <script>
   /* =====================================================================
    * [드라이브 업로드 주소 설정]
@@ -15,76 +15,108 @@
 </script>
 <style>
   :root {
-    --bg: #F4F3EE;
-    --bg-sheen-1: rgba(255, 255, 255, 0.85);
-    --bg-sheen-2: rgba(226, 223, 214, 0.45);
-    --surface: #FFFFFF;
-    --surface-glass: rgba(244, 243, 238, 0.86);
-    --surface-muted: #EEEDE7;
-    --surface-hover: #E7E5DE;
-    --border: rgba(20, 20, 18, 0.09);
-    --border-strong: rgba(20, 20, 18, 0.16);
-    --text: #151513;
-    --text-sub: #5B5952;
-    --text-muted: #8A877E;
-    --ink: #171715;
-    --primary: #1A1A18;
-    --primary-hover: #2E2E2B;
-    --primary-text: #FAF9F5;
-    --accent: #B83B28;
-    --accent-soft: rgba(184, 59, 40, 0.08);
-    --accent-border: rgba(184, 59, 40, 0.28);
-    --ok: #1E6B4B;
-    --ok-soft: rgba(30, 107, 75, 0.09);
-    --warn: #9A5A12;
-    --warn-soft: rgba(154, 90, 18, 0.09);
-    --danger: #B42318;
-    --danger-soft: rgba(180, 35, 24, 0.08);
+    --bg: #FAF9F6;
+    --mesh-1: rgba(212, 204, 244, 0.58);  /* soft iris lavender (#EBE9F2) */
+    --mesh-2: rgba(248, 214, 224, 0.55);  /* soft blush rose (#F8E4E9) */
+    --mesh-3: rgba(252, 228, 212, 0.46);  /* warm peach cream (#FAF5F1) */
+    --mesh-4: rgba(218, 228, 250, 0.36);  /* faint cool mist */
+
+    --surface: rgba(255, 255, 255, 0.80);
+    --surface-solid: #FFFFFF;
+    --surface-header: rgba(250, 249, 246, 0.72);
+    --surface-muted: rgba(238, 236, 245, 0.62);
+    --surface-hover: rgba(229, 225, 242, 0.82);
+
+    --border: rgba(20, 21, 34, 0.07);
+    --border-strong: rgba(20, 21, 34, 0.13);
+    --border-glass: rgba(255, 255, 255, 0.90);
+
+    --text: #12131A;
+    --text-sub: #54566A;
+    --text-muted: #84869A;
+    --ink: #14151E;
+
+    --primary: #14151C;
+    --primary-hover: #262835;
+    --primary-text: #FFFFFF;
+
+    --accent: #7B6AD6;
+    --accent-mid: #9981E0;
+    --accent-end: #C088DA;
+    --accent-grad: linear-gradient(125deg, #7B6AD6 0%, #9981E0 52%, #C088DA 100%);
+    --accent-soft: rgba(123, 106, 214, 0.10);
+    --accent-border: rgba(123, 106, 214, 0.34);
+
+    --ok: #0E9F6E;
+    --ok-soft: rgba(14, 159, 110, 0.10);
+    --warn: #C27803;
+    --warn-soft: rgba(194, 120, 3, 0.10);
+    --danger: #D92D50;
+    --danger-soft: rgba(217, 45, 80, 0.09);
+
     --paper: #FFFFFF;
-    --grid-line: rgba(20, 20, 18, 0.12);
-    --guide-base: rgba(184, 59, 40, 0.30);
-    --shadow-card: 0 1px 2px rgba(20, 20, 18, 0.04), 0 8px 24px rgba(20, 20, 18, 0.035);
-    --shadow-pop: 0 12px 32px rgba(20, 20, 18, 0.10);
-    --shadow-pill: 0 1px 3px rgba(20, 20, 18, 0.09);
-    --radius-card: 20px;
-    --radius-btn: 11px;
+    --grid-line: rgba(123, 106, 214, 0.16);
+    --guide-base: rgba(192, 136, 218, 0.48);
+
+    --shadow-card: 0 2px 6px rgba(34, 30, 68, 0.03), 0 18px 42px rgba(45, 38, 92, 0.065);
+    --shadow-pop: 0 18px 44px rgba(24, 20, 56, 0.14);
+    --shadow-pill: 0 2px 8px rgba(34, 30, 68, 0.08);
+    --shadow-icon: 0 8px 20px rgba(123, 106, 214, 0.28);
+
+    --radius-card: 24px;
+    --radius-btn: 12px;
     --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
-    --font-serif: "AppleMyungjo", "NanumMyeongjo", "Batang", Georgia, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   [data-theme="dark"] {
-    --bg: #111110;
-    --bg-sheen-1: rgba(38, 37, 34, 0.55);
-    --bg-sheen-2: rgba(14, 14, 13, 0.90);
-    --surface: #1A1A18;
-    --surface-glass: rgba(17, 17, 16, 0.86);
-    --surface-muted: #242421;
-    --surface-hover: #2E2E2A;
-    --border: rgba(255, 255, 245, 0.09);
-    --border-strong: rgba(255, 255, 245, 0.17);
-    --text: #F2F0EA;
-    --text-sub: #A7A49B;
-    --text-muted: #76736B;
-    --ink: #F2F0EA;
-    --primary: #F2F0EA;
-    --primary-hover: #FFFFFF;
-    --primary-text: #151513;
-    --accent: #DC5D47;
-    --accent-soft: rgba(220, 93, 71, 0.14);
-    --accent-border: rgba(220, 93, 71, 0.36);
-    --ok: #46B383;
-    --ok-soft: rgba(70, 179, 131, 0.14);
-    --warn: #E5A03E;
-    --warn-soft: rgba(229, 160, 62, 0.14);
-    --danger: #F06A5C;
-    --danger-soft: rgba(240, 106, 92, 0.13);
-    --paper: #141412;
-    --grid-line: rgba(255, 255, 245, 0.12);
-    --guide-base: rgba(220, 93, 71, 0.38);
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.36), 0 10px 28px rgba(0, 0, 0, 0.24);
-    --shadow-pop: 0 18px 40px rgba(0, 0, 0, 0.45);
-    --shadow-pill: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --bg: #0D0E14;
+    --mesh-1: rgba(123, 106, 214, 0.22);
+    --mesh-2: rgba(192, 136, 218, 0.15);
+    --mesh-3: rgba(242, 168, 186, 0.10);
+    --mesh-4: rgba(96, 128, 224, 0.12);
+
+    --surface: rgba(23, 25, 35, 0.78);
+    --surface-solid: #1B1D29;
+    --surface-header: rgba(13, 14, 20, 0.74);
+    --surface-muted: rgba(42, 44, 62, 0.56);
+    --surface-hover: rgba(54, 57, 80, 0.72);
+
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --border-glass: rgba(255, 255, 255, 0.08);
+
+    --text: #F4F4FA;
+    --text-sub: #B0B2C8;
+    --text-muted: #7C7F99;
+    --ink: #F4F4FA;
+
+    --primary: #FFFFFF;
+    --primary-hover: #EAE8F6;
+    --primary-text: #12131A;
+
+    --accent: #A594EC;
+    --accent-mid: #BA9AEF;
+    --accent-end: #D49EE8;
+    --accent-grad: linear-gradient(125deg, #9180EA 0%, #B496EE 52%, #D49BE6 100%);
+    --accent-soft: rgba(165, 148, 236, 0.16);
+    --accent-border: rgba(165, 148, 236, 0.42);
+
+    --ok: #34D399;
+    --ok-soft: rgba(52, 211, 153, 0.15);
+    --warn: #FBBF24;
+    --warn-soft: rgba(251, 191, 36, 0.14);
+    --danger: #FB7185;
+    --danger-soft: rgba(251, 113, 133, 0.14);
+
+    --paper: #141620;
+    --grid-line: rgba(165, 148, 236, 0.16);
+    --guide-base: rgba(212, 158, 232, 0.44);
+
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.32), 0 20px 44px rgba(0, 0, 0, 0.28);
+    --shadow-pop: 0 20px 48px rgba(0, 0, 0, 0.50);
+    --shadow-pill: 0 2px 8px rgba(0, 0, 0, 0.34);
+    --shadow-icon: 0 8px 20px rgba(145, 128, 234, 0.30);
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -97,109 +129,123 @@
     color: var(--text);
     background-color: var(--bg);
     background-image:
-      radial-gradient(900px 520px at 14% -4%, var(--bg-sheen-1), transparent 68%),
-      radial-gradient(760px 480px at 92% 104%, var(--bg-sheen-2), transparent 65%);
+      radial-gradient(760px 540px at 8% 12%, var(--mesh-1), transparent 68%),
+      radial-gradient(720px 500px at 88% 8%, var(--mesh-2), transparent 66%),
+      radial-gradient(700px 480px at 90% 82%, var(--mesh-3), transparent 66%),
+      radial-gradient(620px 420px at 26% 90%, var(--mesh-4), transparent 70%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* ==================== 상단 헤더 & 탭 ==================== */
+  /* ==================== 상단 스티키 헤더 & 3탭 ==================== */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--surface-glass);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: var(--surface-header);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
     border-bottom: 1px solid var(--border);
   }
   .header-inner {
     max-width: 1080px;
     margin: 0 auto;
-    padding: 10px 18px;
+    padding: 11px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
     flex-wrap: wrap;
   }
-  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .brand-seal {
-    width: 34px; height: 34px; border-radius: 9px;
-    background: var(--primary); color: var(--primary-text);
-    display: grid; place-items: center;
-    font-family: var(--font-serif); font-size: 17px; font-weight: 700;
-    position: relative; flex-shrink: 0;
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-icon {
+    width: 36px; height: 36px; border-radius: 12px;
+    background: var(--accent-grad); color: #FFFFFF;
+    display: grid; place-items: center; flex-shrink: 0;
+    box-shadow: var(--shadow-icon);
+    transition: transform .22s cubic-bezier(.2,.8,.2,1);
   }
-  .brand-seal::after {
-    content: ""; position: absolute; right: -2px; bottom: -2px;
-    width: 9px; height: 9px; border-radius: 50%;
-    background: var(--accent); border: 2px solid var(--bg);
-  }
+  .brand-icon:hover { transform: translateY(-1px) rotate(-4deg); }
   .brand-copy { display: flex; flex-direction: column; min-width: 0; }
-  .brand-copy h1 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; white-space: nowrap; }
-  .brand-copy span { font-size: 11px; color: var(--text-muted); letter-spacing: -0.01em; white-space: nowrap; }
+  .brand-copy h1 {
+    margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; white-space: nowrap;
+  }
+  .brand-copy h1 .grad-word {
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand-copy span { font-size: 11px; color: var(--text-muted); letter-spacing: -0.01em; white-space: nowrap; margin-top: 1px; }
 
   .nav-tabs {
-    display: inline-flex; align-items: center; gap: 2px; padding: 3px;
-    border-radius: 11px; background: var(--surface-muted); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 3px; padding: 4px;
+    border-radius: 13px; background: var(--surface-muted);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 2px rgba(20, 21, 34, 0.03);
   }
   .nav-btn {
     border: none; background: transparent; color: var(--text-sub);
     font-family: inherit; font-size: 12.5px; font-weight: 700;
-    padding: 7px 13px; border-radius: 8px; cursor: pointer; white-space: nowrap;
-    transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+    padding: 7px 15px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+    transition: background .18s ease, color .18s ease, box-shadow .18s ease, transform .14s ease;
   }
   .nav-btn:hover { color: var(--text); }
-  .nav-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-pill); }
+  .nav-btn.active { background: var(--surface-solid); color: var(--text); box-shadow: var(--shadow-pill); }
 
   .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .status-pill {
-    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
     border-radius: 999px; font-size: 11.5px; font-weight: 700;
-    color: var(--text-sub); background: var(--surface); border: 1px solid var(--border); white-space: nowrap;
+    color: var(--text-sub); background: var(--surface); border: 1px solid var(--border);
+    backdrop-filter: blur(12px); white-space: nowrap;
   }
   .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
-  .status-dot.ready { background: var(--ok); }
+  .status-dot.ready { background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
   .icon-btn {
-    width: 34px; height: 34px; border-radius: 10px;
+    width: 34px; height: 34px; border-radius: 11px;
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
     display: grid; place-items: center; cursor: pointer;
-    transition: background .15s ease, transform .14s ease;
+    transition: background .16s ease, transform .14s ease;
   }
-  .icon-btn:hover { background: var(--surface-muted); }
+  .icon-btn:hover { background: var(--surface-solid); transform: translateY(-1px); }
   .icon-btn:active { transform: scale(.94); }
 
-  @media (max-width: 820px) {
+  @media (max-width: 780px) {
     .header-inner { padding: 10px 14px; gap: 10px; }
-    .nav-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); }
-    .nav-btn { padding: 8px 4px; font-size: 12px; text-align: center; }
+    .nav-tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .nav-btn { padding: 8px 6px; font-size: 12px; text-align: center; }
   }
   @media (max-width: 480px) {
     .brand-copy span { display: none; }
-    .status-pill { padding: 5px 8px; font-size: 11px; }
+    .status-pill { padding: 5px 9px; font-size: 11px; }
   }
 
   /* ==================== 메인 컨테이너 ==================== */
-  .app-shell { max-width: 1080px; margin: 0 auto; padding: 20px 18px 48px; }
-  .view { display: none; animation: fadeIn .22s cubic-bezier(.2,.8,.2,1); }
+  .app-shell { max-width: 1080px; margin: 0 auto; padding: 22px 18px 52px; }
+  .view { display: none; animation: fadeIn .24s cubic-bezier(.2,.8,.2,1); }
   .view.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
   .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 20px;
+    background: var(--surface);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 var(--border-glass), var(--shadow-card);
+    border-radius: var(--radius-card);
+    padding: 20px;
   }
   .card + .card { margin-top: 16px; }
-  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-  .card-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .card-head h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.025em; }
   .card-note { font-size: 12.5px; color: var(--text-sub); margin: 0; line-height: 1.5; }
 
   /* ==================== TAB 1: 글자 쓰기 ==================== */
   .draw-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
   @media (min-width: 900px) {
-    .draw-layout { grid-template-columns: minmax(0, 1.00fr) minmax(0, 1.00fr); align-items: start; }
+    .draw-layout { grid-template-columns: minmax(0, 1.01fr) minmax(0, 0.99fr); align-items: start; }
   }
 
   .pad-header {
@@ -208,37 +254,41 @@
   }
   .target-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .target-specimen {
-    width: 52px; height: 52px; border-radius: 12px;
-    background: var(--surface-muted); border: 1px solid var(--border-strong); color: var(--text);
-    display: grid; place-items: center; font-family: var(--font-serif); font-size: 30px; font-weight: 700;
+    width: 52px; height: 52px; border-radius: 15px;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-pill);
+    color: var(--text);
+    display: grid; place-items: center;
+    font-family: var(--font-sans); font-size: 28px; font-weight: 800;
     flex-shrink: 0; position: relative;
   }
-  .target-specimen.is-en { font-family: var(--font-sans); font-size: 28px; }
-  .target-specimen::before {
-    content: ""; position: absolute; top: 5px; right: 5px;
-    width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+  .target-specimen::after {
+    content: ""; position: absolute; top: 6px; right: 6px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent-grad);
   }
-  .target-meta strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .target-meta strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
   .target-meta span { display: block; font-size: 12px; color: var(--text-sub); margin-top: 2px; }
 
   .pad-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .save-label { font-size: 11px; font-weight: 600; color: var(--text-muted); display: inline-flex; align-items: center; gap: 5px; }
+  .save-label { font-size: 11px; font-weight: 700; color: var(--text-muted); display: inline-flex; align-items: center; gap: 5px; }
   .save-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
   .grid-toggle {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
-    color: var(--text-sub); padding: 6px 10px; border-radius: 9px;
+    display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700;
+    color: var(--text-sub); padding: 6px 11px; border-radius: 10px;
     border: 1px solid var(--border); background: var(--surface-muted); cursor: pointer; user-select: none;
-    transition: background .15s ease, color .15s ease, border-color .15s ease;
+    transition: background .16s ease, color .16s ease, border-color .16s ease;
   }
   .grid-toggle input { display: none; }
-  .grid-toggle.active { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+  .grid-toggle.active { background: var(--surface-solid); color: var(--accent); border-color: var(--accent-border); }
 
   .canvas-frame {
-    position: relative; width: 100%; max-width: 390px; aspect-ratio: 1 / 1; margin: 0 auto;
-    border-radius: 16px; background: var(--paper); border: 1.5px solid var(--border-strong);
-    box-shadow: inset 0 1px 4px rgba(20, 20, 18, 0.035); overflow: hidden; touch-action: none;
+    position: relative; width: 100%; max-width: 396px; aspect-ratio: 1 / 1; margin: 0 auto;
+    border-radius: 20px; background: var(--paper); border: 1.5px solid var(--border-strong);
+    box-shadow: inset 0 2px 6px rgba(34, 30, 68, 0.03), 0 6px 18px rgba(34, 30, 68, 0.04);
+    overflow: hidden; touch-action: none;
   }
-  @media (min-width: 900px) and (max-height: 800px) { .canvas-frame { max-width: 332px; } }
+  @media (min-width: 900px) and (max-height: 800px) { .canvas-frame { max-width: 334px; } }
   .canvas-frame canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
   .canvas-grid {
     position: absolute; inset: 0; pointer-events: none; opacity: 0;
@@ -246,7 +296,7 @@
   }
   .canvas-grid.show { opacity: 1; }
   .canvas-empty-note {
-    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    position: absolute; bottom: 13px; left: 50%; transform: translateX(-50%);
     font-size: 11.5px; color: var(--text-muted); letter-spacing: -0.01em;
     pointer-events: none; white-space: nowrap; transition: opacity .18s ease;
   }
@@ -254,33 +304,40 @@
 
   .toolbar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 8px; margin-top: 14px; max-width: 390px; margin-left: auto; margin-right: auto;
+    gap: 8px; margin-top: 14px;
   }
-  @media (min-width: 900px) and (max-height: 800px) { .toolbar { max-width: 332px; } }
   .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
 
-  /* 버튼 */
+  /* 버튼 시스템 (스쿨보드 블랙 프라이머리 + 아이리스 그라데이션 액션) */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     padding: 9px 14px; border-radius: var(--radius-btn);
-    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    border: 1px solid var(--border-strong); background: var(--surface-solid); color: var(--text);
     font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
-    cursor: pointer; user-select: none;
-    transition: transform .13s cubic-bezier(.2,.8,.2,1), background .15s ease, border-color .15s ease, opacity .15s ease;
+    cursor: pointer; user-select: none; white-space: nowrap;
+    transition: transform .14s cubic-bezier(.2,.8,.2,1), background .16s ease, border-color .16s ease, box-shadow .16s ease, opacity .15s ease;
   }
-  .btn:hover:not(:disabled) { background: var(--surface-muted); }
-  .btn:active:not(:disabled) { transform: scale(.97); }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 10px; }
+  .btn:hover:not(:disabled) { background: var(--surface-muted); transform: translateY(-1px); }
+  .btn:active:not(:disabled) { transform: scale(.96); }
+  .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+  .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
   .btn-ghost { border-color: var(--border); background: var(--surface-muted); color: var(--text-sub); }
   .btn-ghost:hover:not(:disabled) { background: var(--surface-hover); color: var(--text); }
-  .btn-primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+  .btn-primary {
+    background: var(--primary); color: var(--primary-text); border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(18, 19, 26, 0.14);
+  }
   .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
-  .btn-accent { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
-  .btn-accent:hover:not(:disabled) { filter: brightness(0.94); }
-  .btn-danger-soft { background: transparent; color: var(--danger); border-color: rgba(180, 35, 24, 0.24); }
-  .btn-danger-soft:hover:not(:disabled) { background: var(--danger-soft); }
-  .btn-full { width: 100%; padding: 13px 18px; font-size: 14px; border-radius: 12px; }
+  .btn-accent {
+    background: var(--accent-grad); color: #FFFFFF; border-color: transparent;
+    box-shadow: 0 8px 22px rgba(123, 106, 214, 0.28);
+  }
+  .btn-accent:hover:not(:disabled) { filter: brightness(1.03); box-shadow: 0 10px 26px rgba(123, 106, 214, 0.34); }
+  .btn-danger-soft { background: transparent; color: var(--danger); border-color: rgba(217, 45, 80, 0.24); }
+  .btn-danger-soft:hover:not(:disabled) { background: var(--danger-soft); border-color: rgba(217, 45, 80, 0.38); }
+  .btn-danger-fill { background: var(--danger-soft); color: var(--danger); border-color: rgba(217, 45, 80, 0.28); }
+  .btn-danger-fill:hover:not(:disabled) { background: rgba(217, 45, 80, 0.15); }
+  .btn-full { width: 100%; padding: 14px 18px; font-size: 14.5px; border-radius: 14px; }
 
   /* 실시간 조합 스트립 */
   .combo-strip { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
@@ -288,7 +345,7 @@
   .combo-label span:last-child { font-weight: 500; color: var(--text-muted); font-size: 11.5px; }
   .combo-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
   .combo-tile {
-    aspect-ratio: 1 / 1.1; border-radius: 11px;
+    aspect-ratio: 1 / 1.1; border-radius: 12px;
     background: var(--surface-muted); border: 1px solid var(--border);
     display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 2px 3px;
   }
@@ -301,39 +358,39 @@
   .progress-row strong { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .progress-row strong em { font-style: normal; color: var(--accent); }
   .progress-row span { font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-  .progress-track { width: 100%; height: 5px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
-  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width .28s cubic-bezier(.2,.8,.2,1); }
+  .progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent-grad); transition: width .28s cubic-bezier(.2,.8,.2,1); }
 
   .segmented-4 {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px;
-    border-radius: 11px; background: var(--surface-muted); border: 1px solid var(--border); margin-bottom: 14px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 4px;
+    border-radius: 13px; background: var(--surface-muted); border: 1px solid var(--border); margin-bottom: 14px;
   }
   .seg-btn {
     border: none; background: transparent; color: var(--text-sub);
     font-family: inherit; font-size: 12px; font-weight: 700;
-    padding: 8px 4px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    padding: 8px 4px; border-radius: 9px; cursor: pointer; white-space: nowrap;
     transition: background .16s ease, color .16s ease, box-shadow .16s ease;
   }
-  .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-pill); }
+  .seg-btn.active { background: var(--surface-solid); color: var(--text); box-shadow: var(--shadow-pill); }
 
   .jamo-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
   @media (max-width: 520px) { .jamo-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   .jamo-chip {
-    position: relative; aspect-ratio: 1 / 1; border-radius: 11px;
-    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    position: relative; aspect-ratio: 1 / 1; border-radius: 13px;
+    border: 1px solid var(--border); background: var(--surface-solid); color: var(--text);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     cursor: pointer; padding: 3px;
     transition: transform .13s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
   }
-  .jamo-chip:hover { background: var(--surface-muted); }
-  .jamo-chip.active { border: 1.5px solid var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .jamo-chip:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+  .jamo-chip.active { border: 1.5px solid var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
   .jamo-chip.done { background: var(--surface-muted); border-color: var(--border-strong); }
   .jamo-chip.done.active { background: var(--accent-soft); border-color: var(--accent); }
   .jamo-chip .lbl { font-family: var(--font-sans); font-size: 16px; font-weight: 700; line-height: 1; }
   .jamo-chip.done .lbl { position: absolute; top: 4px; left: 5px; font-size: 9.5px; font-weight: 800; color: var(--text-muted); }
   .jamo-chip.done.active .lbl { color: var(--accent); }
   .jamo-chip .thumb { width: 68%; height: 68%; margin-top: 8px; }
-  .jamo-chip .dot-ok { position: absolute; top: 5px; right: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--ok); }
+  .jamo-chip .dot-ok { position: absolute; top: 5px; right: 5px; width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--ok); }
 
   .panel-footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
   .panel-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; margin-bottom: 12px; }
@@ -342,19 +399,19 @@
 
   /* ==================== TAB 2: 미리보기 · 제출 ==================== */
   .specimen-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-  .paper-swatches { display: inline-flex; gap: 3px; padding: 3px; border-radius: 9px; background: var(--surface-muted); border: 1px solid var(--border); }
-  .paper-btn { border: none; background: transparent; color: var(--text-sub); font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
-  .paper-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-pill); }
+  .paper-swatches { display: inline-flex; gap: 3px; padding: 3px; border-radius: 10px; background: var(--surface-muted); border: 1px solid var(--border); }
+  .paper-btn { border: none; background: transparent; color: var(--text-sub); font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 7px; cursor: pointer; }
+  .paper-btn.active { background: var(--surface-solid); color: var(--text); box-shadow: var(--shadow-pill); }
 
   .verify-badge {
     display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
-    padding: 5px 10px; border-radius: 999px; background: var(--surface-muted); color: var(--text-sub); border: 1px solid var(--border);
+    padding: 5px 11px; border-radius: 999px; background: var(--surface-muted); color: var(--text-sub); border: 1px solid var(--border);
   }
-  .verify-badge.ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(30, 107, 75, 0.20); }
+  .verify-badge.ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(14, 159, 110, 0.22); }
 
   .preview-board {
-    border-radius: 14px; background-color: var(--paper); border: 1px solid var(--border-strong);
-    padding: 20px 18px; min-height: 132px; margin-bottom: 14px; overflow-x: auto;
+    border-radius: 18px; background-color: var(--paper); border: 1px solid var(--border-strong);
+    padding: 22px 20px; min-height: 140px; margin-bottom: 14px; overflow-x: auto;
   }
   .preview-board.paper-grid {
     background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
@@ -362,15 +419,14 @@
   }
   .preview-board.paper-ruled {
     background-image: linear-gradient(to bottom, transparent 96%, var(--grid-line) 96%);
-    background-size: 100% 50px; background-position: 0 18px;
+    background-size: 100% 52px; background-position: 0 20px;
   }
   .preview-svg-lines { display: flex; flex-direction: column; gap: 10px; }
-  .preview-svg-line { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1px; min-height: 44px; }
+  .preview-svg-line { display: flex; flex-wrap: wrap; align-items: flex-end; min-height: 44px; }
   .preview-font-verified { font-size: 40px; line-height: 1.45; word-break: break-all; white-space: pre-wrap; color: var(--ink); }
 
-  /* 어려운 조합 자동 점검표 */
   .check-strip {
-    margin-bottom: 14px; padding: 12px 14px; border-radius: 12px;
+    margin-bottom: 14px; padding: 12px 14px; border-radius: 15px;
     background: var(--surface-muted); border: 1px solid var(--border);
   }
   .check-strip-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
@@ -378,7 +434,7 @@
   .check-strip-head span { font-size: 11px; color: var(--text-muted); }
   .check-strip-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .check-tile {
-    width: 44px; padding: 4px 2px 3px; border-radius: 8px;
+    width: 44px; padding: 4px 2px 3px; border-radius: 10px;
     background: var(--paper); border: 1px solid var(--border);
     display: flex; flex-direction: column; align-items: center;
   }
@@ -388,41 +444,57 @@
   .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
   .input, .textarea {
     width: 100%; font-family: inherit; font-size: 14px; color: var(--text);
-    background: var(--paper); border: 1px solid var(--border-strong); border-radius: 11px;
-    padding: 10px 13px; outline: none; transition: border-color .15s ease, box-shadow .15s ease;
+    background: var(--paper); border: 1px solid var(--border-strong); border-radius: 13px;
+    padding: 11px 14px; outline: none; transition: border-color .15s ease, box-shadow .15s ease;
   }
   .input:focus, .textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  .textarea { resize: vertical; min-height: 74px; line-height: 1.5; }
+  .textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
 
-  .slider-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+  .slider-section-head {
+    display: flex; align-items: center; justify-content: space-between; margin-top: 16px; margin-bottom: 8px;
+  }
+  .slider-section-head span { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+  .slider-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
   @media (min-width: 720px) { .slider-row { grid-template-columns: repeat(4, 1fr); } }
-  .slider-box { padding: 12px 13px; border-radius: 12px; background: var(--surface-muted); border: 1px solid var(--border); }
-  .slider-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
-  .slider-head span:last-child { color: var(--accent); }
-  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; height: 4px; }
+  .slider-box { padding: 13px 14px; border-radius: 14px; background: var(--surface-muted); border: 1px solid var(--border); }
+  .slider-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 9px; font-variant-numeric: tabular-nums; }
+  .slider-head span:last-child { color: var(--accent); font-weight: 800; }
+  input[type="range"] {
+    width: 100%; -webkit-appearance: none; appearance: none; height: 5px; border-radius: 999px;
+    background: rgba(123, 106, 214, 0.22); outline: none; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 17px; height: 17px; border-radius: 50%;
+    background: var(--accent-grad); border: 2px solid #FFFFFF; box-shadow: 0 2px 8px rgba(123, 106, 214, 0.38); cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 17px; height: 17px; border-radius: 50%;
+    background: var(--accent); border: 2px solid #FFFFFF; box-shadow: 0 2px 8px rgba(123, 106, 214, 0.38); cursor: pointer;
+  }
+  .slider-scale { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); margin-top: 5px; }
 
   .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
   @media (min-width: 720px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
 
   .check-line { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-sub); cursor: pointer; user-select: none; margin-top: 12px; }
-  .check-line input { accent-color: var(--primary); width: 15px; height: 15px; margin: 0; }
+  .check-line input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
 
   .action-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
   .action-pair { display: grid; grid-template-columns: 1fr; gap: 9px; }
   @media (min-width: 600px) { .action-pair { grid-template-columns: 1fr 1fr; } }
 
   .upload-status {
-    display: none; padding: 12px 14px; border-radius: 11px; font-size: 13px;
+    display: none; padding: 12px 14px; border-radius: 12px; font-size: 13px;
     font-weight: 700; line-height: 1.5; margin-top: 4px; border: 1px solid transparent;
   }
   .upload-status.show { display: block; }
-  .upload-status.loading { background: var(--surface-muted); color: var(--text); border-color: var(--border-strong); }
-  .upload-status.ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(30, 107, 75, 0.22); }
-  .upload-status.err { background: var(--danger-soft); color: var(--danger); border-color: rgba(180, 35, 24, 0.22); }
+  .upload-status.loading { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+  .upload-status.ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(14, 159, 110, 0.24); }
+  .upload-status.err { background: var(--danger-soft); color: var(--danger); border-color: rgba(217, 45, 80, 0.24); }
 
   .url-inline-box {
-    display: none; margin-top: 4px; padding: 14px; border-radius: 12px;
-    background: var(--warn-soft); border: 1px solid rgba(154, 90, 18, 0.24);
+    display: none; margin-top: 4px; padding: 14px; border-radius: 14px;
+    background: var(--warn-soft); border: 1px solid rgba(194, 120, 3, 0.26);
   }
   .url-inline-box.show { display: block; }
   .url-inline-box p { margin: 0 0 8px; font-size: 12.5px; color: var(--text); line-height: 1.5; }
@@ -431,75 +503,60 @@
 
   /* ==================== TAB 3: 합치기 · 관리 ==================== */
   .dropzone {
-    border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 30px 18px;
-    text-align: center; background: var(--surface-muted); cursor: pointer;
-    transition: border-color .16s ease, background .16s ease;
+    border: 1.5px dashed var(--accent-border); border-radius: 18px; padding: 32px 18px;
+    text-align: center; background: var(--accent-soft); cursor: pointer;
+    transition: border-color .16s ease, background .16s ease, transform .16s ease;
   }
-  .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
+  .dropzone:hover, .dropzone.drag { border-color: var(--accent); transform: translateY(-1px); }
   .dropzone strong { display: block; font-size: 14px; margin-bottom: 4px; }
   .dropzone span { font-size: 12px; color: var(--text-sub); }
 
   .student-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
   .student-pill {
-    display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px;
-    border-radius: 999px; background: var(--surface-muted); border: 1px solid var(--border);
-    font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
+    border-radius: 999px; background: var(--surface-solid); border: 1px solid var(--border);
+    box-shadow: var(--shadow-pill); font-size: 12px; font-weight: 700;
   }
   .student-pill .swatch { width: 8px; height: 8px; border-radius: 50%; }
   .student-pill button { border: none; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 14px; line-height: 1; padding: 0 2px; }
 
   .merge-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 7px; margin-top: 12px; }
   .merge-cell {
-    padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border);
+    padding: 8px 4px; border-radius: 11px; border: 1px solid var(--border);
     background: var(--paper); text-align: center; cursor: pointer;
-    transition: background .14s ease, border-color .14s ease;
+    transition: background .14s ease, border-color .14s ease, transform .12s ease;
   }
-  .merge-cell:hover { background: var(--surface-muted); border-color: var(--border-strong); }
+  .merge-cell:hover { transform: translateY(-1px); border-color: var(--border-strong); }
   .merge-cell .ch { font-size: 17px; font-weight: 800; line-height: 1.15; }
   .merge-cell .who { font-size: 10px; font-weight: 600; color: var(--text-sub); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 12px 0 16px; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0 16px; }
   @media (min-width: 640px) { .metrics-grid { grid-template-columns: repeat(4, 1fr); } }
-  .metric-box { padding: 14px; border-radius: 12px; background: var(--surface-muted); border: 1px solid var(--border); }
+  .metric-box { padding: 14px 16px; border-radius: 15px; background: var(--surface-muted); border: 1px solid var(--border); }
   .metric-box span { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
-  .metric-box strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-
-  /* ==================== TAB 4: 연결 · 설치 ==================== */
-  .step-list { display: flex; flex-direction: column; gap: 10px; }
-  .step-item { display: flex; gap: 14px; padding: 14px 16px; border-radius: 14px; background: var(--surface-muted); border: 1px solid var(--border); }
-  .step-num {
-    min-width: 30px; height: 30px; border-radius: 8px; background: var(--surface);
-    border: 1px solid var(--border-strong); color: var(--text); font-family: var(--font-mono);
-    font-weight: 700; font-size: 12px; display: grid; place-items: center; flex-shrink: 0;
-  }
-  .step-item h3 { margin: 0 0 3px; font-size: 14px; font-weight: 800; }
-  .step-item p { margin: 0; font-size: 12.5px; color: var(--text-sub); line-height: 1.55; }
-  .code-pill {
-    font-family: var(--font-mono); font-size: 11.5px; padding: 2px 6px; border-radius: 6px;
-    background: var(--surface); border: 1px solid var(--border-strong); color: var(--accent); word-break: break-all;
-  }
+  .metric-box strong { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
   /* ==================== 토스트 & 모달 ==================== */
   .toast {
     position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 16px);
-    padding: 10px 16px; border-radius: 10px; background: var(--primary); color: var(--primary-text);
+    padding: 11px 18px; border-radius: 999px; background: var(--primary); color: var(--primary-text);
     font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-pop); opacity: 0;
-    pointer-events: none; transition: opacity .2s ease, transform .2s cubic-bezier(.2,.8,.2,1);
+    pointer-events: none; transition: opacity .2s ease, transform .22s cubic-bezier(.2,.8,.2,1);
     z-index: 90; max-width: 90vw; text-align: center;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(12, 12, 10, 0.45); backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(14, 15, 24, 0.38); backdrop-filter: blur(8px);
     display: none; place-items: center; padding: 20px; z-index: 80;
   }
   .modal-backdrop.show { display: grid; }
   .modal-card {
-    width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--border-strong);
-    border-radius: 18px; padding: 22px; box-shadow: var(--shadow-pop);
+    width: 100%; max-width: 380px; background: var(--surface-solid); border: 1px solid var(--border);
+    border-radius: 22px; padding: 24px; box-shadow: var(--shadow-pop);
   }
-  .modal-card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
-  .modal-card p { margin: 0 0 18px; font-size: 13px; color: var(--text-sub); line-height: 1.55; }
+  .modal-card h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .modal-card p { margin: 0 0 20px; font-size: 13px; color: var(--text-sub); line-height: 1.55; }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
   .hidden-input { display: none; }
 </style>
@@ -509,18 +566,24 @@
 <header class="site-header">
   <div class="header-inner">
     <div class="brand">
-      <div class="brand-seal" aria-hidden="true">글</div>
+      <!-- 깔끔한 미니멀 연필 아이콘 (기존 '글' + 빨간 점 교체) -->
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+      </div>
       <div class="brand-copy">
-        <h1>손글씨 스튜디오</h1>
-        <span>한글 자모 24자 · 영어 A–Z, a–z TTF 제작소</span>
+        <h1>손글씨 <span class="grad-word">스튜디오</span></h1>
+        <span>한글 자모 24자 · 영어 A–Z, a–z TTF 제작</span>
       </div>
     </div>
 
+    <!-- 상단 3탭 내비게이션 -->
     <nav class="nav-tabs" aria-label="주요 메뉴">
       <button class="nav-btn active" type="button" data-tab="draw">글자 쓰기</button>
       <button class="nav-btn" type="button" data-tab="export">미리보기 · 제출</button>
       <button class="nav-btn" type="button" data-tab="merge">합치기 · 관리</button>
-      <button class="nav-btn" type="button" data-tab="guide">연결 · 설치</button>
     </nav>
 
     <div class="header-right">
@@ -562,7 +625,6 @@
         </div>
 
         <div class="canvas-frame" id="canvasFrame">
-          <!-- 따라쓰기 글자 없음! 위치 보조선만 선택적으로 표시 -->
           <svg class="canvas-grid" id="canvasGridSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
           <canvas id="drawCanvas"></canvas>
           <div class="canvas-empty-note" id="canvasEmptyNote">내 평소 글씨 그대로 빈 칸에 써보세요</div>
@@ -573,6 +635,7 @@
             <button class="btn btn-sm btn-ghost" type="button" id="undoBtn">취소</button>
             <button class="btn btn-sm btn-ghost" type="button" id="redoBtn">복구</button>
             <button class="btn btn-sm btn-danger-soft" type="button" id="clearCharBtn">지우기</button>
+            <button class="btn btn-sm btn-danger-fill" type="button" id="clearAllDrawBtn">모두 삭제</button>
           </div>
           <div class="btn-group">
             <button class="btn btn-sm" type="button" id="prevCharBtn">← 이전</button>
@@ -616,7 +679,7 @@
             <button class="btn btn-primary" type="button" id="goSubmitBtn">미리보기 · 제출 →</button>
           </div>
           <p class="panel-desc">
-            대충 작게 쓰거나 한쪽으로 치우쳐 써도, 조합할 때 <strong>각 글자 크기·정렬·획 두께를 자동으로 맞춰</strong> 초성·모음·받침이 서로 겹치지 않고 알아볼 수 있게 배치됩니다. 한글 <strong>24자</strong>로 완성형 <strong>11,172자</strong>가 만들어지며, <strong>영어 대·소문자 52자</strong>도 같은 폰트 안에 함께 담깁니다.
+            대충 작게 쓰거나 한쪽으로 치우쳐 써도, 조합할 때 <strong>크기·정렬·획 두께를 자동으로 보정</strong>해 초성·모음·받침이 겹치지 않게 배치됩니다. 한글 <strong>24자</strong>로 완성형 <strong>11,172자</strong>가 만들어지며 <strong>영어 대·소문자 52자</strong>도 함께 담깁니다.
           </p>
         </div>
       </div>
@@ -646,11 +709,10 @@
         <div class="preview-font-verified" id="previewFontVerified" style="display:none;"></div>
       </div>
 
-      <!-- 헷갈리기 쉬운 조합 자동 점검 -->
       <div class="check-strip">
         <div class="check-strip-head">
           <strong>어려운 조합 겹침 자동 점검</strong>
-          <span>쌍자음 · 이중모음 · 겹받침 · 영문 베이스라인 확인</span>
+          <span>쌍자음 · 이중모음 · 겹받침 · 영문 베이스라인</span>
         </div>
         <div class="check-strip-row" id="checkStripRow"></div>
       </div>
@@ -661,22 +723,31 @@
 Hello World Abcdefg gjpqy</textarea>
       </div>
 
+      <div class="slider-section-head">
+        <span>실시간 글꼴 조절 (미리보기 &amp; .ttf 즉시 반영)</span>
+        <button class="btn btn-sm btn-ghost" type="button" id="resetSlidersBtn">기본값 복원</button>
+      </div>
+
       <div class="slider-row">
         <div class="slider-box">
-          <div class="slider-head"><span>획 굵기</span><span id="strokeWidthVal">52</span></div>
-          <input type="range" id="strokeWidthRange" min="30" max="82" value="52">
+          <div class="slider-head"><span>획 굵기</span><span id="strokeWidthVal">56</span></div>
+          <input type="range" id="strokeWidthRange" min="16" max="136" step="2" value="56">
+          <div class="slider-scale"><span>가늘게</span><span>굵게</span></div>
         </div>
         <div class="slider-box">
-          <div class="slider-head"><span>자모 간격</span><span id="jamoGapVal">4</span></div>
-          <input type="range" id="jamoGapRange" min="-14" max="36" value="4">
+          <div class="slider-head"><span>자모 간격</span><span id="jamoGapVal">0</span></div>
+          <input type="range" id="jamoGapRange" min="-40" max="120" step="2" value="0">
+          <div class="slider-scale"><span>좁게</span><span>넓게</span></div>
         </div>
         <div class="slider-box">
           <div class="slider-head"><span>받침 크기</span><span id="jongScaleVal">100%</span></div>
-          <input type="range" id="jongScaleRange" min="80" max="115" value="100">
+          <input type="range" id="jongScaleRange" min="50" max="150" step="5" value="100">
+          <div class="slider-scale"><span>작게</span><span>크게</span></div>
         </div>
         <div class="slider-box">
-          <div class="slider-head"><span>자간</span><span id="trackingVal">20</span></div>
-          <input type="range" id="trackingRange" min="-60" max="140" value="20">
+          <div class="slider-head"><span>자간</span><span id="trackingVal">0</span></div>
+          <input type="range" id="trackingRange" min="-240" max="360" step="10" value="0">
+          <div class="slider-scale"><span>붙게</span><span>띄우게</span></div>
         </div>
       </div>
     </div>
@@ -775,69 +846,8 @@ Hello World Abcdefg gjpqy</textarea>
         <div class="metric-box"><span>저장 용량</span><strong id="statBytes">0 KB</strong></div>
       </div>
       <div class="action-pair">
-        <button class="btn btn-danger-soft" type="button" id="resetAllBtn">다음 학생 시작 (전체 비우기)</button>
+        <button class="btn btn-danger-fill" type="button" id="resetAllBtn">다음 학생 시작 (전체 비우기)</button>
         <button class="btn btn-ghost" type="button" id="loadSampleBtn">데모 글씨 채워서 테스트 (한글+영어)</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== TAB 4: 연결 · 설치 ==================== -->
-  <section class="view" id="view-guide">
-    <div class="card">
-      <div class="card-head"><h2>작동 및 자동 보정 원리</h2></div>
-      <div class="step-list">
-        <div class="step-item">
-          <div class="step-num">01</div>
-          <div>
-            <h3>글자별 위치·크기·획 두께 자동 보정</h3>
-            <p>대충 작거나 치우쳐 그려도 각 글자의 실제 획 범위를 찾아 슬롯 안에 알맞게 맞춥니다. 특히 <strong>초성·모음·받침 사이에 획 굵기만큼 여유 여백을 먼저 확보</strong>해 겹침을 막고, 자모 변형용 9가지 비율 프리셋으로 가로·세로 획 두께가 찌그러지지 않게 컴파일합니다.</p>
-          </div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">02</div>
-          <div>
-            <h3>한글 11,172자 + 영어 52자 동시 지원</h3>
-            <p>특수문자 없이 <strong>자음 14자 · 모음 10자 · 영어 대문자 26자 · 영어 소문자 26자</strong>로만 깔끔하게 구성했습니다. 영문은 대문자 높이·소문자 x-height·아랫획(<code>g j p q y</code>)과 가변 폭까지 자동으로 맞춰 줍니다.</p>
-          </div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">03</div>
-          <div>
-            <h3>구글 드라이브 자동 전송</h3>
-            <p><span class="code-pill">DRIVE_UPLOAD_URL</span>에 연결된 Apps Script 웹 앱으로 <strong>.ttf + .json</strong> 파일이 비공개 드라이브 폴더에 자동 저장됩니다.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><h2>드라이브 주소 설정</h2></div>
-      <p class="card-note" style="margin-bottom:10px;">
-        현재 파일에 내장된 주소: <span class="code-pill" id="guideHardcodedUrl">없음</span><br>
-        배포 주소를 영구 교체하려면 <code>index.html</code> 상단 <strong>13번째 줄</strong> <code>DRIVE_UPLOAD_URL</code> 값을 변경하세요.
-      </p>
-      <div class="url-inline-row">
-        <input class="input" id="guideUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
-        <button class="btn btn-primary btn-sm" type="button" id="guideSaveUrlBtn">임시 저장</button>
-        <button class="btn btn-sm btn-ghost" type="button" id="guideClearUrlBtn">지우기</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><h2>.ttf 설치 방법</h2></div>
-      <div class="step-list">
-        <div class="step-item">
-          <div class="step-num">W</div>
-          <div><h3>Windows</h3><p><code>.ttf</code> 파일 더블클릭 → 왼쪽 위 <strong>설치</strong> 클릭. 한글·워드·PPT는 재시작하면 목록에 뜹니다.</p></div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">M</div>
-          <div><h3>macOS</h3><p><code>.ttf</code> 파일 더블클릭 → 서체 관리자에서 <strong>서체 설치</strong> 클릭.</p></div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">T</div>
-          <div><h3>태블릿</h3><p>굿노트 등 서체 불러오기를 지원하는 앱의 글꼴 관리 메뉴에서 <code>.ttf</code> 파일을 가져옵니다.</p></div>
-        </div>
       </div>
     </div>
   </section>
@@ -861,8 +871,10 @@ Hello World Abcdefg gjpqy</textarea>
 (() => {
   'use strict';
 
-  /* ==================== 상수 & 문자 덱 (한글 자모 24 + 영어 52, 특수문자 제거) ==================== */
+  /* ==================== 상수 & 문자 덱 (한글 자모 24 + 영어 52) ==================== */
   const STORAGE_KEY = 'myhandfont_studio_v2';
+  const DEFAULT_SETTINGS = { strokeWidth: 56, jamoGap: 0, jongScale: 100, tracking: 0 };
+
   const CONS = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
   const VOWELS = ['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'];
   const EN_UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
@@ -886,20 +898,18 @@ Hello World Abcdefg gjpqy</textarea>
     'ㅄ':['ㅂ','ㅅ']
   };
 
-  // 등방성(획 두께 왜곡 최소화) 한글 변형 프리셋: [기준가로, 기준세로, 획굵기비율]
   const VARIANTS = {
-    c_sq: [365, 390, 1.00], // 세로모음/복합모음 옆 초성
-    c_wd: [490, 255, 0.96], // 가로모음 위 초성, 홑받침
-    c_nr: [180, 345, 0.80], // 쌍자음(ㄲ,ㄸ,ㅃ,ㅆ,ㅉ) 한쪽
-    c_jw: [255, 225, 0.80], // 겹받침(ㄳ,ㄺ,ㄻ...) 한쪽
-    v_tl: [265, 620, 0.98], // 홑 세로모음(ㅏ,ㅑ,ㅓ,ㅕ,ㅣ)
-    v_tn: [195, 630, 0.88], // ㅐ,ㅒ,ㅔ,ㅖ 앞쪽 모음
-    v_ti: [115, 630, 0.88], // ㅐ,ㅒ,ㅔ,ㅖ 뒤쪽 ㅣ
-    v_hd: [705, 200, 0.95], // 넓은 가로모음(ㅗ,ㅛ,ㅜ,ㅠ,ㅡ)
-    v_hm: [415, 200, 0.92]  // 복합모음 속 ㅗ,ㅜ
+    c_sq: [365, 390, 1.00],
+    c_wd: [490, 255, 0.96],
+    c_nr: [180, 345, 0.80],
+    c_jw: [255, 225, 0.80],
+    v_tl: [265, 620, 0.98],
+    v_tn: [195, 630, 0.88],
+    v_ti: [115, 630, 0.88],
+    v_hd: [705, 200, 0.95],
+    v_hm: [415, 200, 0.92]
   };
 
-  // 영어 타이포그래피 높이 구간: [하단y, 상단y, 최대목표너비] (em=1000, baseline=0)
   const EN_ZONES = {};
   for (const c of EN_UPPER) {
     EN_ZONES[c] = [0, 690, (c === 'M' || c === 'W') ? 560 : (c === 'I' ? 250 : 465)];
@@ -943,7 +953,7 @@ Hello World Abcdefg gjpqy</textarea>
   };
 
   const TRICKY_CHECK_CHARS = ['가','각','강','개','게','고','곡','과','곽','권','귄','귀','글','꽃','닭','뷁','괜','희','쌍','빵','A','g','p','y'];
-  const SWATCH_COLORS = ['#1A1A18','#B83B28','#1E6B4B','#2B4C7E','#8C5A1E','#5E4B73','#2D6B68','#964A5E'];
+  const SWATCH_COLORS = ['#7B6AD6','#C088DA','#0E9F6E','#14151C','#E07A5F','#3B82F6','#D97706','#D92D50'];
 
   /* ==================== 상태 ==================== */
   let state = {
@@ -953,7 +963,7 @@ Hello World Abcdefg gjpqy</textarea>
     glyphs: {},
     studentName: '',
     fontNameEn: '',
-    settings: { strokeWidth: 52, jamoGap: 4, jongScale: 100, tracking: 20 },
+    settings: { ...DEFAULT_SETTINGS },
     runtimeDriveUrl: '',
     showGrid: false,
     paperStyle: 'plain'
@@ -1021,6 +1031,16 @@ Hello World Abcdefg gjpqy</textarea>
     return 'HandFont_' + simpleHash(koName || ('font_' + Date.now()));
   }
 
+  function clampSettings(raw) {
+    const s = raw || {};
+    return {
+      strokeWidth: Math.min(136, Math.max(16, s.strokeWidth !== undefined ? Number(s.strokeWidth) : DEFAULT_SETTINGS.strokeWidth)),
+      jamoGap: Math.min(120, Math.max(-40, s.jamoGap !== undefined ? Number(s.jamoGap) : DEFAULT_SETTINGS.jamoGap)),
+      jongScale: Math.min(150, Math.max(50, s.jongScale !== undefined ? Number(s.jongScale) : DEFAULT_SETTINGS.jongScale)),
+      tracking: Math.min(360, Math.max(-240, s.tracking !== undefined ? Number(s.tracking) : DEFAULT_SETTINGS.tracking))
+    };
+  }
+
   /* ==================== 로컬 저장 ==================== */
   function saveState() {
     try {
@@ -1046,7 +1066,6 @@ Hello World Abcdefg gjpqy</textarea>
       if (!p || typeof p !== 'object') return;
       if (p.theme === 'dark' || p.theme === 'light') state.theme = p.theme;
       if (p.glyphs && typeof p.glyphs === 'object') {
-        // 기존에 저장된 한글 자모·영문 데이터는 유지하고 불필요 특수문자 키는 제외
         const cleaned = {};
         for (const ch of ALL_CHARS) {
           if (Array.isArray(p.glyphs[ch]) && p.glyphs[ch].length) cleaned[ch] = p.glyphs[ch];
@@ -1055,14 +1074,7 @@ Hello World Abcdefg gjpqy</textarea>
       }
       if (typeof p.studentName === 'string') state.studentName = p.studentName;
       if (typeof p.fontNameEn === 'string') state.fontNameEn = p.fontNameEn;
-      if (p.settings) {
-        state.settings = {
-          strokeWidth: Math.min(82, Math.max(30, Number(p.settings.strokeWidth) || 52)),
-          jamoGap: Math.min(36, Math.max(-14, (p.settings.jamoGap !== undefined ? Number(p.settings.jamoGap) : 4))),
-          jongScale: Math.min(115, Math.max(80, Number(p.settings.jongScale) || 100)),
-          tracking: Math.min(140, Math.max(-60, (p.settings.tracking !== undefined ? Number(p.settings.tracking) : 20)))
-        };
-      }
+      if (p.settings) state.settings = clampSettings(p.settings);
       if (typeof p.runtimeDriveUrl === 'string') state.runtimeDriveUrl = p.runtimeDriveUrl;
       if (typeof p.showGrid === 'boolean') state.showGrid = p.showGrid;
       if (['plain','grid','ruled'].includes(p.paperStyle)) state.paperStyle = p.paperStyle;
@@ -1070,12 +1082,9 @@ Hello World Abcdefg gjpqy</textarea>
   }
 
   function updateDriveBadge() {
-    const hard = (typeof DRIVE_UPLOAD_URL === 'string' ? DRIVE_UPLOAD_URL : '').trim();
     const url = getActiveDriveUrl();
     $('driveStatusDot').classList.toggle('ready', !!url);
     $('driveStatusText').textContent = url ? '드라이브 연결됨' : '드라이브 미설정';
-    $('guideHardcodedUrl').textContent = hard ? (hard.slice(0, 48) + (hard.length > 48 ? '...' : '')) : '없음';
-    $('guideUrlInput').value = state.runtimeDriveUrl || '';
   }
 
   function applyTheme() {
@@ -1094,15 +1103,15 @@ Hello World Abcdefg gjpqy</textarea>
     document.querySelectorAll('.paper-btn').forEach(b => b.classList.toggle('active', b.dataset.paper === state.paperStyle));
   }
 
-  /* ==================== 한글 6-레이아웃 & 자동 여백 보정 엔진 (SVG·TTF 공용) ==================== */
+  /* ==================== 한글 6-레이아웃 엔진 (체감 폭 크게 강화) ==================== */
   function placeConsonant(ch, box, baseVar, isJong, strokeR) {
     const [x0, y0, x1, y1] = box;
     if (DOUBLE_C[ch]) {
       const [a, b] = DOUBLE_C[ch];
-      const w = x1 - x0;
+      const w = Math.max(40, x1 - x0);
       const v = isJong ? 'c_jw' : 'c_nr';
-      const gap = Math.max(20, strokeR * 0.95);
-      const hw = (w - gap) / 2;
+      const gap = Math.min(w * 0.25, Math.max(12, strokeR * 0.75));
+      const hw = Math.max(18, (w - gap) / 2);
       return [
         { key: `${a}__${v}`, ch: a, box: [x0, y0, x0 + hw, y1], variant: v },
         { key: `${b}__${v}`, ch: b, box: [x0 + hw + gap, y0, x1, y1], variant: v }
@@ -1113,92 +1122,111 @@ Hello World Abcdefg gjpqy</textarea>
 
   function placeVowel(jung, box, hVar, strokeR) {
     const [x0, y0, x1, y1] = box;
-    if (VERT_SIMPLE.has(jung)) {
-      return [{ key: `${jung}__v_tl`, ch: jung, box, variant: 'v_tl' }];
-    }
+    if (VERT_SIMPLE.has(jung)) return [{ key: `${jung}__v_tl`, ch: jung, box, variant: 'v_tl' }];
     if (VERT_DBL.has(jung)) {
       const base = { 'ㅐ':'ㅏ', 'ㅒ':'ㅑ', 'ㅔ':'ㅓ', 'ㅖ':'ㅕ' }[jung];
-      const gap = Math.max(22, strokeR * 1.05);
-      const rem = Math.max(80, (x1 - x0) - gap);
+      const w = Math.max(60, x1 - x0);
+      const gap = Math.min(w * 0.22, Math.max(14, strokeR * 0.85));
+      const rem = Math.max(40, w - gap);
       const bw = rem * 0.65;
       return [
         { key: `${base}__v_tn`, ch: base, box: [x0, y0, x0 + bw, y1], variant: 'v_tn' },
         { key: 'ㅣ__v_ti', ch: 'ㅣ', box: [x0 + bw + gap, y0, x1, y1], variant: 'v_ti' }
       ];
     }
-    if (HORIZ_SIMPLE.has(jung)) {
-      return [{ key: `${jung}__${hVar}`, ch: jung, box, variant: hVar }];
-    }
+    if (HORIZ_SIMPLE.has(jung)) return [{ key: `${jung}__${hVar}`, ch: jung, box, variant: hVar }];
     return [];
   }
 
+  function safeBox(x0, y0, x1, y1) {
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const w = Math.max(36, x1 - x0), h = Math.max(36, y1 - y0);
+    return [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
+  }
+
   function getHangulLayout(cho, jung, jong, settings) {
-    const strokeR = (Number(settings.strokeWidth) || 52) * 0.5;
-    const g = Number(settings.jamoGap) || 0;
-    const js = (Number(settings.jongScale) || 100) / 100;
-    const hGap = Math.max(18, 42 + g * 0.6);
-    const vGap = Math.max(16, 38 + g * 0.5);
+    const strokeR = (Number(settings.strokeWidth) || DEFAULT_SETTINGS.strokeWidth) * 0.5;
+    const g = Number(settings.jamoGap) || 0;      // -40 .. +120
+    const js = (Number(settings.jongScale) || 100) / 100; // 0.50 .. 1.50
+
+    // 슬라이더 변화가 확실히 눈에 보이도록 1.45배 직결 매핑
+    const hGap = Math.max(-18, 42 + g * 1.45);
+    const vGap = Math.max(-14, 38 + g * 1.25);
+    const hShift = hGap * 0.48;
+    const vShift = vGap * 0.42;
+
     const hasJong = !!jong;
     const comps = [];
     const push = arr => { for (let i = 0; i < arr.length; i++) comps.push(arr[i]); };
 
     if (VERT_SIMPLE.has(jung)) {
       if (!hasJong) {
-        const vx0 = 548 + hGap * 0.35;
-        const cx1 = vx0 - hGap;
-        push(placeConsonant(cho, [82, 200, cx1, 635], 'c_sq', false, strokeR));
-        push(placeVowel(jung, [vx0, 48, 838, 755], 'v_hd', strokeR));
+        const cx1 = Math.max(190, Math.min(540, 504 - hShift));
+        const vx0 = Math.max(cx1 + Math.max(-18, hGap), Math.min(720, 504 + hShift));
+        push(placeConsonant(cho, safeBox(68 - g * 0.28, 200, cx1, 635), 'c_sq', false, strokeR));
+        push(placeVowel(jung, safeBox(vx0, 48, 845 + g * 0.30, 755), 'v_hd', strokeR));
       } else {
-        const jh = 238 * js, jw = 560 * js, jy1 = -12 + jh;
-        const topY0 = jy1 + vGap + 10;
-        const vx0 = 548 + hGap * 0.35;
-        const cx1 = vx0 - hGap;
-        push(placeConsonant(cho, [88, topY0 + 34, cx1, 730], 'c_sq', false, strokeR));
-        push(placeVowel(jung, [vx0, topY0 - 4, 838, 765], 'v_hd', strokeR));
-        push(placeConsonant(jong, [460 - jw / 2, -12, 460 + jw / 2, jy1], 'c_wd', true, strokeR));
+        const jh = 225 * js;
+        const jw = 530 * js;
+        const jy0 = -12 - Math.max(0, js - 1) * 90;
+        const jy1 = jy0 + jh;
+        const topBase = Math.max(165, Math.min(440, jy1 + vGap + 4));
+        const cx1 = Math.max(195, Math.min(540, 506 - hShift));
+        const vx0 = Math.max(cx1 + Math.max(-18, hGap), Math.min(720, 506 + hShift));
+        push(placeConsonant(cho, safeBox(76 - g * 0.24, topBase + 26, cx1, 742 + g * 0.20), 'c_sq', false, strokeR));
+        push(placeVowel(jung, safeBox(vx0, topBase - 8, 845 + g * 0.26, 768 + g * 0.20), 'v_hd', strokeR));
+        push(placeConsonant(jong, safeBox(460 - jw / 2, jy0 - g * 0.22, 460 + jw / 2, jy1 - g * 0.22), 'c_wd', true, strokeR));
       }
     } else if (VERT_DBL.has(jung)) {
       if (!hasJong) {
-        const vx0 = 468 + hGap * 0.3;
-        const cx1 = vx0 - hGap * 0.85;
-        push(placeConsonant(cho, [68, 205, cx1, 625], 'c_sq', false, strokeR));
-        push(placeVowel(jung, [vx0, 48, 856, 755], 'v_hd', strokeR));
+        const cx1 = Math.max(185, Math.min(475, 434 - hShift * 0.9));
+        const vx0 = Math.max(cx1 + Math.max(-16, hGap * 0.85), Math.min(640, 434 + hShift * 0.9));
+        push(placeConsonant(cho, safeBox(58 - g * 0.24, 205, cx1, 625), 'c_sq', false, strokeR));
+        push(placeVowel(jung, safeBox(vx0, 48, 862 + g * 0.28, 755), 'v_hd', strokeR));
       } else {
-        const jh = 234 * js, jw = 560 * js, jy1 = -12 + jh;
-        const topY0 = jy1 + vGap + 8;
-        const vx0 = 470 + hGap * 0.3;
-        const cx1 = vx0 - hGap * 0.85;
-        push(placeConsonant(cho, [72, topY0 + 34, cx1, 730], 'c_sq', false, strokeR));
-        push(placeVowel(jung, [vx0, topY0 - 4, 856, 765], 'v_hd', strokeR));
-        push(placeConsonant(jong, [460 - jw / 2, -12, 460 + jw / 2, jy1], 'c_wd', true, strokeR));
+        const jh = 222 * js;
+        const jw = 530 * js;
+        const jy0 = -12 - Math.max(0, js - 1) * 90;
+        const jy1 = jy0 + jh;
+        const topBase = Math.max(165, Math.min(440, jy1 + vGap + 4));
+        const cx1 = Math.max(190, Math.min(475, 436 - hShift * 0.9));
+        const vx0 = Math.max(cx1 + Math.max(-16, hGap * 0.85), Math.min(640, 436 + hShift * 0.9));
+        push(placeConsonant(cho, safeBox(62 - g * 0.20, topBase + 26, cx1, 742 + g * 0.20), 'c_sq', false, strokeR));
+        push(placeVowel(jung, safeBox(vx0, topBase - 8, 862 + g * 0.24, 768 + g * 0.20), 'v_hd', strokeR));
+        push(placeConsonant(jong, safeBox(460 - jw / 2, jy0 - g * 0.22, 460 + jw / 2, jy1 - g * 0.22), 'c_wd', true, strokeR));
       }
     } else if (HORIZ_SIMPLE.has(jung)) {
       if (!hasJong) {
-        const vy1 = 315 - vGap * 0.25;
-        const cy0 = vy1 + vGap + 8;
-        push(placeConsonant(cho, [205, cy0, 715, 735], 'c_wd', false, strokeR));
-        push(placeVowel(jung, [95, 78, 825, vy1], 'v_hd', strokeR));
+        const vy1 = Math.max(175, Math.min(390, 318 - vShift * 0.7));
+        const cy0 = Math.max(vy1 + Math.max(-14, vGap), Math.min(540, 356 + vShift * 0.7));
+        push(placeConsonant(cho, safeBox(200, cy0, 720, 745 + g * 0.25), 'c_wd', false, strokeR));
+        push(placeVowel(jung, safeBox(92, 68 - g * 0.28, 828, vy1), 'v_hd', strokeR));
       } else {
-        const jh = 226 * js, jw = 535 * js, jy1 = -15 + jh;
-        const vy0 = jy1 + vGap, vy1 = vy0 + 178, cy0 = vy1 + vGap;
-        push(placeConsonant(cho, [218, cy0, 702, 768], 'c_wd', false, strokeR));
-        push(placeVowel(jung, [108, vy0, 812, vy1], 'v_hd', strokeR));
-        push(placeConsonant(jong, [460 - jw / 2, -15, 460 + jw / 2, jy1], 'c_wd', true, strokeR));
+        const jh = 216 * js;
+        const jw = 515 * js;
+        const jy0 = -15 - Math.max(0, js - 1) * 90;
+        const jy1 = jy0 + jh;
+        const vy0 = Math.max(120, Math.min(390, jy1 + vGap * 0.88));
+        const vy1 = vy0 + 168;
+        const cy0 = Math.max(vy1 + Math.max(-12, vGap * 0.88), Math.min(620, vy1 + vGap));
+        push(placeConsonant(cho, safeBox(215, cy0, 705, Math.max(cy0 + 110, 775 + g * 0.24)), 'c_wd', false, strokeR));
+        push(placeVowel(jung, safeBox(105, vy0, 815, vy1), 'v_hd', strokeR));
+        push(placeConsonant(jong, safeBox(460 - jw / 2, jy0 - g * 0.22, 460 + jw / 2, jy1 - g * 0.22), 'c_wd', true, strokeR));
       }
     } else {
       const isDblV = (jung === 'ㅙ' || jung === 'ㅞ');
       if (!hasJong) {
-        const hx1 = (isDblV ? 446 : 506) - hGap * 0.12;
-        const vx0 = hx1 + hGap * 0.85;
-        const vy1 = 355 - vGap * 0.2;
-        const cy0 = vy1 + vGap;
-        let hBox = [72, 130, hx1, vy1];
-        let choBox = [96, cy0, hx1 - 6, 740];
-        const vBox = [vx0, 48, 858, 755];
+        const hx1 = Math.max(290, Math.min(540, (isDblV ? 446 : 506) - hShift * 0.45));
+        const vx0 = Math.max(hx1 + Math.max(-14, hGap * 0.78), Math.min(680, hx1 + 38 + hShift * 0.45));
+        const vy1 = Math.max(240, Math.min(410, 355 - vShift * 0.4));
+        const cy0 = Math.max(vy1 + Math.max(-12, vGap * 0.8), Math.min(520, vy1 + 36 + vShift * 0.5));
+        let hBox = safeBox(68 - g * 0.2, 128 - g * 0.16, hx1, vy1);
+        let choBox = safeBox(92 - g * 0.16, cy0, hx1 - 4, 745 + g * 0.2);
+        const vBox = safeBox(vx0, 48, 862 + g * 0.26, 755 + g * 0.14);
         let hVar = 'v_hm';
         if (jung === 'ㅢ') {
-          hBox = [70, 215, hx1, 345];
-          choBox = [96, 345 + vGap + 10, hx1 - 6, 740];
+          hBox = safeBox(68 - g * 0.2, 212, hx1, 342);
+          choBox = safeBox(92 - g * 0.16, Math.max(350, 342 + vGap), hx1 - 4, 745 + g * 0.2);
           hVar = 'v_hd';
         }
         push(placeConsonant(cho, choBox, 'c_sq', false, strokeR));
@@ -1213,16 +1241,21 @@ Hello World Abcdefg gjpqy</textarea>
           push(placeVowel('ㅣ', vBox, hVar, strokeR));
         }
       } else {
-        const jh = 216 * js, jw = 550 * js, jy1 = -15 + jh;
-        const hy0 = jy1 + vGap, hy1 = hy0 + 170, cy0 = hy1 + vGap;
-        const hx1 = (isDblV ? 442 : 500) - hGap * 0.12;
-        const vx0 = hx1 + hGap * 0.85;
-        let hBox = [72, hy0, hx1, hy1];
-        const choBox = [96, cy0, hx1 - 6, 768];
-        const vBox = [vx0, hy0 - 12, 858, 768];
+        const jh = 208 * js;
+        const jw = 530 * js;
+        const jy0 = -15 - Math.max(0, js - 1) * 90;
+        const jy1 = jy0 + jh;
+        const hy0 = Math.max(115, Math.min(370, jy1 + vGap * 0.85));
+        const hy1 = hy0 + 162;
+        const cy0 = Math.max(hy1 + Math.max(-10, vGap * 0.8), Math.min(620, hy1 + vGap * 0.85));
+        const hx1 = Math.max(280, Math.min(535, (isDblV ? 442 : 500) - hShift * 0.45));
+        const vx0 = Math.max(hx1 + Math.max(-14, hGap * 0.78), Math.min(675, hx1 + 36 + hShift * 0.45));
+        let hBox = safeBox(68 - g * 0.2, hy0, hx1, hy1);
+        const choBox = safeBox(92 - g * 0.16, cy0, hx1 - 4, Math.max(cy0 + 100, 775 + g * 0.22));
+        const vBox = safeBox(vx0, hy0 - 10, 862 + g * 0.24, Math.max(hy0 + 250, 775 + g * 0.22));
         let hVar = 'v_hm';
         if (jung === 'ㅢ') {
-          hBox = [72, hy0 + 20, hx1, hy1 - 20];
+          hBox = safeBox(68 - g * 0.2, hy0 + 20, hx1, hy1 - 20);
           hVar = 'v_hd';
         }
         push(placeConsonant(cho, choBox, 'c_sq', false, strokeR));
@@ -1236,7 +1269,7 @@ Hello World Abcdefg gjpqy</textarea>
           push(placeVowel('ㅡ', hBox, hVar, strokeR));
           push(placeVowel('ㅣ', vBox, hVar, strokeR));
         }
-        push(placeConsonant(jong, [460 - jw / 2, -15, 460 + jw / 2, jy1], 'c_wd', true, strokeR));
+        push(placeConsonant(jong, safeBox(460 - jw / 2, jy0 - g * 0.22, 460 + jw / 2, jy1 - g * 0.22), 'c_wd', true, strokeR));
       }
     }
     return comps;
@@ -1248,21 +1281,16 @@ Hello World Abcdefg gjpqy</textarea>
     if (VERT_DBL.has(ch)) return placeVowel(ch, [220, 48, 700, 755], 'v_tl', strokeR);
     if (HORIZ_SIMPLE.has(ch)) return placeVowel(ch, [100, 230, 820, 480], 'v_hd', strokeR);
     if (['ㅘ','ㅙ','ㅚ','ㅝ','ㅞ','ㅟ','ㅢ'].includes(ch)) {
-      const hBox = [100, 160, 520, 380];
-      const vBox = [565, 50, 820, 745];
-      if (ch === 'ㅘ' || ch === 'ㅙ' || ch === 'ㅚ') {
-        return [...placeVowel('ㅗ', hBox, 'v_hm', strokeR), ...placeVowel({ 'ㅘ':'ㅏ', 'ㅙ':'ㅐ', 'ㅚ':'ㅣ' }[ch], vBox, 'v_hm', strokeR)];
-      }
-      if (ch === 'ㅝ' || ch === 'ㅞ' || ch === 'ㅟ') {
-        return [...placeVowel('ㅜ', hBox, 'v_hm', strokeR), ...placeVowel({ 'ㅝ':'ㅓ', 'ㅞ':'ㅔ', 'ㅟ':'ㅣ' }[ch], vBox, 'v_hm', strokeR)];
-      }
+      const hBox = [100, 160, 520, 380], vBox = [565, 50, 820, 745];
+      if (ch === 'ㅘ' || ch === 'ㅙ' || ch === 'ㅚ') return [...placeVowel('ㅗ', hBox, 'v_hm', strokeR), ...placeVowel({ 'ㅘ':'ㅏ', 'ㅙ':'ㅐ', 'ㅚ':'ㅣ' }[ch], vBox, 'v_hm', strokeR)];
+      if (ch === 'ㅝ' || ch === 'ㅞ' || ch === 'ㅟ') return [...placeVowel('ㅜ', hBox, 'v_hm', strokeR), ...placeVowel({ 'ㅝ':'ㅓ', 'ㅞ':'ㅔ', 'ㅟ':'ㅣ' }[ch], vBox, 'v_hm', strokeR)];
       return [...placeVowel('ㅡ', [100, 225, 520, 345], 'v_hd', strokeR), ...placeVowel('ㅣ', vBox, 'v_hm', strokeR)];
     }
     if (CONS.includes(ch)) return placeConsonant(ch, [180, 115, 740, 675], 'c_sq', false, strokeR);
     return [];
   }
 
-  // 핵심: 획 굵기(inkR)를 안쪽으로 먼저 뺀 뒤 자모 형태에 맞게 중심 정렬/비율 보존 fitting
+  // 획 굵기 변경 시 글자가 과하게 쪼그라들지 않도록 inset을 0.55x로 부드럽게 제한
   function fitJamoStrokes(rawStrokes, ch, box, inkR) {
     if (!rawStrokes || !rawStrokes.length) return [];
     let minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity;
@@ -1274,58 +1302,41 @@ Hello World Abcdefg gjpqy</textarea>
       }
     }
     if (!isFinite(minx)) return [];
-    const rw = Math.max(1, maxx - minx);
-    const rh = Math.max(1, maxy - miny);
+    const rw = Math.max(1, maxx - minx), rh = Math.max(1, maxy - miny);
 
-    const rawBW = Math.max(20, box[2] - box[0]);
-    const rawBH = Math.max(20, box[3] - box[1]);
-    const px = Math.min(inkR, rawBW * 0.28);
-    const py = Math.min(inkR, rawBH * 0.28);
+    const rawBW = Math.max(24, box[2] - box[0]), rawBH = Math.max(24, box[3] - box[1]);
+    const px = Math.min(inkR * 0.55, rawBW * 0.19);
+    const py = Math.min(inkR * 0.55, rawBH * 0.19);
     const bx0 = box[0] + px, by0 = box[1] + py, bx1 = box[2] - px, by1 = box[3] - py;
-    const bw = Math.max(10, bx1 - bx0);
-    const bh = Math.max(10, by1 - by0);
+    const bw = Math.max(14, bx1 - bx0), bh = Math.max(14, by1 - by0);
 
     let sx, sy, ox, oy;
     if (ch === 'ㅣ') {
       const maxW = bw * 0.45;
-      sy = bh / rh;
-      sx = Math.min(sy, maxW / rw);
-      ox = (bx0 + bx1) / 2 - (rw * sx) / 2;
-      oy = by0;
+      sy = bh / rh; sx = Math.min(sy, maxW / rw);
+      ox = (bx0 + bx1) / 2 - (rw * sx) / 2; oy = by0;
     } else if (ch === 'ㅡ') {
       const maxH = bh * 0.55;
-      sx = bw / rw;
-      sy = Math.min(sx, maxH / rh);
-      ox = bx0;
-      oy = (by0 + by1) / 2 - (rh * sy) / 2;
+      sx = bw / rw; sy = Math.min(sx, maxH / rh);
+      ox = bx0; oy = (by0 + by1) / 2 - (rh * sy) / 2;
     } else if (ch === 'ㅏ' || ch === 'ㅑ' || ch === 'ㅓ' || ch === 'ㅕ') {
-      sy = bh / rh;
-      const idealW = rw * sy;
+      sy = bh / rh; const idealW = rw * sy;
       if (idealW > bw) sx = bw / rw;
       else if (idealW < bw * 0.48 && rw > 10) sx = Math.min((bw * 0.48) / rw, sy * 1.45);
       else sx = sy;
-      ox = (ch === 'ㅏ' || ch === 'ㅑ') ? bx0 : bx1 - rw * sx;
-      oy = by0;
+      ox = (ch === 'ㅏ' || ch === 'ㅑ') ? bx0 : bx1 - rw * sx; oy = by0;
     } else if (ch === 'ㅗ' || ch === 'ㅛ' || ch === 'ㅜ' || ch === 'ㅠ') {
-      sx = bw / rw;
-      const idealH = rh * sx;
+      sx = bw / rw; const idealH = rh * sx;
       if (idealH > bh) sy = bh / rh;
       else if (idealH < bh * 0.50 && rh > 10) sy = Math.min((bh * 0.50) / rh, sx * 1.45);
       else sy = sx;
-      ox = bx0;
-      oy = (ch === 'ㅗ' || ch === 'ㅛ') ? by0 : by1 - rh * sy;
+      ox = bx0; oy = (ch === 'ㅗ' || ch === 'ㅛ') ? by0 : by1 - rh * sy;
     } else {
       const u = Math.min(bw / rw, bh / rh);
-      sx = Math.min(bw / rw, u * 1.38);
-      sy = Math.min(bh / rh, u * 1.38);
-      ox = (bx0 + bx1) / 2 - (rw * sx) / 2;
-      oy = (by0 + by1) / 2 - (rh * sy) / 2;
+      sx = Math.min(bw / rw, u * 1.38); sy = Math.min(bh / rh, u * 1.38);
+      ox = (bx0 + bx1) / 2 - (rw * sx) / 2; oy = (by0 + by1) / 2 - (rh * sy) / 2;
     }
-
-    return rawStrokes.map(st => st.map(p => [
-      ox + (p[0] - minx) * sx,
-      oy + ((1000 - p[1]) - miny) * sy
-    ]));
+    return rawStrokes.map(st => st.map(p => [ox + (p[0] - minx) * sx, oy + ((1000 - p[1]) - miny) * sy]));
   }
 
   function fitEnglishStrokes(rawStrokes, ch, inkR) {
@@ -1340,9 +1351,8 @@ Hello World Abcdefg gjpqy</textarea>
         if (y < miny) miny = y; if (y > maxy) maxy = y;
       }
     }
-    const rw = Math.max(1, maxx - minx);
-    const rh = Math.max(1, maxy - miny);
-    const pad = Math.min(inkR, (y1 - y0) * 0.22);
+    const rw = Math.max(1, maxx - minx), rh = Math.max(1, maxy - miny);
+    const pad = Math.min(inkR * 0.50, (y1 - y0) * 0.16);
     const iy0 = y0 + pad, iy1 = y1 - pad;
     const ih = Math.max(20, iy1 - iy0);
     const sy = ih / rh;
@@ -1351,14 +1361,8 @@ Hello World Abcdefg gjpqy</textarea>
     const tw = Math.max(Math.min(minW, maxW), Math.min(maxW * 1.05, twNat));
     const sx = tw / rw;
     const lsb = 'Iil'.includes(ch) ? 72 : 52;
-    const ox = lsb;
-    const oy = iy0;
-    const strokes = rawStrokes.map(st => st.map(p => [
-      ox + (p[0] - minx) * sx,
-      oy + ((1000 - p[1]) - miny) * sy
-    ]));
-    const advW = Math.round(lsb + tw + lsb + inkR * 0.85);
-    return { strokes, advW, lsb };
+    const strokes = rawStrokes.map(st => st.map(p => [lsb + (p[0] - minx) * sx, iy0 + ((1000 - p[1]) - miny) * sy]));
+    return { strokes, advW: Math.round(lsb + tw + lsb + inkR * 0.72), lsb };
   }
 
   /* ==================== RDP 단순화 ==================== */
@@ -1377,13 +1381,11 @@ Hello World Abcdefg gjpqy</textarea>
       }
       if (d > maxDist) { maxDist = d; idx = i; }
     }
-    if (maxDist > eps) {
-      return rdpSimplify(pts.slice(0, idx + 1), eps).slice(0, -1).concat(rdpSimplify(pts.slice(idx), eps));
-    }
+    if (maxDist > eps) return rdpSimplify(pts.slice(0, idx + 1), eps).slice(0, -1).concat(rdpSimplify(pts.slice(idx), eps));
     return [pts[0], pts[pts.length - 1]];
   }
 
-  /* ==================== SVG 실시간 렌더링 (TTF 엔진과 100% 동일 좌표) ==================== */
+  /* ==================== SVG 실시간 렌더링 (자간·굵기·간격·받침 모두 즉시 반영) ==================== */
   function renderJamoThumbSvg(strokes) {
     if (!strokes || !strokes.length) return '';
     let paths = '';
@@ -1397,31 +1399,36 @@ Hello World Abcdefg gjpqy</textarea>
     return `<svg class="thumb" viewBox="0 0 1000 1000" aria-hidden="true">${paths}</svg>`;
   }
 
-  function renderCharSvg(ch, glyphMap, size = 36, settings = state.settings) {
-    const strokeR = (Number(settings.strokeWidth) || 52) * 0.5;
+  function renderCharSvg(ch, glyphMap, size = 36, settings = state.settings, applyTracking = false) {
+    const strokeR = (Number(settings.strokeWidth) || DEFAULT_SETTINGS.strokeWidth) * 0.5;
+    const tracking = applyTracking ? (Number(settings.tracking) || 0) : 0;
+    const trackPx = applyTracking ? Math.round((tracking / 920) * size * 1.15) : 0;
+    const marginStyle = applyTracking ? `margin-right:${trackPx}px;` : '';
     const code = ch.charCodeAt(0);
-    if (ch === ' ') return `<span style="display:inline-block;width:${Math.round(size * 0.36)}px;"></span>`;
 
-    // English letters rendered with proportional width + real baseline/descender!
+    if (ch === ' ') {
+      const spW = Math.max(6, Math.round(size * 0.36 + (applyTracking ? trackPx * 0.45 : 0)));
+      return `<span style="display:inline-block;width:${spW}px;"></span>`;
+    }
+
     if (EN_ZONES[ch]) {
       const enR = strokeR * 0.90;
       const fitted = fitEnglishStrokes(glyphMap[ch], ch, enR);
       if (!fitted.strokes.length) {
-        return `<span style="display:inline-flex;align-items:flex-end;justify-content:center;width:${Math.round(size * 0.52)}px;height:${size}px;font-size:${Math.round(size * 0.62)}px;color:var(--text-muted);padding-bottom:${Math.round(size * 0.14)}px;">${ch}</span>`;
+        return `<span style="display:inline-flex;align-items:flex-end;justify-content:center;width:${Math.round(size * 0.52)}px;height:${size}px;font-size:${Math.round(size * 0.62)}px;color:var(--text-muted);padding-bottom:${Math.round(size * 0.14)}px;${marginStyle}">${ch}</span>`;
       }
       const vbW = Math.max(180, fitted.advW);
       const dispW = Math.max(10, Math.round(size * (vbW / 980)));
       const lw = (enR * 2).toFixed(1);
       let paths = '';
       for (const st of fitted.strokes) {
-        if (st.length === 1) {
-          paths += `<circle cx="${st[0][0].toFixed(1)}" cy="${(850 - st[0][1]).toFixed(1)}" r="${enR.toFixed(1)}" fill="currentColor"/>`;
-        } else {
+        if (st.length === 1) paths += `<circle cx="${st[0][0].toFixed(1)}" cy="${(850 - st[0][1]).toFixed(1)}" r="${enR.toFixed(1)}" fill="currentColor"/>`;
+        else {
           const d = st.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)} ${(850 - p[1]).toFixed(1)}`).join(' ');
           paths += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`;
         }
       }
-      return `<svg width="${dispW}" height="${size}" viewBox="0 0 ${vbW} 1060" aria-hidden="true" style="color:var(--ink);flex-shrink:0;">${paths}</svg>`;
+      return `<svg width="${dispW}" height="${size}" viewBox="0 0 ${vbW} 1120" aria-hidden="true" style="color:var(--ink);flex-shrink:0;overflow:visible;${marginStyle}">${paths}</svg>`;
     }
 
     let comps = [];
@@ -1431,7 +1438,7 @@ Hello World Abcdefg gjpqy</textarea>
     } else if (code >= 0x3131 && code <= 0x3163) {
       comps = getCompatLayout(ch, strokeR);
     } else {
-      return `<span style="display:inline-flex;align-items:center;justify-content:center;width:${Math.round(size * 0.52)}px;height:${size}px;font-size:${Math.round(size * 0.6)}px;color:var(--text-muted);">${ch.replace(/</g,'&lt;')}</span>`;
+      return `<span style="display:inline-flex;align-items:center;justify-content:center;width:${Math.round(size * 0.52)}px;height:${size}px;font-size:${Math.round(size * 0.6)}px;color:var(--text-muted);${marginStyle}">${ch.replace(/</g,'&lt;')}</span>`;
     }
 
     let paths = '';
@@ -1442,28 +1449,23 @@ Hello World Abcdefg gjpqy</textarea>
       const fitted = fitJamoStrokes(raw, c.ch, c.box, rEff);
       const lw = (rEff * 2).toFixed(1);
       for (const st of fitted) {
-        if (st.length === 1) {
-          paths += `<circle cx="${st[0][0].toFixed(1)}" cy="${(850 - st[0][1]).toFixed(1)}" r="${rEff.toFixed(1)}" fill="currentColor"/>`;
-        } else {
+        if (st.length === 1) paths += `<circle cx="${st[0][0].toFixed(1)}" cy="${(850 - st[0][1]).toFixed(1)}" r="${rEff.toFixed(1)}" fill="currentColor"/>`;
+        else {
           const d = st.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)} ${(850 - p[1]).toFixed(1)}`).join(' ');
           paths += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`;
         }
       }
     }
-
     if (!paths) {
-      return `<svg width="${size}" height="${size}" viewBox="0 0 920 1060" aria-hidden="true"><rect x="130" y="120" width="660" height="720" rx="80" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="26" stroke-dasharray="48 48"/></svg>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 920 1120" aria-hidden="true" style="${marginStyle}"><rect x="130" y="120" width="660" height="720" rx="80" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="26" stroke-dasharray="48 48"/></svg>`;
     }
-    return `<svg width="${size}" height="${size}" viewBox="0 0 920 1060" aria-hidden="true" style="color:var(--ink);flex-shrink:0;">${paths}</svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 920 1120" aria-hidden="true" style="color:var(--ink);flex-shrink:0;overflow:visible;${marginStyle}">${paths}</svg>`;
   }
 
-  /* ==================== 순수 JS TrueType(.ttf) 바이너리 컴파일러 (등방성 변형 프리셋 + 한글 11,172 + 영어 52) ==================== */
+  /* ==================== 순수 JS TrueType(.ttf) 바이너리 컴파일러 ==================== */
   function signedArea(pts) {
     let a = 0;
-    for (let i = 0; i < pts.length; i++) {
-      const p1 = pts[i], p2 = pts[(i + 1) % pts.length];
-      a += p1[0] * p2[1] - p2[0] * p1[1];
-    }
+    for (let i = 0; i < pts.length; i++) { const p1 = pts[i], p2 = pts[(i + 1) % pts.length]; a += p1[0] * p2[1] - p2[0] * p1[1]; }
     return a;
   }
 
@@ -1471,48 +1473,27 @@ Hello World Abcdefg gjpqy</textarea>
     const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
     let pts = [];
     if (len < 1e-4) {
-      for (let i = 0; i < 8; i++) {
-        const a = (Math.PI * 2 * i) / 8;
-        pts.push([Math.round(x1 + r * Math.cos(a)), Math.round(y1 + r * Math.sin(a))]);
-      }
+      for (let i = 0; i < 8; i++) { const a = (Math.PI * 2 * i) / 8; pts.push([Math.round(x1 + r * Math.cos(a)), Math.round(y1 + r * Math.sin(a))]); }
     } else {
       const ang = Math.atan2(dy, dx);
-      for (let i = 0; i <= segs; i++) {
-        const a = ang + Math.PI / 2 + Math.PI * (i / segs);
-        pts.push([Math.round(x1 + r * Math.cos(a)), Math.round(y1 + r * Math.sin(a))]);
-      }
-      for (let i = 0; i <= segs; i++) {
-        const a = ang - Math.PI / 2 + Math.PI * (i / segs);
-        pts.push([Math.round(x2 + r * Math.cos(a)), Math.round(y2 + r * Math.sin(a))]);
-      }
+      for (let i = 0; i <= segs; i++) { const a = ang + Math.PI / 2 + Math.PI * (i / segs); pts.push([Math.round(x1 + r * Math.cos(a)), Math.round(y1 + r * Math.sin(a))]); }
+      for (let i = 0; i <= segs; i++) { const a = ang - Math.PI / 2 + Math.PI * (i / segs); pts.push([Math.round(x2 + r * Math.cos(a)), Math.round(y2 + r * Math.sin(a))]); }
     }
     if (signedArea(pts) > 0) pts.reverse();
     const out = [];
-    for (const p of pts) {
-      if (!out.length || out[out.length - 1][0] !== p[0] || out[out.length - 1][1] !== p[1]) out.push(p);
-    }
+    for (const p of pts) { if (!out.length || out[out.length - 1][0] !== p[0] || out[out.length - 1][1] !== p[1]) out.push(p); }
     if (out.length > 1 && out[0][0] === out[out.length - 1][0] && out[0][1] === out[out.length - 1][1]) out.pop();
     return out.length >= 3 ? out : null;
   }
 
-  function makeBufWriter(size) {
-    const buf = new ArrayBuffer(size);
-    return { buf, view: new DataView(buf), u8: new Uint8Array(buf) };
-  }
+  function makeBufWriter(size) { const buf = new ArrayBuffer(size); return { buf, view: new DataView(buf), u8: new Uint8Array(buf) }; }
 
   function strokesToSimpleGlyph(fittedStrokes, r) {
     const contours = [];
     for (const st of fittedStrokes) {
       if (!st.length) continue;
-      if (st.length === 1) {
-        const p = capsulePoly(st[0][0], st[0][1], st[0][0], st[0][1], r);
-        if (p) contours.push(p);
-      } else {
-        for (let i = 0; i < st.length - 1; i++) {
-          const p = capsulePoly(st[i][0], st[i][1], st[i + 1][0], st[i + 1][1], r);
-          if (p) contours.push(p);
-        }
-      }
+      if (st.length === 1) { const p = capsulePoly(st[0][0], st[0][1], st[0][0], st[0][1], r); if (p) contours.push(p); }
+      else { for (let i = 0; i < st.length - 1; i++) { const p = capsulePoly(st[i][0], st[i][1], st[i + 1][0], st[i + 1][1], r); if (p) contours.push(p); } }
     }
     return encodeSimpleGlyph(contours);
   }
@@ -1544,12 +1525,8 @@ Hello World Abcdefg gjpqy</textarea>
   function f2dot14(v) { return Math.max(-32768, Math.min(32767, Math.round(v * 16384))); }
 
   function encodeCompositeGlyph(rawComps, bboxes, ptsCnt, cntCnt) {
-    const valid = rawComps.filter(c => {
-      const b = bboxes[c.gid];
-      return b && (b[2] > b[0] || b[3] > b[1]);
-    });
+    const valid = rawComps.filter(c => { const b = bboxes[c.gid]; return b && (b[2] > b[0] || b[3] > b[1]); });
     if (!valid.length) return { bytes: new Uint8Array(0), bbox: [0,0,0,0], cpts: 0, ccnt: 0, elems: 0 };
-
     let gxmin = 32767, gymin = 32767, gxmax = -32768, gymax = -32768, cpts = 0, ccnt = 0;
     for (const c of valid) {
       const b = bboxes[c.gid];
@@ -1559,7 +1536,6 @@ Hello World Abcdefg gjpqy</textarea>
       gymin = Math.min(gymin, Math.floor(Math.min(y0, y1))); gymax = Math.max(gymax, Math.ceil(Math.max(y0, y1)));
       cpts += ptsCnt[c.gid] || 0; ccnt += cntCnt[c.gid] || 0;
     }
-
     const { view, u8 } = makeBufWriter(10 + valid.length * 12);
     let o = 0;
     view.setInt16(o, -1, false); o += 2;
@@ -1584,10 +1560,7 @@ Hello World Abcdefg gjpqy</textarea>
     for (let i = 0; i < paddedLen; i += 4) {
       let word = 0;
       if (i + 4 <= u8.length) word = view.getUint32(i, false);
-      else {
-        for (let j = 0; j < 4; j++) word = (word << 8) | (i + j < u8.length ? u8[i + j] : 0);
-        word = word >>> 0;
-      }
+      else { for (let j = 0; j < 4; j++) word = (word << 8) | (i + j < u8.length ? u8[i + j] : 0); word = word >>> 0; }
       sum = (sum + word) >>> 0;
     }
     return sum >>> 0;
@@ -1654,9 +1627,9 @@ Hello World Abcdefg gjpqy</textarea>
   }
 
   function compileTTF(glyphMap, koName, enInput, settings) {
-    const strokeR = (Number(settings.strokeWidth) || 52) * 0.5;
-    const tracking = Number(settings.tracking) || 20;
-    const baseAdv = Math.max(680, Math.round(920 + tracking));
+    const strokeR = (Number(settings.strokeWidth) || DEFAULT_SETTINGS.strokeWidth) * 0.5;
+    const tracking = Number(settings.tracking) || 0;
+    const baseAdv = Math.max(420, Math.round(920 + tracking));
 
     const familyKo = String(koName || '').trim() || '내손글씨';
     const familyEn = makeAsciiFontName(familyKo, enInput);
@@ -1664,16 +1637,13 @@ Hello World Abcdefg gjpqy</textarea>
     const glyphBytes = [], glyphMetrics = [], bboxes = [], ptsCnt = [], cntCnt = [];
     const cpToGid = {};
 
-    // 0: .notdef
     const nd = encodeSimpleGlyph([[[60,0],[60,700],[440,700],[440,0]],[[110,50],[390,50],[390,650],[110,650]]]);
     glyphBytes.push(nd.bytes); glyphMetrics.push([500, 60]); bboxes.push(nd.bbox); ptsCnt.push(nd.pts); cntCnt.push(nd.cnt);
 
-    // 1: space
-    glyphBytes.push(new Uint8Array(0)); glyphMetrics.push([Math.round(330 + tracking * 0.4), 0]);
+    glyphBytes.push(new Uint8Array(0)); glyphMetrics.push([Math.max(160, Math.round(330 + tracking * 0.5)), 0]);
     bboxes.push([0,0,0,0]); ptsCnt.push(0); cntCnt.push(0);
     cpToGid[0x0020] = 1;
 
-    // 2.. : 등방성 한글 자모 변형 글리프 (필요한 자모만 생성)
     const primGid = {};
     const ensureVariantGlyph = (ch, variant) => {
       const key = `${ch}__${variant}`;
@@ -1693,21 +1663,12 @@ Hello World Abcdefg gjpqy</textarea>
       return gid;
     };
 
-    // 자음·모음 모든 변형 미리 등록 (그려진 것만 실제 바이트 생성)
-    for (const ch of CONS) {
-      for (const v of ['c_sq','c_wd','c_nr','c_jw']) ensureVariantGlyph(ch, v);
-    }
-    for (const ch of VOWELS) {
-      for (const v of ['v_tl','v_tn','v_ti','v_hd','v_hm']) ensureVariantGlyph(ch, v);
-    }
+    for (const ch of CONS) for (const v of ['c_sq','c_wd','c_nr','c_jw']) ensureVariantGlyph(ch, v);
+    for (const ch of VOWELS) for (const v of ['v_tl','v_tn','v_ti','v_hd','v_hm']) ensureVariantGlyph(ch, v);
 
     let maxPts = 0, maxCnt = 0, maxCompPts = 0, maxCompCnt = 0, maxCompElems = 0;
-    for (let i = 0; i < ptsCnt.length; i++) {
-      if (ptsCnt[i] > maxPts) maxPts = ptsCnt[i];
-      if (cntCnt[i] > maxCnt) maxCnt = cntCnt[i];
-    }
+    for (let i = 0; i < ptsCnt.length; i++) { if (ptsCnt[i] > maxPts) maxPts = ptsCnt[i]; if (cntCnt[i] > maxCnt) maxCnt = cntCnt[i]; }
 
-    // 영어 대·소문자 52자 (가변 폭 + baseline/cap/x-height/descender 정확한 직접 글리프)
     const enR = strokeR * 0.90;
     for (const ch of EN_ALL) {
       const raw = glyphMap[ch];
@@ -1716,12 +1677,11 @@ Hello World Abcdefg gjpqy</textarea>
       const fitted = fitEnglishStrokes(simplified, ch, enR);
       const res = strokesToSimpleGlyph(fitted.strokes, enR);
       const gid = glyphBytes.length;
-      const adv = Math.max(180, Math.round(fitted.advW + tracking * 0.55));
+      const adv = Math.max(120, Math.round(fitted.advW + tracking * 0.85));
       glyphBytes.push(res.bytes);
       glyphMetrics.push([adv, res.bytes.length ? res.bbox[0] : 0]);
       bboxes.push(res.bbox); ptsCnt.push(res.pts); cntCnt.push(res.cnt);
-      if (res.pts > maxPts) maxPts = res.pts;
-      if (res.cnt > maxCnt) maxCnt = res.cnt;
+      if (res.pts > maxPts) maxPts = res.pts; if (res.cnt > maxCnt) maxCnt = res.cnt;
       cpToGid[ch.charCodeAt(0)] = gid;
     }
 
@@ -1731,13 +1691,7 @@ Hello World Abcdefg gjpqy</textarea>
         const gid = primGid[c.key];
         if (gid === undefined) continue;
         const [refW, refH] = VARIANTS[c.variant];
-        mapped.push({
-          gid,
-          sx: (c.box[2] - c.box[0]) / refW,
-          sy: (c.box[3] - c.box[1]) / refH,
-          dx: c.box[0],
-          dy: c.box[1]
-        });
+        mapped.push({ gid, sx: (c.box[2] - c.box[0]) / refW, sy: (c.box[3] - c.box[1]) / refH, dx: c.box[0], dy: c.box[1] });
       }
       const res = encodeCompositeGlyph(mapped, bboxes, ptsCnt, cntCnt);
       const gid = glyphBytes.length;
@@ -1750,12 +1704,9 @@ Hello World Abcdefg gjpqy</textarea>
       return gid;
     };
 
-    // 호환 자모 U+3131..U+3163 (51자)
     for (let cp = 0x3131; cp <= 0x3163; cp++) {
       cpToGid[cp] = addComposite(getCompatLayout(String.fromCharCode(cp), strokeR), baseAdv);
     }
-
-    // 한글 완성형 11,172자 (U+AC00..U+D7A3)
     for (let ci = 0; ci < 19; ci++) {
       for (let vi = 0; vi < 21; vi++) {
         for (let fi = 0; fi < 28; fi++) {
@@ -1768,36 +1719,25 @@ Hello World Abcdefg gjpqy</textarea>
     const numGlyphs = glyphBytes.length;
     let glyfLen = 0;
     const locaOffsets = new Uint32Array(numGlyphs + 1);
-    for (let i = 0; i < numGlyphs; i++) {
-      locaOffsets[i] = glyfLen;
-      glyfLen += glyphBytes[i].length;
-      if (glyfLen % 2) glyfLen += 1;
-    }
+    for (let i = 0; i < numGlyphs; i++) { locaOffsets[i] = glyfLen; glyfLen += glyphBytes[i].length; if (glyfLen % 2) glyfLen += 1; }
     locaOffsets[numGlyphs] = glyfLen;
     const glyf = new Uint8Array(glyfLen);
     let goff = 0;
-    for (let i = 0; i < numGlyphs; i++) {
-      glyf.set(glyphBytes[i], goff);
-      goff += glyphBytes[i].length;
-      if (goff % 2) goff += 1;
-    }
+    for (let i = 0; i < numGlyphs; i++) { glyf.set(glyphBytes[i], goff); goff += glyphBytes[i].length; if (goff % 2) goff += 1; }
     const locaW = makeBufWriter((numGlyphs + 1) * 4);
     for (let i = 0; i <= numGlyphs; i++) locaW.view.setUint32(i * 4, locaOffsets[i], false);
 
     let gx0 = 32767, gy0 = 32767, gx1 = -32768, gy1 = -32768;
     let maxAw = 0, minLsb = 32767, minRsb = 32767, maxExt = -32768;
     for (let i = 0; i < numGlyphs; i++) {
-      const [aw, lsb] = glyphMetrics[i];
-      const b = bboxes[i];
+      const [aw, lsb] = glyphMetrics[i], b = bboxes[i];
       if (aw > maxAw) maxAw = aw;
       if (glyphBytes[i].length > 0) {
         if (b[0] < gx0) gx0 = b[0]; if (b[1] < gy0) gy0 = b[1];
         if (b[2] > gx1) gx1 = b[2]; if (b[3] > gy1) gy1 = b[3];
         if (lsb < minLsb) minLsb = lsb;
-        const rsb = aw - (lsb + (b[2] - b[0]));
-        if (rsb < minRsb) minRsb = rsb;
-        const ext = lsb + (b[2] - b[0]);
-        if (ext > maxExt) maxExt = ext;
+        const rsb = aw - (lsb + (b[2] - b[0])); if (rsb < minRsb) minRsb = rsb;
+        const ext = lsb + (b[2] - b[0]); if (ext > maxExt) maxExt = ext;
       }
     }
     if (gx0 > gx1) { gx0 = 0; gy0 = 0; gx1 = 500; gy1 = 700; minLsb = 0; minRsb = 0; maxExt = 500; }
@@ -1814,19 +1754,15 @@ Hello World Abcdefg gjpqy</textarea>
     headW.view.setUint16(44, 0, false); headW.view.setUint16(46, 8, false);
     headW.view.setInt16(48, 2, false); headW.view.setInt16(50, 1, false); headW.view.setInt16(52, 0, false);
 
-    // descender = -210 (영어 g,j,p,q,y 아랫획 잘림 방지)
     const hheaW = makeBufWriter(36);
     hheaW.view.setUint32(0, 0x00010000, false);
-    hheaW.view.setInt16(4, 850, false); hheaW.view.setInt16(6, -210, false); hheaW.view.setInt16(8, 0, false);
+    hheaW.view.setInt16(4, 880, false); hheaW.view.setInt16(6, -240, false); hheaW.view.setInt16(8, 0, false);
     hheaW.view.setUint16(10, maxAw, false); hheaW.view.setInt16(12, minLsb, false);
     hheaW.view.setInt16(14, minRsb, false); hheaW.view.setInt16(16, maxExt, false);
     hheaW.view.setInt16(18, 1, false); hheaW.view.setUint16(34, numGlyphs, false);
 
     const hmtxW = makeBufWriter(numGlyphs * 4);
-    for (let i = 0; i < numGlyphs; i++) {
-      hmtxW.view.setUint16(i * 4, glyphMetrics[i][0], false);
-      hmtxW.view.setInt16(i * 4 + 2, glyphMetrics[i][1], false);
-    }
+    for (let i = 0; i < numGlyphs; i++) { hmtxW.view.setUint16(i * 4, glyphMetrics[i][0], false); hmtxW.view.setInt16(i * 4 + 2, glyphMetrics[i][1], false); }
 
     const maxpW = makeBufWriter(32);
     maxpW.view.setUint32(0, 0x00010000, false); maxpW.view.setUint16(4, numGlyphs, false);
@@ -1841,12 +1777,11 @@ Hello World Abcdefg gjpqy</textarea>
     os2W.view.setInt16(18, 650, false); os2W.view.setInt16(20, 600, false); os2W.view.setInt16(24, 480, false);
     os2W.view.setInt16(26, 50, false); os2W.view.setInt16(28, 260, false);
     os2W.u8.set([2,0,5,0,0,0,0,0,0,0], 32);
-    os2W.view.setUint32(42, 0x00000001, false);
-    os2W.view.setUint32(46, (1 << 19) | (1 << 24), false);
+    os2W.view.setUint32(42, 0x00000001, false); os2W.view.setUint32(46, (1 << 19) | (1 << 24), false);
     os2W.u8.set(encodeAscii('MHSF'), 58);
     os2W.view.setUint16(62, 0x00C0, false); os2W.view.setUint16(64, 0x0020, false); os2W.view.setUint16(66, 0xD7A3, false);
-    os2W.view.setInt16(68, 850, false); os2W.view.setInt16(70, -210, false); os2W.view.setInt16(72, 0, false);
-    os2W.view.setUint16(74, 920, false); os2W.view.setUint16(76, 230, false);
+    os2W.view.setInt16(68, 880, false); os2W.view.setInt16(70, -240, false); os2W.view.setInt16(72, 0, false);
+    os2W.view.setUint16(74, 950, false); os2W.view.setUint16(76, 260, false);
     os2W.view.setUint32(78, 0x00080001, false); os2W.view.setInt16(86, 465, false); os2W.view.setInt16(88, 690, false);
 
     const postW = makeBufWriter(32);
@@ -1918,7 +1853,7 @@ Hello World Abcdefg gjpqy</textarea>
   }
 
   function buildJsonBackupText(glyphs, studentName, fontNameEn, settings) {
-    return JSON.stringify({ version: 3, studentName: studentName || '내손글씨', fontNameEn: fontNameEn || '', savedAt: new Date().toISOString(), settings, glyphs });
+    return JSON.stringify({ version: 4, studentName: studentName || '내손글씨', fontNameEn: fontNameEn || '', savedAt: new Date().toISOString(), settings, glyphs });
   }
 
   /* ==================== 그리기 캔버스 ==================== */
@@ -1929,14 +1864,13 @@ Hello World Abcdefg gjpqy</textarea>
   function renderCanvasGuideGrid(ch) {
     const svg = $('canvasGridSvg');
     if (EN_ZONES[ch]) {
-      // 영어 칸일 때: 기준선(baseline)과 x-height 보조선 (글자 따라쓰기 없음!)
       const isDesc = 'gpqyj'.includes(ch);
       const isLowX = 'aceimnorsuvwxz'.includes(ch);
       const baseLine = isDesc ? 72 : 78;
       const topLine = (EN_UPPER.includes(ch) || 'bdfhkl'.includes(ch)) ? 20 : (isLowX ? 36 : 26);
       svg.innerHTML = `
         <line x1="8" y1="${topLine}" x2="92" y2="${topLine}" stroke="currentColor" stroke-width="0.45" stroke-dasharray="2 2"/>
-        <line x1="8" y1="${baseLine}" x2="92" y2="${baseLine}" stroke="var(--guide-base)" stroke-width="0.55"/>
+        <line x1="8" y1="${baseLine}" x2="92" y2="${baseLine}" stroke="var(--guide-base)" stroke-width="0.6"/>
         <line x1="50" y1="8" x2="50" y2="92" stroke="currentColor" stroke-width="0.35" stroke-dasharray="2 2"/>
       `;
     } else {
@@ -1962,8 +1896,8 @@ Hello World Abcdefg gjpqy</textarea>
     ctx.clearRect(0, 0, canvasSizeCss, canvasSizeCss);
     const strokes = state.glyphs[state.activeChar] || [];
     const scale = canvasSizeCss / 1000;
-    const lw = Math.max(4, (state.settings.strokeWidth * 0.72) * scale);
-    const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#171715';
+    const lw = Math.max(3, (state.settings.strokeWidth * 0.78) * scale);
+    const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#14151E';
     ctx.strokeStyle = ink; ctx.fillStyle = ink;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = lw;
 
@@ -2033,23 +1967,12 @@ Hello World Abcdefg gjpqy</textarea>
     else state.activeCat = 'lower';
 
     document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === state.activeCat));
-    const badge = $('targetCharBadge');
-    badge.textContent = ch;
-    badge.classList.toggle('is-en', !!EN_ZONES[ch]);
+    $('targetCharBadge').textContent = ch;
 
-    if (CONS.includes(ch)) {
-      $('targetCharName').textContent = `한글 자음 ${ch}`;
-      $('targetCharHint').textContent = CHAR_HINTS[ch];
-    } else if (VOWELS.includes(ch)) {
-      $('targetCharName').textContent = `한글 모음 ${ch}`;
-      $('targetCharHint').textContent = CHAR_HINTS[ch];
-    } else if (EN_UPPER.includes(ch)) {
-      $('targetCharName').textContent = `영어 대문자 ${ch}`;
-      $('targetCharHint').textContent = '기준선(높이)은 자동 정렬됩니다';
-    } else {
-      $('targetCharName').textContent = `영어 소문자 ${ch}`;
-      $('targetCharHint').textContent = 'gpqyj 아랫획 · x-height 자동 정렬';
-    }
+    if (CONS.includes(ch)) { $('targetCharName').textContent = `한글 자음 ${ch}`; $('targetCharHint').textContent = CHAR_HINTS[ch]; }
+    else if (VOWELS.includes(ch)) { $('targetCharName').textContent = `한글 모음 ${ch}`; $('targetCharHint').textContent = CHAR_HINTS[ch]; }
+    else if (EN_UPPER.includes(ch)) { $('targetCharName').textContent = `영어 대문자 ${ch}`; $('targetCharHint').textContent = '기준선(높이)은 자동 정렬됩니다'; }
+    else { $('targetCharName').textContent = `영어 소문자 ${ch}`; $('targetCharHint').textContent = 'gpqyj 아랫획 · x-height 자동 정렬'; }
 
     renderCanvasGuideGrid(ch);
     redrawCanvas();
@@ -2092,13 +2015,13 @@ Hello World Abcdefg gjpqy</textarea>
     const row = $('comboRow');
     const samples = COMBO_SAMPLES[ch];
     if (!samples) {
-      $('comboSubLabel').textContent = '영어 높이·기준선 자동 정렬 결과';
+      $('comboSubLabel').textContent = '영어 높이·기준선 자동 정렬';
       const partner = EN_UPPER.includes(ch) ? ['H', ch, 'e', 'l', 'o', ch.toLowerCase()] : ['H', ch, 'o', 'p', 'y', ch.toUpperCase()];
-      row.innerHTML = partner.map(s => `<div class="combo-tile">${renderCharSvg(s, state.glyphs, 32, state.settings)}<span>${s}</span></div>`).join('');
+      row.innerHTML = partner.map(s => `<div class="combo-tile">${renderCharSvg(s, state.glyphs, 32, state.settings, false)}<span>${s}</span></div>`).join('');
       return;
     }
     $('comboSubLabel').textContent = `'${ch}' 자동 위치 보정 조합`;
-    row.innerHTML = samples.map(s => `<div class="combo-tile">${renderCharSvg(s, state.glyphs, 34, state.settings)}<span>${s}</span></div>`).join('');
+    row.innerHTML = samples.map(s => `<div class="combo-tile">${renderCharSvg(s, state.glyphs, 34, state.settings, false)}<span>${s}</span></div>`).join('');
   }
 
   function invalidateVerifiedFont() {
@@ -2111,9 +2034,8 @@ Hello World Abcdefg gjpqy</textarea>
   }
 
   function renderPreviewBoard() {
-    // 어려운 조합 점검 스트립 갱신
     $('checkStripRow').innerHTML = TRICKY_CHECK_CHARS.map(ch =>
-      `<div class="check-tile">${renderCharSvg(ch, state.glyphs, 32, state.settings)}<span>${ch}</span></div>`
+      `<div class="check-tile">${renderCharSvg(ch, state.glyphs, 32, state.settings, false)}<span>${ch}</span></div>`
     ).join('');
 
     const text = $('previewInput').value || '';
@@ -2128,7 +2050,7 @@ Hello World Abcdefg gjpqy</textarea>
     $('previewSvgLines').style.display = '';
     $('previewFontVerified').style.display = 'none';
     $('previewSvgLines').innerHTML = text.split('\n').map(line =>
-      `<div class="preview-svg-line">${Array.from(line).map(c => renderCharSvg(c, state.glyphs, 40, state.settings)).join('')}</div>`
+      `<div class="preview-svg-line">${Array.from(line).map(c => renderCharSvg(c, state.glyphs, 42, state.settings, true)).join('')}</div>`
     ).join('');
   }
 
@@ -2232,6 +2154,25 @@ Hello World Abcdefg gjpqy</textarea>
     redoStack[ch] = []; state.glyphs[ch] = [];
     invalidateVerifiedFont(); saveState(); redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress();
   });
+
+  // 글자 쓰기 화면의 '모두 삭제' 버튼
+  $('clearAllDrawBtn').addEventListener('click', () => {
+    const drawnCount = ALL_CHARS.filter(c => state.glyphs[c] && state.glyphs[c].length > 0).length;
+    if (!drawnCount) { showToast('삭제할 글자가 없습니다'); return; }
+    openModal(
+      '작성한 글자를 모두 삭제할까요?',
+      `지금까지 그린 한글·영어 ${drawnCount}자의 모든 획이 지워집니다. (입력해 둔 이름과 슬라이더 설정은 유지됩니다.)`,
+      '모두 삭제',
+      () => {
+        state.glyphs = {}; undoStack = {}; redoStack = {};
+        invalidateVerifiedFont(); saveState();
+        redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress(); renderPreviewBoard();
+        showToast('모든 글자를 삭제했습니다');
+      },
+      true
+    );
+  });
+
   $('prevCharBtn').addEventListener('click', () => { selectChar(ALL_CHARS[(ALL_CHARS.indexOf(state.activeChar) - 1 + ALL_CHARS.length) % ALL_CHARS.length]); });
   $('nextCharBtn').addEventListener('click', () => { selectChar(ALL_CHARS[(ALL_CHARS.indexOf(state.activeChar) + 1) % ALL_CHARS.length]); });
   $('jumpNextEmptyBtn').addEventListener('click', () => {
@@ -2256,6 +2197,20 @@ Hello World Abcdefg gjpqy</textarea>
   bindSlider('jamoGapRange', 'jamoGapVal', 'jamoGap');
   bindSlider('jongScaleRange', 'jongScaleVal', 'jongScale', '%');
   bindSlider('trackingRange', 'trackingVal', 'tracking');
+
+  function syncSlidersUI() {
+    $('strokeWidthRange').value = state.settings.strokeWidth; $('strokeWidthVal').textContent = state.settings.strokeWidth;
+    $('jamoGapRange').value = state.settings.jamoGap; $('jamoGapVal').textContent = state.settings.jamoGap;
+    $('jongScaleRange').value = state.settings.jongScale; $('jongScaleVal').textContent = state.settings.jongScale + '%';
+    $('trackingRange').value = state.settings.tracking; $('trackingVal').textContent = state.settings.tracking;
+  }
+
+  $('resetSlidersBtn').addEventListener('click', () => {
+    state.settings = { ...DEFAULT_SETTINGS };
+    syncSlidersUI(); invalidateVerifiedFont(); saveState();
+    redrawCanvas(); renderComboStrip(); renderPreviewBoard();
+    showToast('글꼴 조절값을 기본값으로 복원했습니다');
+  });
 
   $('testCompileBtn').addEventListener('click', () => {
     confirmIfIncomplete(async () => {
@@ -2294,34 +2249,17 @@ Hello World Abcdefg gjpqy</textarea>
       state.glyphs = cleaned;
       if (data.studentName) { state.studentName = data.studentName; $('studentNameInput').value = data.studentName; }
       if (data.fontNameEn) { state.fontNameEn = data.fontNameEn; $('fontNameEnInput').value = data.fontNameEn; }
-      if (data.settings) {
-        state.settings = {
-          strokeWidth: Math.min(82, Math.max(30, Number(data.settings.strokeWidth) || 52)),
-          jamoGap: Math.min(36, Math.max(-14, (data.settings.jamoGap !== undefined ? Number(data.settings.jamoGap) : 4))),
-          jongScale: Math.min(115, Math.max(80, Number(data.settings.jongScale) || 100)),
-          tracking: Math.min(140, Math.max(-60, (data.settings.tracking !== undefined ? Number(data.settings.tracking) : 20)))
-        };
-        syncSlidersUI();
-      }
+      if (data.settings) { state.settings = clampSettings(data.settings); syncSlidersUI(); }
       invalidateVerifiedFont(); saveState(); redrawCanvas(); renderJamoGrid(); renderComboStrip(); renderProgress(); renderPreviewBoard();
       showToast(`'${f.name}' 불러오기 완료`);
     } catch (err) { openModal('불러오기 오류', err.message, '확인', null, false); }
   });
-
-  function syncSlidersUI() {
-    $('strokeWidthRange').value = state.settings.strokeWidth; $('strokeWidthVal').textContent = state.settings.strokeWidth;
-    $('jamoGapRange').value = state.settings.jamoGap; $('jamoGapVal').textContent = state.settings.jamoGap;
-    $('jongScaleRange').value = state.settings.jongScale; $('jongScaleVal').textContent = state.settings.jongScale + '%';
-    $('trackingRange').value = state.settings.tracking; $('trackingVal').textContent = state.settings.tracking;
-  }
 
   $('saveInlineUrlBtn').addEventListener('click', () => {
     const v = $('inlineUrlInput').value.trim(); if (!v) { showToast('웹 앱 URL을 입력해 주세요'); return; }
     state.runtimeDriveUrl = v; saveState(); updateDriveBadge(); $('urlInlineBox').classList.remove('show');
     showToast('드라이브 주소 저장 완료');
   });
-  $('guideSaveUrlBtn').addEventListener('click', () => { state.runtimeDriveUrl = $('guideUrlInput').value.trim(); saveState(); updateDriveBadge(); showToast(state.runtimeDriveUrl ? '임시 주소 저장됨' : '임시 주소 삭제됨'); });
-  $('guideClearUrlBtn').addEventListener('click', () => { state.runtimeDriveUrl = ''; $('guideUrlInput').value = ''; saveState(); updateDriveBadge(); showToast('임시 주소를 지웠습니다'); });
 
   function setUploadStatus(type, msg) { const el = $('uploadStatus'); el.className = 'upload-status show ' + type; el.textContent = msg; }
   $('uploadDriveBtn').addEventListener('click', () => {
@@ -2383,10 +2321,7 @@ Hello World Abcdefg gjpqy</textarea>
   }
   function buildMergedGlyphs() {
     const out = {};
-    for (const ch of ALL_CHARS) {
-      const st = mergeStudents.find(s => s.id === mergeMap[ch]);
-      if (st && st.glyphs[ch]) out[ch] = st.glyphs[ch];
-    }
+    for (const ch of ALL_CHARS) { const st = mergeStudents.find(s => s.id === mergeMap[ch]); if (st && st.glyphs[ch]) out[ch] = st.glyphs[ch]; }
     return out;
   }
   function renderMergeUI() {
@@ -2423,7 +2358,7 @@ Hello World Abcdefg gjpqy</textarea>
     showToast(`${base}.ttf 저장 완료 (${(compiled.bytes.length / 1024).toFixed(0)} KB)`);
   });
   $('uploadMergeDriveBtn').addEventListener('click', async () => {
-    if (!getActiveDriveUrl()) { openModal('드라이브 주소 미설정', '먼저 [미리보기 · 제출] 또는 [연결 · 설치] 탭에서 웹 앱 주소를 설정해 주세요.', '확인', null, false); return; }
+    if (!getActiveDriveUrl()) { openModal('드라이브 주소 미설정', '먼저 [미리보기 · 제출] 탭에서 웹 앱 주소를 설정해 주세요.', '확인', null, false); return; }
     const name = $('mergeNameInput').value.trim() || '합작_키메라체', base = sanitizeBaseName(name);
     showToast('합작 .ttf 업로드 중...');
     try {
@@ -2435,12 +2370,12 @@ Hello World Abcdefg gjpqy</textarea>
 
   /* ==================== 초기화 & 데모 샘플 (한글 24 + 영어 52) ==================== */
   $('resetAllBtn').addEventListener('click', () => {
-    openModal('다음 학생 시작 (전체 초기화)', '현재 기기에 저장된 모든 글자와 학생 이름을 지울까요?', '모두 지우기', () => {
+    openModal('다음 학생 시작 (전체 비우기)', '현재 기기에 저장된 모든 글자와 학생 이름을 함께 비울까요?', '모두 비우기', () => {
       state.glyphs = {}; state.studentName = ''; state.fontNameEn = '';
       undoStack = {}; redoStack = {};
       $('studentNameInput').value = ''; $('fontNameEnInput').value = '';
       $('uploadStatus').className = 'upload-status';
-      invalidateVerifiedFont(); saveState(); selectChar('ㄱ'); renderProgress();
+      invalidateVerifiedFont(); saveState(); selectChar('ㄱ'); renderProgress(); renderPreviewBoard();
       showToast('새 학생 준비 완료');
     }, true);
   });
@@ -2448,15 +2383,11 @@ Hello World Abcdefg gjpqy</textarea>
   function loadDemoSample() {
     const arc = (cx, cy, rx, ry, a0, a1, n = 14) => {
       const pts = [];
-      for (let i = 0; i <= n; i++) {
-        const t = a0 + ((a1 - a0) * i) / n;
-        pts.push([Math.round(cx + rx * Math.cos(t)), Math.round(cy + ry * Math.sin(t))]);
-      }
+      for (let i = 0; i <= n; i++) { const t = a0 + ((a1 - a0) * i) / n; pts.push([Math.round(cx + rx * Math.cos(t)), Math.round(cy + ry * Math.sin(t))]); }
       return pts;
     };
     const circ = (cx, cy, rx, ry) => arc(cx, cy, rx, ry, 0, Math.PI * 2, 16);
     state.glyphs = {
-      // 한글 자음 14
       'ㄱ': [[[210,250],[770,225],[720,785]]],
       'ㄴ': [[[255,220],[245,760],[785,735]]],
       'ㄷ': [[[255,240],[760,225]],[[260,240],[255,765],[775,745]]],
@@ -2471,7 +2402,6 @@ Hello World Abcdefg gjpqy</textarea>
       'ㅌ': [[[245,240],[755,225]],[[245,485],[725,475]],[[250,240],[245,765],[775,745]]],
       'ㅍ': [[[235,245],[775,235]],[[360,245],[360,745]],[[645,245],[640,745]],[[215,755],[795,740]]],
       'ㅎ': [[[390,145],[620,140]],[[215,285],[785,270]],circ(500,570,230,190)],
-      // 한글 모음 10
       'ㅏ': [[[415,120],[410,880]],[[415,490],[700,480]]],
       'ㅑ': [[[405,120],[400,880]],[[405,380],[695,375]],[[405,610],[695,605]]],
       'ㅓ': [[[600,120],[595,880]],[[305,490],[595,485]]],
@@ -2482,7 +2412,6 @@ Hello World Abcdefg gjpqy</textarea>
       'ㅠ': [[[140,355],[860,340]],[[360,350],[360,690]],[[640,350],[640,690]]],
       'ㅡ': [[[135,505],[865,490]]],
       'ㅣ': [[[500,115],[495,885]]],
-      // 영어 대문자 26
       'A': [[[260,820],[500,180],[740,820]],[[340,590],[660,590]]],
       'B': [[[280,180],[280,820]],[[280,180],[620,180],[700,310],[610,480],[280,480]],[[280,480],[650,480],[730,650],[630,820],[280,820]]],
       'C': [arc(540,500,250,310,-Math.PI*0.28,-Math.PI*1.72,16)],
@@ -2509,7 +2438,6 @@ Hello World Abcdefg gjpqy</textarea>
       'X': [[[250,190],[750,815]],[[750,190],[250,815]]],
       'Y': [[[250,190],[500,500],[750,190]],[[500,500],[500,820]]],
       'Z': [[[255,195],[745,195],[255,815],[745,815]]],
-      // 영어 소문자 26
       'a': [circ(470,565,205,195),[[675,375],[675,765]]],
       'b': [[[290,175],[290,770]],circ(505,575,210,195)],
       'c': [arc(530,575,220,195,-Math.PI*0.28,-Math.PI*1.72,14)],
