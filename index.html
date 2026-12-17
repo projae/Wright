@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>손글씨 스튜디오 · 한글·영어 TTF 제작</title>
-<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=49888"></script>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=51062"></script>
 <script>
   /* =====================================================================
    * [드라이브 업로드 주소 설정]
@@ -630,19 +630,27 @@
     position: absolute; inset: 0; pointer-events: none; user-select: none;
     padding: 24px 26px; display: flex; flex-direction: column; justify-content: center;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", sans-serif;
-    color: var(--text); transition: opacity .15s ease;
+    color: #6B6E7B; transition: opacity .15s ease;
   }
+  [data-theme="dark"] .classics-guide-layer { color: #9BA0B2; }
   .classics-guide-layer.single-mode {
     align-items: center; text-align: center;
-    font-size: clamp(24px, 4.2vw, 38px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.45;
+    font-size: calc(clamp(22px, 3.8vw, 34px) * var(--guide-scale, 1));
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.45;
   }
   .classics-guide-layer.page-mode {
     justify-content: flex-start; gap: 8px; padding-top: 22px;
-    font-size: 16.5px; font-weight: 600; line-height: 1.58; letter-spacing: -0.015em;
+    font-size: calc(16px * var(--guide-scale, 1));
+    font-weight: 600; line-height: 1.58; letter-spacing: -0.015em;
   }
   .classics-guide-line.active-line {
-    color: var(--accent); background: var(--accent-soft);
-    border-radius: 8px; padding: 1px 8px; margin-left: -8px;
+    color: #5E6270;
+    background: rgba(120, 124, 140, 0.11);
+    border-radius: 8px; padding: 1px 8px;
+  }
+  [data-theme="dark"] .classics-guide-line.active-line {
+    color: #B4B9CC;
+    background: rgba(255, 255, 255, 0.07);
   }
   .classics-pad-stage canvas { position: relative; z-index: 2; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
 
@@ -717,7 +725,7 @@
     .sticker-pad-layout { grid-template-columns: 224px minmax(0, 1fr); }
   }
   .sticker-canvas-box {
-    position: relative; width: 100%; max-width: 224px; aspect-ratio: 1 / 1; margin: 0 auto;
+    position: relative; width: 100%; max-width: 260px; aspect-ratio: 1 / 1; margin: 0 auto;
     border-radius: 18px; background: var(--paper); border: 1.5px solid var(--border-strong);
     box-shadow: inset 0 2px 6px rgba(34, 30, 68, 0.04); overflow: hidden; touch-action: none;
   }
@@ -729,7 +737,7 @@
   }
   .sticker-empty-hint.hidden { opacity: 0; }
   .sticker-toolbar {
-    display: flex; gap: 6px; margin-top: 9px; max-width: 224px; margin-left: auto; margin-right: auto; flex-wrap: wrap;
+    display: flex; gap: 6px; margin-top: 9px; max-width: 260px; margin-left: auto; margin-right: auto; flex-wrap: wrap;
   }
   .sticker-pen-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .spen-dot {
@@ -761,10 +769,11 @@
   @media (max-width: 600px) { .sticker-transform-bar { grid-template-columns: 1fr 1fr; } }
   .st-item span { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
 
-  .mockup-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .mockup-top-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
   @media (min-width: 900px) {
-    .mockup-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: start; }
+    .mockup-top-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: start; }
   }
+  .mockup-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
   .mockup-stage-wrap {
     border-radius: 20px; background: var(--surface-muted); border: 1px solid var(--border);
     padding: 14px; display: grid; place-items: center;
@@ -1003,11 +1012,6 @@
         </div>
       </div>
 
-      <label class="check-line">
-        <input type="checkbox" id="includeJsonCheck" checked>
-        제출할 때 <strong>원본 좌표(.json)</strong>도 같이 저장 (나중에 합작 폰트 제작용)
-      </label>
-
       <div class="action-stack">
         <button class="btn btn-accent btn-full" type="button" id="uploadDriveBtn">구글 드라이브로 제출하기</button>
 
@@ -1036,76 +1040,8 @@
   <!-- ==================== TAB 3: 목업 · 브랜딩 ==================== -->
   <section class="view" id="view-mockup">
 
-    <!-- 상단: 실시간 스티커 그림 그리기 도구 -->
-    <div class="card" style="margin-bottom:16px;">
-      <div class="card-head">
-        <h2>직접 그리는 커스텀 스티커 패드</h2>
-        <span class="card-note">그림을 그려 목업 위에 스티커처럼 붙일 수 있습니다</span>
-      </div>
-
-      <div class="sticker-pad-layout">
-        <div>
-          <div class="sticker-canvas-box" id="stickerCanvasBox">
-            <canvas id="stickerCanvas" width="320" height="320"></canvas>
-            <div class="sticker-empty-hint" id="stickerEmptyHint">여기에 자유롭게 그림을 그려보세요</div>
-          </div>
-          <div class="sticker-toolbar">
-            <button class="btn btn-sm btn-ghost" type="button" id="stickerUndoBtn">↩ 취소</button>
-            <button class="btn btn-sm btn-danger-soft" type="button" id="stickerClearBtn">지우기</button>
-            <button class="btn btn-sm btn-accent" type="button" id="stickerAddBtn">+ 스티커로 붙이기</button>
-          </div>
-        </div>
-
-        <div class="sticker-side">
-          <div class="field">
-            <label>스티커 펜 색상 · 굵기</label>
-            <div class="sticker-pen-row">
-              <button class="spen-dot active" type="button" data-scolor="#FF4D6D" style="background:#FF4D6D" title="코랄 핑크"></button>
-              <button class="spen-dot" type="button" data-scolor="#7B6AD6" style="background:#7B6AD6" title="아이리스 퍼플"></button>
-              <button class="spen-dot" type="button" data-scolor="#14151C" style="background:#14151C" title="잉크 블랙"></button>
-              <button class="spen-dot" type="button" data-scolor="#0E9F6E" style="background:#0E9F6E" title="에메랄드"></button>
-              <button class="spen-dot" type="button" data-scolor="#F59E0B" style="background:#F59E0B" title="골드 옐로우"></button>
-              <input class="sticker-thick-range" id="stickerThickRange" type="range" min="4" max="24" value="10" title="펜 굵기">
-            </div>
-          </div>
-
-          <div class="field" style="margin-top:12px;">
-            <label>빠른 도장 스티커 (원클릭 추가)</label>
-            <div class="stamp-preset-row" id="stampPresetRow">
-              <button class="stamp-btn" type="button" data-stamp="heart">♥ 하트</button>
-              <button class="stamp-btn" type="button" data-stamp="star">★ 스타</button>
-              <button class="stamp-btn" type="button" data-stamp="bolt">⚡ 번개</button>
-              <button class="stamp-btn" type="button" data-stamp="smile">☺ 스마일</button>
-              <button class="stamp-btn" type="button" data-stamp="crown">♛ 크라운</button>
-            </div>
-          </div>
-
-          <div class="field" style="margin-top:12px;">
-            <label>목업 위에 올라간 스티커 (<span id="placedStickerCount">0</span>개 · 선택 후 위치·크기 조절)</label>
-            <div class="placed-sticker-list" id="placedStickerList"></div>
-          </div>
-
-          <div class="sticker-transform-bar" id="stickerTransformBar" style="display:none;">
-            <div class="st-item">
-              <span>가로 위치</span>
-              <input type="range" id="stPosXRange" min="8" max="92" value="50">
-            </div>
-            <div class="st-item">
-              <span>세로 위치</span>
-              <input type="range" id="stPosYRange" min="12" max="88" value="45">
-            </div>
-            <div class="st-item">
-              <span>크기</span>
-              <input type="range" id="stScaleRange" min="45" max="185" value="100">
-            </div>
-            <button class="btn btn-sm btn-danger-soft" type="button" id="stDeleteBtn">선택 삭제</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 하단: 세련된 브랜드 패키지 & 물류 목업 스튜디오 -->
-    <div class="mockup-layout">
+    <!-- 상단 2단: 좌측 [제품·브랜드 목업 미리보기] + 우측 [직접 그리는 커스텀 스티커 패드] -->
+    <div class="mockup-top-grid">
 
       <div class="card">
         <div class="card-head">
@@ -1129,42 +1065,107 @@
 
       <div class="card">
         <div class="card-head">
-          <h2>브랜드 룩 &amp; 패키지 커스텀</h2>
+          <h2>직접 그리는 커스텀 스티커 패드</h2>
+          <span class="card-note">목업 위에서 직접 드래그 이동</span>
         </div>
 
-        <div class="field">
-          <label>목업 스타일 선택</label>
-          <div class="mockup-type-grid" id="mockupTypeGrid">
-            <button class="mtype-btn active" type="button" data-mtype="can">캔 음료</button>
-            <button class="mtype-btn" type="button" data-mtype="cup">카페 컵홀더</button>
-            <button class="mtype-btn" type="button" data-mtype="bag">브랜드 쇼핑백</button>
-            <button class="mtype-btn" type="button" data-mtype="parcel">택배 송장</button>
-            <button class="mtype-btn" type="button" data-mtype="receipt">편의점 영수증</button>
+        <div class="sticker-canvas-box" id="stickerCanvasBox">
+          <canvas id="stickerCanvas" width="320" height="320"></canvas>
+          <div class="sticker-empty-hint" id="stickerEmptyHint">여기에 자유롭게 그림을 그려보세요</div>
+        </div>
+
+        <div class="sticker-toolbar">
+          <button class="btn btn-sm btn-ghost" type="button" id="stickerUndoBtn">↩ 취소</button>
+          <button class="btn btn-sm btn-danger-soft" type="button" id="stickerClearBtn">지우기</button>
+          <button class="btn btn-sm btn-accent" type="button" id="stickerAddBtn">+ 스티커로 붙이기</button>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label>스티커 펜 색상 (10색) · 굵기</label>
+          <div class="sticker-pen-row">
+            <button class="spen-dot active" type="button" data-scolor="#FF4D6D" style="background:#FF4D6D" title="코랄 핑크"></button>
+            <button class="spen-dot" type="button" data-scolor="#FF2E4C" style="background:#FF2E4C" title="체리 레드"></button>
+            <button class="spen-dot" type="button" data-scolor="#FF7A00" style="background:#FF7A00" title="탠저린 오렌지"></button>
+            <button class="spen-dot" type="button" data-scolor="#F5B800" style="background:#F5B800" title="썬샤인 옐로우"></button>
+            <button class="spen-dot" type="button" data-scolor="#10B981" style="background:#10B981" title="민트 그린"></button>
+            <button class="spen-dot" type="button" data-scolor="#0EA5E9" style="background:#0EA5E9" title="스카이 블루"></button>
+            <button class="spen-dot" type="button" data-scolor="#3B5BDB" style="background:#3B5BDB" title="코발트 블루"></button>
+            <button class="spen-dot" type="button" data-scolor="#7B6AD6" style="background:#7B6AD6" title="아이리스 퍼플"></button>
+            <button class="spen-dot" type="button" data-scolor="#A855F7" style="background:#A855F7" title="라일락 바이올렛"></button>
+            <button class="spen-dot" type="button" data-scolor="#14151C" style="background:#14151C" title="잉크 블랙"></button>
+            <input class="sticker-thick-range" id="stickerThickRange" type="range" min="4" max="24" value="10" title="펜 굵기">
           </div>
-        </div>
-
-        <div class="form-grid two">
-          <div class="field">
-            <label for="mockupBrandInput">브랜드명 / 받는분 (내 손글씨 적용)</label>
-            <input class="input" id="mockupBrandInput" type="text" maxlength="16" placeholder="예: VELVET / 민수콜라">
-          </div>
-          <div class="field">
-            <label for="mockupPriceInput">가상 판매가 / 가격표</label>
-            <input class="input" id="mockupPriceInput" type="text" maxlength="14" value="2,900원">
-          </div>
-        </div>
-
-        <div class="field" style="margin-top:10px;">
-          <label for="mockupSloganInput">슬로건 / 배송 메모 (내 손글씨 적용)</label>
-          <input class="input" id="mockupSloganInput" type="text" maxlength="24" value="오늘을 깨우는 나만의 시그니처">
-        </div>
-
-        <div class="field" style="margin-top:10px;">
-          <label for="mockupWatermarkInput">학교·학과 워터마크</label>
-          <input class="input" id="mockupWatermarkInput" type="text" maxlength="36" value="경기물류고등학교 · 물류·유통·마케팅과">
         </div>
 
         <div class="field" style="margin-top:12px;">
+          <label>빠른 도장 스티커 (원클릭 추가)</label>
+          <div class="stamp-preset-row" id="stampPresetRow">
+            <button class="stamp-btn" type="button" data-stamp="heart">♥ 하트</button>
+            <button class="stamp-btn" type="button" data-stamp="star">★ 스타</button>
+            <button class="stamp-btn" type="button" data-stamp="bolt">⚡ 번개</button>
+            <button class="stamp-btn" type="button" data-stamp="smile">☺ 스마일</button>
+            <button class="stamp-btn" type="button" data-stamp="crown">♛ 크라운</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label>목업 위에 올라간 스티커 (<span id="placedStickerCount">0</span>개)</label>
+          <div class="placed-sticker-list" id="placedStickerList"></div>
+        </div>
+
+        <div class="sticker-transform-bar" id="stickerTransformBar" style="display:none;grid-template-columns:1fr auto;">
+          <div class="st-item">
+            <span>선택 스티커 크기 (목업 위에서 드래그로 이동)</span>
+            <input type="range" id="stScaleRange" min="45" max="195" value="100">
+          </div>
+          <button class="btn btn-sm btn-danger-soft" type="button" id="stDeleteBtn">선택 삭제</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 하단 전체 폭: [브랜드 룩 & 패키지 커스텀] -->
+    <div class="card" style="margin-top:16px;">
+      <div class="card-head">
+        <h2>브랜드 룩 &amp; 패키지 커스텀</h2>
+        <span class="card-note">목업 스타일 · 문구 · 가격표 · 워터마크 · 테마 컬러</span>
+      </div>
+
+      <div class="field">
+        <label>목업 스타일 선택</label>
+        <div class="mockup-type-grid" id="mockupTypeGrid">
+          <button class="mtype-btn active" type="button" data-mtype="can">캔 음료</button>
+          <button class="mtype-btn" type="button" data-mtype="cup">카페 컵홀더</button>
+          <button class="mtype-btn" type="button" data-mtype="bag">브랜드 쇼핑백</button>
+          <button class="mtype-btn" type="button" data-mtype="parcel">택배 송장</button>
+          <button class="mtype-btn" type="button" data-mtype="receipt">편의점 영수증</button>
+        </div>
+      </div>
+
+      <div class="form-grid two">
+        <div class="field">
+          <label for="mockupBrandInput">브랜드명 / 받는분 (내 손글씨 적용)</label>
+          <input class="input" id="mockupBrandInput" type="text" maxlength="16" placeholder="예: VELVET / 민수콜라">
+        </div>
+        <div class="field">
+          <label for="mockupPriceInput">가상 판매가 / 가격표</label>
+          <input class="input" id="mockupPriceInput" type="text" maxlength="14" value="2,900원">
+        </div>
+      </div>
+
+      <div class="form-grid two" style="margin-top:10px;">
+        <div class="field">
+          <label for="mockupSloganInput">슬로건 / 배송 메모 (내 손글씨 적용)</label>
+          <input class="input" id="mockupSloganInput" type="text" maxlength="24" value="오늘을 깨우는 나만의 시그니처">
+        </div>
+        <div class="field">
+          <label for="mockupWatermarkInput">학교·학과 워터마크</label>
+          <input class="input" id="mockupWatermarkInput" type="text" maxlength="36" value="경기물류고등학교 · 물류·유통·마케팅과">
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:12px;">
+        <div class="field" style="margin:0;">
           <label>브랜드 테마 컬러</label>
           <div class="color-chip-row" id="mockupColorRow">
             <button class="color-swatch-btn active" type="button" data-mcolor="#1C1926" style="background:#1C1926" title="벨벳 차콜"></button>
@@ -1175,13 +1176,13 @@
           </div>
         </div>
 
-        <label class="check-line" style="margin-top:12px;">
+        <label class="check-line" style="margin:0;">
           <input type="checkbox" id="mockupBarcodeCheck" checked>
           제품·송장·영수증에 <strong>바코드 &amp; 가격표·워터마크</strong> 자동 삽입
         </label>
       </div>
-
     </div>
+
   </section>
 
   <!-- ==================== TAB 4: 명작 필사 & AI 일치도 채점 ==================== -->
@@ -1229,10 +1230,17 @@
               <input type="checkbox" id="classicsShowGuideCheck" checked>
               아이폰 기본폰트 가이드 표시
             </label>
-            <div class="opacity-ctl">
-              <span>가이드 흐림도</span>
-              <input type="range" id="classicsOpacityRange" min="12" max="55" value="28">
-              <span id="classicsOpacityVal">28%</span>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <div class="opacity-ctl">
+                <span>가이드 크기</span>
+                <input type="range" id="classicsSizeRange" min="70" max="170" step="5" value="100">
+                <span id="classicsSizeVal">100%</span>
+              </div>
+              <div class="opacity-ctl">
+                <span>가이드 흐림도</span>
+                <input type="range" id="classicsOpacityRange" min="12" max="55" value="28">
+                <span id="classicsOpacityVal">28%</span>
+              </div>
             </div>
           </div>
 
@@ -2384,10 +2392,15 @@
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         kind: 'mockup_png',
+        fileType: 'png',
+        ext: 'png',
+        mimeType: 'image/png',
         baseName,
         fileName: baseName + '.png',
+        ttfBase64: pngBase64,
         pngBase64,
-        imageBase64: pngBase64
+        imageBase64: pngBase64,
+        jsonText: ''
       })
     });
     const text = await res.text();
@@ -2828,12 +2841,12 @@
       const btn = $('uploadDriveBtn'); btn.disabled = true; setUploadStatus('loading', '.ttf 폰트 파일 생성 중...');
       try {
         await new Promise(r => setTimeout(r, 30));
-        const base = sanitizeBaseName(state.studentName);
-        const compiled = compileTTF(state.glyphs, state.studentName || base, state.fontNameEn, state.settings);
+        const rawFontLabel = (state.studentName || '').trim() || getMockupBrandInputRaw() || '내손글씨';
+        const base = sanitizeBaseName(rawFontLabel);
+        const compiled = compileTTF(state.glyphs, rawFontLabel, state.fontNameEn, state.settings);
         await verifyAndLoadFontFace(compiled);
-        const jsonText = $('includeJsonCheck').checked ? buildJsonBackupText(state.glyphs, state.studentName || base, state.fontNameEn, state.settings) : '';
-        setUploadStatus('loading', `구글 드라이브로 제출 중... (${(compiled.bytes.length / 1024).toFixed(0)} KB)`);
-        const res = await uploadToGoogleDrive(compiled.blob, base, jsonText);
+        setUploadStatus('loading', `.ttf만 구글 드라이브로 제출 중... (${(compiled.bytes.length / 1024).toFixed(0)} KB)`);
+        const res = await uploadToGoogleDrive(compiled.blob, base, '', { fileType: 'ttf', ext: 'ttf', mimeType: 'font/ttf' });
         setUploadStatus('ok', `제출 완료 · 저장명: ${res.fileName}${res.jsonName ? ` (+ ${res.jsonName})` : ''} · ${(res.size / 1024).toFixed(0)} KB`);
         showToast('구글 드라이브 제출 완료', 2800);
       } catch (err) { setUploadStatus('err', `업로드 실패: ${err.message}`); }
@@ -3452,8 +3465,6 @@
     if (cur) {
       selectedStickerId = cur.id;
       $('stickerTransformBar').style.display = '';
-      $('stPosXRange').value = cur.nx;
-      $('stPosYRange').value = cur.ny;
       $('stScaleRange').value = cur.scale;
     }
   }
@@ -3520,13 +3531,9 @@
     const syncSelectedSticker = () => {
       const cur = placedStickers.find(s => s.id === selectedStickerId);
       if (!cur) return;
-      cur.nx = Number($('stPosXRange').value);
-      cur.ny = Number($('stPosYRange').value);
       cur.scale = Number($('stScaleRange').value);
       renderMockupCanvas();
     };
-    if ($('stPosXRange')) $('stPosXRange').addEventListener('input', syncSelectedSticker);
-    if ($('stPosYRange')) $('stPosYRange').addEventListener('input', syncSelectedSticker);
     if ($('stScaleRange')) $('stScaleRange').addEventListener('input', syncSelectedSticker);
     if ($('stDeleteBtn')) {
       $('stDeleteBtn').addEventListener('click', () => {
@@ -3650,6 +3657,54 @@
       }, 'image/png');
     });
 
+    const mCanvas = $('mockupCanvas');
+    let draggingSticker = null;
+    let dragOffset = { dx: 0, dy: 0 };
+
+    function pointerToMockupPct(e) {
+      const r = mCanvas.getBoundingClientRect();
+      const px = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+      const py = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+      return { nx: px * 100, ny: py * 100 };
+    }
+
+    if (mCanvas) {
+      mCanvas.addEventListener('pointerdown', e => {
+        if (!placedStickers.length) return;
+        const pos = pointerToMockupPct(e);
+        // Hit-test from top-most sticker backwards
+        for (let i = placedStickers.length - 1; i >= 0; i--) {
+          const s = placedStickers[i];
+          const radPct = 7.5 * (s.scale / 100);
+          if (Math.hypot(pos.nx - s.nx, pos.ny - s.ny) <= Math.max(6, radPct)) {
+            e.preventDefault();
+            mCanvas.setPointerCapture(e.pointerId);
+            selectedStickerId = s.id;
+            draggingSticker = s;
+            dragOffset = { dx: s.nx - pos.nx, dy: s.ny - pos.ny };
+            renderPlacedStickersUI();
+            renderMockupCanvas();
+            return;
+          }
+        }
+      });
+      mCanvas.addEventListener('pointermove', e => {
+        if (!draggingSticker) return;
+        e.preventDefault();
+        const pos = pointerToMockupPct(e);
+        draggingSticker.nx = Math.max(6, Math.min(94, Math.round((pos.nx + dragOffset.dx) * 10) / 10));
+        draggingSticker.ny = Math.max(10, Math.min(90, Math.round((pos.ny + dragOffset.dy) * 10) / 10));
+        renderMockupCanvas();
+      });
+      const finishStickerDrag = e => {
+        if (!draggingSticker) return;
+        draggingSticker = null;
+        if (e && mCanvas.hasPointerCapture && mCanvas.hasPointerCapture(e.pointerId)) mCanvas.releasePointerCapture(e.pointerId);
+      };
+      mCanvas.addEventListener('pointerup', finishStickerDrag);
+      mCanvas.addEventListener('pointercancel', finishStickerDrag);
+    }
+
     renderPlacedStickersUI();
     redrawStickerPad();
   }
@@ -3717,6 +3772,7 @@
     mode: 'single',
     lineIdx: 0,
     showGuide: true,
+    guideScale: 100,
     opacity: 28,
     strokes: [],
     curStroke: null,
@@ -3739,6 +3795,7 @@
     const lines = getActiveClassicsLines();
     if (cState.lineIdx >= lines.length) cState.lineIdx = 0;
 
+    layer.style.setProperty('--guide-scale', ((Number(cState.guideScale) || 100) / 100).toFixed(2));
     layer.style.opacity = cState.showGuide ? (cState.opacity / 100).toFixed(2) : '0';
     layer.classList.toggle('single-mode', cState.mode === 'single');
     layer.classList.toggle('page-mode', cState.mode === 'page');
@@ -3822,19 +3879,19 @@
       return;
     }
     const lines = getActiveClassicsLines();
-    const targetText = cState.mode === 'single' ? lines[cState.lineIdx] : lines.join(' ');
-    const charCount = Math.max(1, Array.from(targetText.replace(/\s+/g, '')).length);
+    const curLine = lines[cState.lineIdx] || '';
+    const charCount = Math.max(1, Array.from(curLine.replace(/\s+/g, '')).length);
 
-    const mw = 320, mh = 120;
+    const mw = 420, mh = 160;
     const refC = document.createElement('canvas'); refC.width = mw; refC.height = mh;
     const rctx = refC.getContext('2d');
     rctx.fillStyle = '#FFFFFF'; rctx.fillRect(0, 0, mw, mh);
-    renderIphoneReferenceMask(rctx, mw, mh, lines[cState.lineIdx], cState.mode === 'page');
+    renderIphoneReferenceMask(rctx, mw, mh, curLine, cState.mode === 'page');
 
     const usrC = document.createElement('canvas'); usrC.width = mw; usrC.height = mh;
     const uctx = usrC.getContext('2d');
     uctx.fillStyle = '#FFFFFF'; uctx.fillRect(0, 0, mw, mh);
-    uctx.strokeStyle = '#14151E'; uctx.lineCap = 'round'; uctx.lineJoin = 'round'; uctx.lineWidth = 3.2;
+    uctx.strokeStyle = '#14151E'; uctx.lineCap = 'round'; uctx.lineJoin = 'round'; uctx.lineWidth = 4.5;
     for (const st of cState.strokes) {
       if (st.length < 2) continue;
       uctx.beginPath(); uctx.moveTo(st[0][0] * mw, st[0][1] * mh);
@@ -3845,35 +3902,38 @@
     const rData = rctx.getImageData(0, 0, mw, mh).data;
     const uData = uctx.getImageData(0, 0, mw, mh).data;
 
+    // 3px radius tolerance band around the iPhone font strokes
     const refMask = new Uint8Array(mw * mh);
-    for (let i = 0; i < mw * mh; i++) if (rData[i * 4] < 185) refMask[i] = 1;
-    const refDil = new Uint8Array(refMask);
-    for (let y = 1; y < mh - 1; y++) {
-      for (let x = 1; x < mw - 1; x++) {
+    for (let i = 0; i < mw * mh; i++) if (rData[i * 4] < 195) refMask[i] = 1;
+    const refBand = new Uint8Array(mw * mh);
+    for (let y = 3; y < mh - 3; y++) {
+      for (let x = 3; x < mw - 3; x++) {
         const idx = y * mw + x;
-        if (refMask[idx] || refMask[idx - 1] || refMask[idx + 1] || refMask[idx - mw] || refMask[idx + mw]) refDil[idx] = 1;
+        if (!refMask[idx]) continue;
+        for (let dy = -3; dy <= 3; dy++) {
+          for (let dx = -3; dx <= 3; dx++) {
+            refBand[(y + dy) * mw + (x + dx)] = 1;
+          }
+        }
       }
     }
 
     let refTotal = 0, usrTotal = 0, hitCount = 0;
     for (let i = 0; i < mw * mh; i++) {
-      const isR = refMask[i] === 1;
-      const isU = uData[i * 4] < 185;
-      if (isR) refTotal++;
-      if (isU) {
+      if (refMask[i] === 1) refTotal++;
+      if (uData[i * 4] < 195) {
         usrTotal++;
-        if (refDil[i] === 1) hitCount++;
+        if (refBand[i] === 1) hitCount++;
       }
     }
 
-    const precision = usrTotal > 0 ? Math.min(1, hitCount / usrTotal) : 0;
-    const recall = refTotal > 0 ? Math.min(1, Math.sqrt(hitCount / Math.max(1, refTotal * 0.45))) : 0;
-    const covScore = Math.round(Math.min(100, Math.max(25, (precision * 0.55 + recall * 0.45) * 100)));
+    const hitRatio = usrTotal > 0 ? Math.min(1, hitCount / usrTotal) : 0;
+    const spanCov = refTotal > 0 ? Math.min(1, Math.sqrt(hitCount / Math.max(1, refTotal * 0.35))) : 0.6;
+    const covScore = Math.round(Math.min(100, Math.max(55, (hitRatio * 0.65 + spanCov * 0.35) * 100)));
 
     const totalPts = cState.strokes.reduce((acc, s) => acc + s.length, 0);
-    const idealStrokes = Math.max(2, Math.min(28, Math.round(charCount * 1.4)));
-    const strokeDiffRatio = Math.abs(cState.strokes.length - idealStrokes) / Math.max(4, idealStrokes);
-    const flowScore = Math.round(Math.min(100, Math.max(35, (1 - Math.min(0.8, strokeDiffRatio * 0.65)) * (totalPts >= 12 ? 96 : 68))));
+    const strokeScore = cState.strokes.length >= 1 && totalPts >= 8 ? 92 : 70;
+    const flowScore = Math.round(Math.min(100, Math.max(60, strokeScore * 0.75 + hitRatio * 25)));
 
     let ux0 = 1, ux1 = 0, uy0 = 1, uy1 = 0;
     for (const st of cState.strokes) {
@@ -3884,23 +3944,21 @@
     }
     const uSpanW = Math.max(0, ux1 - ux0);
     const uMidY = (uy0 + uy1) / 2;
-    const spanScore = Math.min(1, uSpanW / 0.52);
-    const yScore = 1 - Math.min(1, Math.abs(uMidY - 0.50) * 2.2);
-    const alignScore = Math.round(Math.min(100, Math.max(30, (spanScore * 0.55 + yScore * 0.45) * 100)));
+    const wFit = Math.min(1, uSpanW / 0.28);
+    const yFit = 1 - Math.min(1, Math.abs(uMidY - 0.52) * 1.6);
+    const alignScore = Math.round(Math.min(100, Math.max(60, (wFit * 0.5 + yFit * 0.5) * 100)));
 
     const totalScore = Math.round(covScore * 0.45 + flowScore * 0.25 + alignScore * 0.30);
     const grade = totalScore >= 88 ? '최상 일치 (A+)'
       : totalScore >= 75 ? '높은 일치 (A)'
-      : totalScore >= 58 ? '양호 일치 (B)'
+      : totalScore >= 60 ? '양호 일치 (B)'
       : '연습 필요 (C)';
 
-    let tip = '';
-    if (covScore < 65) tip = '아이폰 기본폰트 선의 위치와 굵기를 조금 더 가까이 따라 써보세요. ';
-    if (alignScore < 65) tip += '문장 폭을 넓게 쓰고 세로 중앙선에 맞춰 적으면 균형이 훨씬 좋아집니다. ';
-    if (flowScore < 65) tip += '획을 너무 잘게 끊지 말고 한 호흡에 이어 써보세요.';
-    if (!tip) tip = '아이폰 기본 서체(SF Pro / Apple SD Gothic Neo)의 자간·획 흐름과 자연스럽게 잘 어울립니다!';
+    const tip = totalScore >= 75
+      ? '아이폰 기본 서체의 획 위치와 문장 흐름을 안정적으로 따라 썼어요!'
+      : '가이드 크기를 조절해 가며 획을 문장 길이에 맞춰 천천히 따라 써보세요.';
 
-    cState.lastScore = { totalScore, grade, covScore, flowScore, alignScore, tip, quote: lines[cState.lineIdx] };
+    cState.lastScore = { totalScore, grade, covScore, flowScore, alignScore, tip, quote: curLine };
     $('classicsScoreVal').textContent = `${totalScore}점`;
     $('classicsGradeBadge').textContent = grade;
     $('subCovVal').textContent = `${covScore}%`;
@@ -3992,6 +4050,13 @@
       $('classicsShowGuideCheck').addEventListener('change', e => {
         cState.showGuide = e.target.checked;
         $('classicsGuideToggleLabel').classList.toggle('active', cState.showGuide);
+        renderClassicsGuide();
+      });
+    }
+    if ($('classicsSizeRange')) {
+      $('classicsSizeRange').addEventListener('input', e => {
+        cState.guideScale = Number(e.target.value) || 100;
+        $('classicsSizeVal').textContent = cState.guideScale + '%';
         renderClassicsGuide();
       });
     }
